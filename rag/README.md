@@ -39,12 +39,23 @@ VLM이 감지한 이상행동(절도, 기물 파손 등)에 대해 **관련 법 
 
 ## 📁 폴더 구조
 ```
-rag/
-├── README.md
-└── data/
-    ├── criminal_law/      # 형법 조문 PDF
-    ├── privacy_law/       # 개인정보 보호법 조문 PDF
-    └── procedure/         # 경찰 수사 절차 안내도
+rag_kb/
+├─ config.py                  # 경로·임베딩 모델·청킹 설정 (팀 공통)
+├─ build_kb.py                # 인덱싱 (chroma_db 생성)
+├─ test_retrieval.py          # Top-K 검색 테스트
+├─ requirements.txt
+├─ data/
+│  ├─ laws/                   # 법제처 PDF (형법, 개인정보 보호법 조문)
+│  ├─ manuals/
+│  │  ├─ police_procedure.md  # 경찰 수사 절차 안내도를 텍스트로 옮긴 파일
+│  │  └─ police_procedure_original.jpg
+│  └─ keywords.json           # 조문별 일상어 키워드 (검색 보강용)
+├─ src/
+│  ├─ loaders.py              # PDF/MD 로드, 노이즈 제거, 메타데이터
+│  ├─ chunking.py             # 조문 단위 청킹
+│  └─ kb.py                   # get_retriever() — VLM 파이프라인에서 사용
+├─ tests/retrieval_cases.json # 검색 테스트 질문과 정답 조문
+└─ chroma_db/                 # 자동 생성, Git 제외
 ```
 
 ---
