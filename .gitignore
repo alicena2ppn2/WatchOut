@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Data / media
+data/
+storage/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model weights / vector DB
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/
+chroma_db/
+
+# DB
+*.db
+*.sqlite3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
