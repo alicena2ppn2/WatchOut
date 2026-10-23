@@ -1,62 +1,71 @@
-# RAG 지식 베이스 (법령 · 수사 절차)
+# CCTV 법률·대응 절차 RAG 지식 베이스
 
-무인점포 CCTV 이상행동 감지·리포트 생성 시스템에서 사용할 **RAG 지식 베이스** 폴더입니다.
-VLM이 감지한 이상행동(절도, 기물 파손 등)에 대해 **관련 법 조항과 이후 대응 절차**를 근거로 리포트를 생성하는 것이 목적입니다.
+무인점포 CCTV 이상행동 리포트에 들어갈 **법령 조문**과 **경찰 수사 절차**를 검색하는 RAG 지식 베이스입니다.
+(로컬 ChromaDB + 로컬 임베딩 `BAAI/bge-m3`, API 키 불필요)
 
----
+## 폴더 구조
 
-## 📅 2026-10-23 작업 내용
-
-### 1. 법령 원문 수집 (국가법령정보센터)
-무인점포에서 발생할 수 있는 상황을 기준으로 관련 조문을 선정해 PDF로 수집했습니다.
-
-#### 형법 (시행 2026. 10. 2., 법률 제22007호)
-| 조문 | 죄명 | 법정형 | 무인점포 적용 상황 |
-|---|---|---|---|
-| 제329조 | 절도 | 6년 이하 징역 / 1천만원 이하 벌금 | 결제하지 않고 상품을 가져감 |
-| 제332조 | 상습범 | 해당 죄 형의 1/2까지 가중 | 동일인이 반복적으로 절도 |
-| 제366조 | 재물손괴등 | 3년 이하 징역 / 700만원 이하 벌금 | 키오스크·기물·상품 파손 |
-| 제319조 | 주거침입, 퇴거불응 | 3년 이하 징역 / 500만원 이하 벌금 | 영업시간 외 침입, 퇴거 요구 불응 |
-| 제314조 | 업무방해 | 5년 이하 징역 / 1천500만원 이하 벌금 | 위력·장비 조작 등으로 영업 방해 |
-| 제307조 | 명예훼손 | ①2년 이하 징역·금고 / 500만원 이하 벌금<br>②(허위사실) 5년 이하 징역 / 1천만원 이하 벌금 | 점주가 CCTV 캡처를 공개 게시할 때의 **주의사항** |
-
-#### 개인정보 보호법 (시행 2026. 9. 11., 법률 제21445호)
-| 조문 | 내용 | 활용 목적 |
-|---|---|---|
-| 제4조 | 정보주체의 권리 | CCTV 영상 속 인물의 권리 안내 |
-| 제59조 | 금지행위 | 영상 무단 유출·제공 금지 근거 |
-| 제71조 | 벌칙 (5년 이하 징역 / 5천만원 이하 벌금) | 영상 무단 공개·유출 시 처벌 근거 |
-
-> 절도범 얼굴 공개 등 **점주의 2차 법적 리스크**(명예훼손, 개인정보 유출)도 리포트에서 함께 안내하기 위해 포함했습니다.
-
-### 2. 사건 대응 절차 자료 수집
-- **경찰청 「수사 절차 안내도」** (이미지)
-  - ① 접수(고소장 접수 → 담당 경찰관 배정) → ② 수사(고소인 조사 → 피의자 조사·증거수집) → ③ 결정(송치 / 불송치 / 수사중지)
-  - 수사 이의신청 제도, 검찰 송치 이후 절차(공소제기·약식기소·불기소)
-- 리포트에서 "**이후 점주가 해야 할 일**"을 안내하는 근거 문서로 사용
-
----
-
-## 📁 폴더 구조
 ```
-rag/
-├── README.md
-└── data/
-    ├── criminal_law/      # 형법 조문 PDF
-    ├── privacy_law/       # 개인정보 보호법 조문 PDF
-    └── procedure/         # 경찰 수사 절차 안내도
+rag_kb/
+├─ config.py                  # 경로·임베딩 모델·청킹 설정 (팀 공통)
+├─ build_kb.py                # 인덱싱 (chroma_db 생성)
+├─ test_retrieval.py          # Top-K 검색 테스트
+├─ requirements.txt
+├─ data/
+│  ├─ laws/                   # 법제처 PDF (형법, 개인정보 보호법 조문)
+│  ├─ manuals/
+│  │  ├─ police_procedure.md  # 경찰 수사 절차 안내도를 텍스트로 옮긴 파일
+│  │  └─ police_procedure_original.jpg
+│  └─ keywords.json           # 조문별 일상어 키워드 (검색 보강용)
+├─ src/
+│  ├─ loaders.py              # PDF/MD 로드, 노이즈 제거, 메타데이터
+│  ├─ chunking.py             # 조문 단위 청킹
+│  └─ kb.py                   # get_retriever() — VLM 파이프라인에서 사용
+├─ tests/retrieval_cases.json # 검색 테스트 질문과 정답 조문
+└─ chroma_db/                 # 자동 생성, Git 제외
 ```
 
----
+## 시작하기 (Windows / VS Code)
 
-## 🔧 RAG 구성 계획
-- **임베딩**: BGE-M3 (한국어 법령 문서 대응)
-- **Vector DB**: Chroma
-- **청킹 단위**: 조문(제N조) 단위 — 한 조문이 하나의 청크가 되도록 분할
-- **메타데이터**: 법령명, 조문 번호, 죄명, 시행일, 출처
+OneDrive 바깥의 영문 경로(예: `C:\projects\rag_kb`)에 두는 것을 권장합니다.
 
----
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 
-## 📚 출처
-- 국가법령정보센터 (https://www.law.go.kr)
-- 경찰청 「수사 절차 안내도」
+.venv\Scripts\python build_kb.py --dry-run   # 모델 다운로드 없이 청크 확인
+.venv\Scripts\python build_kb.py             # 인덱싱 (첫 실행은 bge-m3 약 2GB 다운로드)
+.venv\Scripts\python test_retrieval.py       # 검색 테스트
+.venv\Scripts\python test_retrieval.py -q "무인 매장에서 물건을 훔치면?"
+```
+
+## 협업 규칙
+
+- **Git에 올리는 것**: 코드, `data/`, `tests/`, `requirements.txt`
+- **Git에 올리지 않는 것**: `chroma_db/`, `.venv/`, `.env` (`.gitignore`에 설정됨)
+- `git pull` 후 `data/`, `keywords.json`, `config.py`가 바뀌었다면 `python build_kb.py`를 다시 실행합니다.
+- 임베딩 모델과 청킹 값은 `config.py`에서만 바꾸고, 바꾼 뒤에는 `test_retrieval.py` 결과(Hit@K)를 PR에 적어 주세요.
+- 브랜치를 따서 작업하고 Pull Request로 합칩니다.
+
+## 법령·매뉴얼 추가하기
+
+1. 법제처 국가법령정보센터에서 조문 PDF를 받아 `data/laws/`에 넣습니다. (파일명은 영문 권장)
+2. 일상어 검색이 필요하면 `data/keywords.json`에 `"형법 제329조": "키워드, ..."` 형태로 추가합니다.
+3. 새 매뉴얼은 `data/manuals/`에 Markdown으로 넣고, 주제별로 `## 제목` 섹션을 나눕니다.
+4. `tests/retrieval_cases.json`에 질문과 정답(`expect`)을 추가하고 `python build_kb.py` → `python test_retrieval.py`.
+
+## VLM 파이프라인에서 쓰기
+
+```python
+from src.kb import get_retriever
+
+retriever = get_retriever(k=3)                 # doc_type="law" / "manual" 로 제한 가능
+docs = retriever.invoke("야간 매장 기물 파손 시 법적 조치 절차는?")
+context = "\n\n".join(d.page_content for d in docs)
+```
+
+## 알아둘 점
+
+- `keywords.json`의 키워드는 검색 보강용으로 팀에서 추가한 것이며 법령 원문이 아닙니다. 리포트에 조문을 인용할 때는 `[법령명 제N조(제목)]` 아래의 원문 부분을 기준으로 하세요.
+- 법령은 개정될 수 있으므로 PDF 상단의 시행일(메타데이터 `enforcement`)을 확인하세요.
