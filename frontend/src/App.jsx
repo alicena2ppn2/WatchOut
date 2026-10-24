@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import Header from "./components/Header.jsx";
+import Home from "./components/Home.jsx";
+import Console from "./components/console/Console.jsx";
+import { CASES } from "./data/cases.js";
+
+export default function App() {
+  const [page, setPage] = useState("home");
+  const [tab, setTab] = useState("home");
+  const [scrollTarget, setScrollTarget] = useState(null);
+  const [cases, setCases] = useState(CASES);
+  const [curId, setCurId] = useState(CASES[0].id);
+  const [toastMsg, setToastMsg] = useState({ text: "", on: false });
+  const toastTimer = useRef(null);
+
+  const toast = useCallback((text) => {
+    setToastMsg({ text, on: true });
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg((m) => ({ ...m, on: false })), 1800);
+  }, []);
+
+  // home | console | upload | guide
+  const go = (where) => {
+    const toConsole = where === "console";
+    setPage(toConsole ? "console" : "home");
+    setTab(where === "guide" ? "guide" : toConsole ? "console" : "home");
+    setScrollTarget({ id: toConsole || where === "home" ? null : where });
+  };
+
+  // 화면 전환이 렌더된 뒤에 스크롤
+  useEffect(() => {
+    if (!scrollTarget) return;
+    const el = scrollTarget.id && document.getElementById(scrollTarget.id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [scrollTarget]);
+
+  const onAnalyzed = () => {
+    setCurId(CASES[0].id);
+    go("console");
+    toast("분석 완료 — 의심 사건 2건이 감지되었습니다");
+  };
+
+  return (
+    <>
+      <Header tab={tab} onGo={go} />
+      {page === "home"
+        ? <Home onGo={go} onAnalyzed={onAnalyzed} />
+        : <Console cases={cases} setCases={setCases} curId={curId} onSelect={setCurId} toast={toast} />}
+      <footer>
+        <span><b>WatchOut!</b> 지능형 무인매장 안심 영상 관제 솔루션</span>
+        <span>고객센터 및 긴급 접수 지원: 1588-0000 (24시간 운영) · AI 보안인증 V2.4 Ready</span>
+      </footer>
+      <div className={`toast${toastMsg.on ? " on" : ""}`}>{toastMsg.text}</div>
+    </>
+  );
+}

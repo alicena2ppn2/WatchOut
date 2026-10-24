@@ -1,7 +1,41 @@
 # WatchOut! Frontend
 
 무인매장 점주를 위한 AI CCTV 이상행동 분석 서비스의 프론트엔드입니다.
-현재 화면 시안은 `index.html` 단일 파일로 구성되어 있습니다.
+React + Vite로 구성되어 있습니다.
+
+## 실행 방법
+
+```bash
+cd frontend
+npm install
+npm run dev      # 개발 서버 (http://localhost:5173)
+npm run build    # 배포용 빌드 (dist/)
+```
+
+## 폴더 구조
+
+```
+frontend/
+├─ index.html              # Vite 진입 HTML
+├─ src/
+│  ├─ main.jsx             # React 진입점
+│  ├─ App.jsx              # 화면 전환(소개 ↔ 관제), 사건 상태, 토스트
+│  ├─ index.css            # 전체 스타일
+│  ├─ assets/              # CCTV 샘플 이미지
+│  ├─ data/cases.js        # 데모 사건 데이터
+│  └─ components/
+│     ├─ Header.jsx
+│     ├─ Home.jsx          # 서비스 소개 및 영상 업로드
+│     ├─ icons.jsx
+│     └─ console/          # CCTV 분석 관제 (사건 검토)
+│        ├─ Console.jsx
+│        ├─ CaseList.jsx   # 좌측 사건 대기열
+│        ├─ Evidence.jsx   # 영상 재생 / 근거 프레임
+│        ├─ Summary.jsx    # 상황 요약 · 검증 결과
+│        ├─ Decision.jsx   # 승인 / 미승인
+│        └─ AfterPanel.jsx # 대응 안내 · 출처 · 112 경위 요약
+└─ vite.config.js
+```
 
 ## 화면 구성
 
