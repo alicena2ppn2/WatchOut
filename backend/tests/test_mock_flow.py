@@ -14,14 +14,14 @@ def _run(client, sample_video, mock=None, segment_count=None):
         config["mock"] = mock
     if segment_count is not None:
         config["segment_count"] = segment_count
-    r = client.post("/jobs", json={"video_id": video["id"], "config": config})
+    r = client.post("/analysis-jobs", json={"video_id": video["id"], "config": config})
     assert r.status_code == 202, r.text
-    return video, client.get(f"/jobs/{r.json()['id']}").json()
+    return video, client.get(f"/analysis-jobs/{r.json()['id']}").json()
 
 
 def _events(client, job_id, include_normal=False):
     q = "?include_normal=true" if include_normal else ""
-    return client.get(f"/jobs/{job_id}/events{q}").json()
+    return client.get(f"/analysis-jobs/{job_id}/events{q}").json()
 
 
 def test_full_mock_flow(client, sample_video):
@@ -72,7 +72,7 @@ def test_full_mock_flow(client, sample_video):
     assert part.status_code == 206 and len(part.content) == 100
 
     # 로그: 단계별 시간 기록, mock 비용·토큰은 기록하지 않음
-    logs = client.get(f"/jobs/{job['id']}/logs").json()
+    logs = client.get(f"/analysis-jobs/{job['id']}/logs").json()
     stages = [log["stage"] for log in logs]
     assert stages[:2] == ["PREPROCESSING", "ANALYZING"] and stages.count("VERIFYING") == 2
     assert all(log["started_at"] and log["finished_at"] for log in logs)
@@ -112,7 +112,7 @@ def test_empty_vlm_result_is_success(client, sample_video):
     _, job = _run(client, sample_video, mock={"vlm": "empty"})
     assert job["status"] == "SUCCEEDED"
     assert _events(client, job["id"], True) == []
-    analyzing = next(log for log in client.get(f"/jobs/{job['id']}/logs").json() if log["stage"] == "ANALYZING")
+    analyzing = next(log for log in client.get(f"/analysis-jobs/{job['id']}/logs").json() if log["stage"] == "ANALYZING")
     assert {s["status"] for s in analyzing["result"]["segments"]} == {"EMPTY"}
 
 
@@ -132,16 +132,16 @@ def test_bad_vlm_output_fails_job(client, sample_video, mode, message):
     assert job["stage"] == "ANALYZING"
     assert message in job["error_message"]
     assert _events(client, job["id"], True) == []  # 일부만 저장되지 않음
-    last = client.get(f"/jobs/{job['id']}/logs").json()[-1]
+    last = client.get(f"/analysis-jobs/{job['id']}/logs").json()[-1]
     assert last["status"] == "FAILED" and last["stage"] == "ANALYZING"
 
 
 def test_unknown_frame_and_time_details_logged(client, sample_video):
     _, job = _run(client, sample_video, mock={"vlm": "unknown_frame"})
-    detail = client.get(f"/jobs/{job['id']}/logs").json()[-1]["result"]["detail"]
+    detail = client.get(f"/analysis-jobs/{job['id']}/logs").json()[-1]["result"]["detail"]
     assert any("전처리에서 만든 프레임이 아닙니다" in e for e in detail["errors"])
     _, job = _run(client, sample_video, mock={"vlm": "time_out_of_range"})
-    detail = client.get(f"/jobs/{job['id']}/logs").json()[-1]["result"]["detail"]
+    detail = client.get(f"/analysis-jobs/{job['id']}/logs").json()[-1]["result"]["detail"]
     assert any("영상 길이" in e for e in detail["errors"])
 
 
@@ -151,7 +151,7 @@ def test_contradiction_triggers_reanalysis(client, sample_video):
     detail = client.get(f"/events/{unpaid['id']}").json()
     assert detail["verification_status"] == "SUPPORTED"
     assert detail["summary"].startswith("[MOCK 재분석]")
-    stages = [(log["stage"], log["event_id"]) for log in client.get(f"/jobs/{job['id']}/logs").json()]
+    stages = [(log["stage"], log["event_id"]) for log in client.get(f"/analysis-jobs/{job['id']}/logs").json()]
     assert ("REANALYZING", unpaid["id"]) in stages
 
 
@@ -162,7 +162,7 @@ def test_reanalysis_limit(client, sample_video, monkeypatch):
     detail = client.get(f"/events/{unpaid['id']}").json()
     assert detail["verification_status"] == "CONTRADICTED"
     assert "재분석 2회 후에도 반박" in detail["verification_reason"]
-    logs = client.get(f"/jobs/{job['id']}/logs").json()
+    logs = client.get(f"/analysis-jobs/{job['id']}/logs").json()
     assert sum(1 for log in logs if log["stage"] == "REANALYZING" and log["event_id"] == unpaid["id"]) == 2
 
 
@@ -201,7 +201,7 @@ def test_rag_empty_vs_error(client, sample_video):
 )
 def test_invalid_job_config_400(client, sample_video, config):
     video = upload(client, sample_video).json()
-    assert client.post("/jobs", json={"video_id": video["id"], "config": config}).status_code == 400
+    assert client.post("/analysis-jobs", json={"video_id": video["id"], "config": config}).status_code == 400
 
 
 def test_evidence_image_404_cases(client, sample_video):

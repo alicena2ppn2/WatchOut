@@ -77,6 +77,7 @@ class DecisionOut(ORM):
     decision: Decision
     note: str | None
     created_at: str
+    report_id: str | None = None  # 승인 시 자동으로 생성 요청된 리포트
 
 
 class EventOut(BaseModel):

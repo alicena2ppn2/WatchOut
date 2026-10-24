@@ -3,11 +3,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.models import EventDecision, ExecutionLog, Report
+from app.models import Event, EventDecision, ExecutionLog, Report
 from app.schemas import ExecutionLogOut, ReportOut
 from app.serializers import log_out, report_out
 from app.services.pipeline import run_report
-from app.services.review import ReportNotAllowed, create_report
+from app.services.review import ReportNotAllowed, create_report, latest_decision
 
 router = APIRouter(tags=["reports"])
 
@@ -26,6 +26,22 @@ def request_report(decision_id: int, background: BackgroundTasks, db: Session = 
     out = report_out(report)
     background.add_task(run_report, report.id)
     return out
+
+
+@router.get("/events/{event_id}/report", response_model=ReportOut)
+def get_event_report(event_id: str, db: Session = Depends(get_db)):
+    """승인된 사건의 최신 리포트. 최신 결정이 승인이 아니면 409, 아직 없으면 404."""
+    if db.get(Event, event_id) is None:
+        raise HTTPException(404, "사건을 찾을 수 없습니다")
+    decision = latest_decision(db, event_id)
+    if decision is None or decision.decision != "APPROVED":
+        raise HTTPException(409, "승인된 사건이 아닙니다")
+    report = db.scalars(
+        select(Report).where(Report.decision_id == decision.id).order_by(Report.created_at.desc()).limit(1)
+    ).first()
+    if report is None:
+        raise HTTPException(404, "리포트가 아직 생성되지 않았습니다")
+    return report_out(report)
 
 
 @router.get("/decisions/{decision_id}/reports", response_model=list[ReportOut])

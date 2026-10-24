@@ -15,8 +15,8 @@ def test_saved_results_and_event_list(client, sample_video, db):
     event_id, normal_id = seed_results(db, job_id, [SUSPICIOUS, NORMAL])
 
     # 기본 목록은 normal 제외, include_normal=true면 전체
-    assert [e["id"] for e in client.get(f"/jobs/{job_id}/events").json()] == [event_id]
-    all_ids = [e["id"] for e in client.get(f"/jobs/{job_id}/events?include_normal=true").json()]
+    assert [e["id"] for e in client.get(f"/analysis-jobs/{job_id}/events").json()] == [event_id]
+    all_ids = [e["id"] for e in client.get(f"/analysis-jobs/{job_id}/events?include_normal=true").json()]
     assert all_ids == [event_id, normal_id]
 
     detail = client.get(f"/events/{event_id}").json()

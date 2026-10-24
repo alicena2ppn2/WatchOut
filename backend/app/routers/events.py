@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -8,6 +8,8 @@ from app.models import Event, EventDecision, EvidenceFrame
 from app.schemas import DecisionCreate, DecisionOut, EventDetail
 from app.serializers import event_detail
 from app.services import storage
+from app.services.pipeline import run_report
+from app.services.review import create_report
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -45,13 +47,24 @@ def get_evidence_image(event_id: str, frame_id: str, db: Session = Depends(get_d
 
 
 @router.post("/{event_id}/decisions", response_model=DecisionOut, status_code=201)
-def create_decision(event_id: str, body: DecisionCreate, db: Session = Depends(get_db)):
-    """승인 여부를 바꾸면 새 이력을 추가한다. 점주 결정은 verification_status를 바꾸지 않는다."""
+def create_decision(
+    event_id: str, body: DecisionCreate, background: BackgroundTasks, db: Session = Depends(get_db)
+):
+    """승인·미승인을 새 이력으로 저장한다. 승인하면 검색·리포트 생성을 바로 시작한다.
+
+    점주 결정은 verification_status를 바꾸지 않는다.
+    """
     _get_event(db, event_id)
     decision = EventDecision(event_id=event_id, decision=body.decision, note=body.note)
     db.add(decision)
+    db.flush()
+    report = create_report(db, decision) if body.decision == "APPROVED" else None
     db.commit()
-    return decision
+    if report is not None:
+        background.add_task(run_report, report.id)
+    out = DecisionOut.model_validate(decision)
+    out.report_id = report.id if report else None
+    return out
 
 
 @router.get("/{event_id}/decisions", response_model=list[DecisionOut])

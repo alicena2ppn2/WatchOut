@@ -10,7 +10,7 @@ from app.ai.registry import validate_job_config
 from app.services.pipeline import DEFAULT_JOB_CONFIG, run_analysis
 from app.utils import dumps
 
-router = APIRouter(prefix="/jobs", tags=["jobs"])
+router = APIRouter(prefix="/analysis-jobs", tags=["analysis-jobs"])
 
 
 def _get_job(db: Session, job_id: str) -> AnalysisJob:

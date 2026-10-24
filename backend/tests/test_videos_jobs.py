@@ -64,7 +64,7 @@ def test_get_missing_video_404(client):
 
 
 def test_job_for_missing_video_404(client):
-    assert client.post("/jobs", json={"video_id": "nope"}).status_code == 404
+    assert client.post("/analysis-jobs", json={"video_id": "nope"}).status_code == 404
 
 
 def test_pipeline_failure_marks_job_failed(client, sample_video, monkeypatch):
@@ -75,11 +75,11 @@ def test_pipeline_failure_marks_job_failed(client, sample_video, monkeypatch):
 
     monkeypatch.setattr(pipeline, "save_vlm_results", boom)
     job_id = make_job(client, sample_video)
-    job = client.get(f"/jobs/{job_id}").json()
+    job = client.get(f"/analysis-jobs/{job_id}").json()
     assert job["status"] == "FAILED"
     assert job["stage"] == "ANALYZING"
     assert "VLM 호출 실패" in job["error_message"]
-    logs = client.get(f"/jobs/{job_id}/logs").json()
+    logs = client.get(f"/analysis-jobs/{job_id}/logs").json()
     assert logs[-1]["stage"] == "ANALYZING" and logs[-1]["status"] == "FAILED"
 
 
@@ -93,7 +93,7 @@ def test_delete_video_cascades_rows_and_files(client, sample_video, db):
     frame.parent.mkdir(parents=True, exist_ok=True)
     frame.write_bytes(b"jpg")
 
-    video_id = client.get(f"/jobs/{job_id}").json()["video_id"]
+    video_id = client.get(f"/analysis-jobs/{job_id}").json()["video_id"]
     video_file = next((storage.root() / "videos").glob(f"{video_id}.*"))
     assert client.delete(f"/videos/{video_id}").status_code == 204
 

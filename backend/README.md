@@ -25,6 +25,7 @@ uvicorn app.main:app --reload
 
 - API 문서: http://localhost:8000/docs
 - 데모용 문서 추가(선택): `python -m app.scripts.seed_mock_documents`
+- 평가 지표 내보내기: `python -m app.scripts.export_metrics --csv metrics.csv`
 
 ## Environment
 
@@ -46,15 +47,20 @@ uvicorn app.main:app --reload
 | `GET` | `/videos`, `/videos/{id}` | 영상 목록·정보 |
 | `GET` | `/videos/{id}/file` | 원본 영상 |
 | `DELETE` | `/videos/{id}` | 영상 및 관련 데이터 삭제 |
-| `POST` | `/jobs` | 분석 작업 생성 |
-| `GET` | `/jobs/{id}` | 작업 상태 |
-| `GET` | `/jobs/{id}/events` | 사건 목록 (`?include_normal=true`) |
-| `GET` | `/jobs/{id}/logs` | 실행 로그 |
+| `POST` | `/analysis-jobs` | 분석 작업 생성 |
+| `GET` | `/analysis-jobs/{id}` | 작업 상태 |
+| `GET` | `/analysis-jobs/{id}/events` | 사건 목록 (`?include_normal=true`) |
+| `GET` | `/analysis-jobs/{id}/logs` | 실행 로그 |
 | `GET` | `/events/{id}` | 사건 상세 |
 | `GET` | `/events/{id}/frames/{frame_id}/image` | 근거 프레임 이미지 |
-| `POST`, `GET` | `/events/{id}/decisions` | 승인·미승인 저장, 이력 |
-| `POST`, `GET` | `/decisions/{id}/reports` | 리포트 생성(승인 건만), 목록 |
+| `POST`, `GET` | `/events/{id}/decisions` | 승인·미승인 저장, 이력 (승인 시 리포트 생성 시작) |
+| `GET` | `/events/{id}/report` | 승인된 사건의 최신 리포트 |
+| `POST`, `GET` | `/decisions/{id}/reports` | 리포트 재생성, 목록 |
 | `GET` | `/reports/{id}`, `/reports/{id}/logs` | 리포트 결과, 로그 |
+| `GET` | `/analysis-jobs/{id}/metrics` | 작업별 처리 시간·단계별 시간·호출량 |
+| `GET` | `/metrics/summary` | 성공률, 처리 시간 통계, 비용 합계 (`?include_mock=false`) |
+
+> 토큰·비용은 실행 로그에 기록된 값만 합산합니다. mock이나 미기록 건은 `null`입니다.
 
 **Status**
 

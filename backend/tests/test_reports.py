@@ -34,13 +34,15 @@ def test_invalid_decision_value_422(client, sample_video, db):
 
 def test_report_for_latest_approval(client, sample_video, db):
     event_id = _event(client, sample_video, db)
+    # 리포트는 승인 전에는 조회할 수 없다
+    assert client.get(f"/events/{event_id}/report").status_code == 409
+
+    # 승인하면 리포트 생성이 바로 시작된다
     d = client.post(f"/events/{event_id}/decisions", json={"decision": "APPROVED"}).json()
+    assert d["report_id"]
 
-    r = client.post(f"/decisions/{d['id']}/reports")
-    assert r.status_code == 202
-    assert r.json()["status"] == "QUEUED"
-
-    report = client.get(f"/reports/{r.json()['id']}").json()
+    report = client.get(f"/events/{event_id}/report").json()
+    assert report["id"] == d["report_id"]
     assert report["status"] == "SUCCEEDED"
     assert report["event_id"] == event_id
     assert report["is_mock"] is True
@@ -56,9 +58,24 @@ def test_report_for_latest_approval(client, sample_video, db):
         ("RETRIEVAL", "SUCCEEDED", event_id), ("REPORT", "SUCCEEDED", event_id),
     ]
 
-    # 여러 번 생성하면 새 리포트 행
-    client.post(f"/decisions/{d['id']}/reports")
+    # 다시 생성하면 새 리포트 행이 생기고, 사건 리포트 조회는 최신 것을 준다
+    r = client.post(f"/decisions/{d['id']}/reports")
+    assert r.status_code == 202 and r.json()["status"] == "QUEUED"
     assert len(client.get(f"/decisions/{d['id']}/reports").json()) == 2
+    assert client.get(f"/events/{event_id}/report").json()["id"] == r.json()["id"]
+
+    # 이후 미승인으로 바꾸면 리포트 조회가 막힌다
+    client.post(f"/events/{event_id}/decisions", json={"decision": "REJECTED"})
+    assert client.get(f"/events/{event_id}/report").status_code == 409
+
+
+def test_rejected_decision_creates_no_report(client, sample_video, db):
+    event_id = _event(client, sample_video, db)
+    d = client.post(f"/events/{event_id}/decisions", json={"decision": "REJECTED"}).json()
+    assert d["report_id"] is None
+    assert client.get(f"/decisions/{d['id']}/reports").json() == []
+    assert client.get(f"/events/{event_id}/report").status_code == 409
+    assert client.get("/events/nope/report").status_code == 404
 
 
 def test_report_rejected_decision_409(client, sample_video, db):

@@ -54,7 +54,7 @@ def make_job(client, sample_video, mock: dict | None = None) -> str:
     """분석 작업 생성. 기본은 사건이 생기지 않는 mock(vlm=empty) — seed_results로 결과를 직접 넣을 때 사용."""
     video = upload(client, sample_video).json()
     config = {"mock": mock if mock is not None else {"vlm": "empty"}}
-    r = client.post("/jobs", json={"video_id": video["id"], "config": config})
+    r = client.post("/analysis-jobs", json={"video_id": video["id"], "config": config})
     assert r.status_code == 202, r.text
     return r.json()["id"]
 
