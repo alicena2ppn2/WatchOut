@@ -1,113 +1,145 @@
 # WatchOut! Backend
 
-무인 점포 CCTV 위험상황 분석 Agent의 백엔드(FastAPI) 초기 뼈대입니다.
+FastAPI 기반 백엔드. 영상 업로드부터 사건 검토, 리포트 생성까지의 흐름과 데이터를 관리합니다.
 
-> ⚠️ **초기 scaffold 단계입니다.** 영상 업로드와 분석 작업 상태 관리만 동작하며,
-> 실제 AI 분석·사건 탐지·승인·리포트 기능은 아직 없습니다. 아래 [구현 범위](#구현-범위)를 확인하세요.
+> 현재 AI 모듈(전처리·VLM·검증·RAG·리포트)은 mock으로 동작합니다.
+> mock 결과는 응답의 `is_mock: true`와 요약의 `[MOCK]` 표시로 구분됩니다.
 
-## 기술 스택
+## Flow
 
-- Python 3.10+
-- FastAPI, Uvicorn
-- SQLAlchemy 2.x (기본 SQLite)
-- pydantic-settings (`.env` 설정)
+```
+업로드 → 전처리 → VLM 분석 → 검증(반박 시 재분석) → 사건 검토 → 승인 → 문서 검색 → 리포트
+```
 
-## 실행 방법
+## Quick Start
 
 ```bash
 cd backend
-
-# 1) 가상환경 생성
 python -m venv .venv
-
-# 2) 가상환경 활성화
-# Windows (PowerShell)
-.venv\Scripts\Activate.ps1
-# macOS / Linux
-source .venv/bin/activate
-
-# 3) 의존성 설치
-pip install -r requirements.txt
-
-# 4) 환경 변수 파일 생성 (값은 필요에 맞게 수정)
-# Windows
-copy .env.example .env
-# macOS / Linux
-cp .env.example .env
-
-# 5) 서버 실행
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+cp .env.example .env               # Windows: copy .env.example .env
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-- API 문서(Swagger): http://localhost:8000/docs
-- 헬스 체크: http://localhost:8000/health
+- API 문서: http://localhost:8000/docs
+- 데모용 문서 추가(선택): `python -m app.scripts.seed_mock_documents`
+- 평가 지표 내보내기: `python -m app.scripts.export_metrics --csv metrics.csv`
 
-첫 실행 시 SQLite DB 파일(`watchout.db`)과 영상 저장 폴더(`storage/`)가 자동 생성됩니다.
-두 경로 모두 `.gitignore`에 포함되어 커밋되지 않습니다.
+## Environment
 
-### 환경 변수 (`.env`)
-
-| 이름 | 기본값 | 설명 |
+| Key | Default | Description |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///./watchout.db` | SQLAlchemy DB URL |
-| `STORAGE_DIR` | `./storage` | 업로드 영상 저장 위치 |
-| `MAX_UPLOAD_MB` | `500` | 업로드 최대 크기(MB) |
-
-`.env`는 커밋하지 마세요. 새 설정이 생기면 `.env.example`에 키만 추가합니다.
+| `DATABASE_URL` | `sqlite:///./watchout.db` | DB 주소 |
+| `STORAGE_DIR` | `./storage` | 영상·이미지 저장 경로 |
+| `MAX_UPLOAD_MB` | `500` | 업로드 최대 크기 |
+| `AI_PROVIDER` | `mock` | AI 모듈 구성 |
+| `VLM_TIME_BASIS` | `segment_seconds` | VLM 출력 시간 기준 |
+| `MAX_REANALYSIS_ATTEMPTS` | `1` | 재분석 최대 횟수 |
+| `MOCK_SEGMENT_COUNT` | `3` | mock 구간 수 |
 
 ## API
 
-| Method | Path | 설명 |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | 서버 상태 확인 |
-| POST | `/videos` | 영상 업로드 (`multipart/form-data`, 필드명 `file`; `.mp4` `.avi` `.mov` `.mkv`) |
-| GET | `/videos/{video_id}` | 영상 메타데이터 조회 |
-| DELETE | `/videos/{video_id}` | 영상 파일·메타데이터 삭제 (연결된 작업도 함께 삭제) |
-| POST | `/jobs` | 분석 작업 생성 (`{"video_id": 1}`) → `202` |
-| GET | `/jobs/{job_id}` | 분석 작업 상태·진행률 조회 |
+| `POST` | `/videos` | 영상 업로드 |
+| `GET` | `/videos`, `/videos/{id}` | 영상 목록·정보 |
+| `GET` | `/videos/{id}/file` | 원본 영상 |
+| `DELETE` | `/videos/{id}` | 영상 및 관련 데이터 삭제 |
+| `POST` | `/analysis-jobs` | 분석 작업 생성 |
+| `GET` | `/analysis-jobs/{id}` | 작업 상태 |
+| `GET` | `/analysis-jobs/{id}/events` | 사건 목록 (`?include_normal=true`) |
+| `GET` | `/analysis-jobs/{id}/logs` | 실행 로그 |
+| `GET` | `/events/{id}` | 사건 상세 |
+| `GET` | `/events/{id}/frames/{frame_id}/image` | 근거 프레임 이미지 |
+| `POST`, `GET` | `/events/{id}/decisions` | 승인·미승인 저장, 이력 (승인 시 리포트 생성 시작) |
+| `GET` | `/events/{id}/report` | 승인된 사건의 최신 리포트 |
+| `POST`, `GET` | `/decisions/{id}/reports` | 리포트 재생성, 목록 |
+| `GET` | `/reports/{id}`, `/reports/{id}/logs` | 리포트 결과, 로그 |
+| `GET` | `/analysis-jobs/{id}/metrics` | 작업별 처리 시간·단계별 시간·호출량 |
+| `GET` | `/metrics/summary` | 성공률, 처리 시간 통계, 비용 합계 (`?include_mock=false`) |
 
-작업 상태: `queued` → `preprocessing` → `analyzing` → `verifying` → `retrieving` → `completed` (실패 시 `failed`)
+> 토큰·비용은 실행 로그에 기록된 값만 합산합니다. mock이나 미기록 건은 `null`입니다.
 
-## 구현 범위
+**Status**
 
-### ✅ 구현됨
+- Job: `QUEUED` → `RUNNING` → `SUCCEEDED` / `FAILED`
+- Event type: `unpaid_exit` `vandalism` `long_stay` `smoking` `normal` `unclear`
+- Verification: `PENDING` `SUPPORTED` `CONTRADICTED` `INSUFFICIENT`
+- Report guidance: `AVAILABLE` `NOT_FOUND`
 
-- 영상 업로드 · 조회 · 삭제
-- 분석 작업 생성 · 상태 조회
-- DB 테이블 2개: `videos`, `analysis_jobs`
-- 프론트엔드 개발 서버용 CORS 허용 (`localhost:5173`, `localhost:3000`)
+## Mock Scenarios
 
-### 🚧 Placeholder
+작업 생성 시 `config.mock`으로 예외 상황을 재현할 수 있습니다.
 
-- `app/services/pipeline.py`의 분석 파이프라인은 **상태값과 진행률만 순서대로 바꾸는 자리표시자**입니다.
-  실제 영상 처리나 AI 호출은 하지 않으며, 작업 생성 직후 곧바로 `completed`가 됩니다.
-- 작업 실행은 FastAPI `BackgroundTasks`를 쓰고 있어, 분석이 길어지면 별도 작업 큐·워커로 바꿔야 합니다.
+```json
+{ "video_id": "...", "config": { "mock": { "vlm": "empty" } } }
+```
 
-### ❌ 아직 미구현
+| Key | Values |
+|---|---|
+| `vlm` | `default` `empty` `invalid_json` `bad_schema` `unknown_frame` `time_out_of_range` `error` |
+| `verify` | `default` `contradict_then_support` `always_contradict` `insufficient` |
+| `rag` | `default` `empty` `error` |
 
-- ERD 초안의 **10개 테이블 전체** (현재는 `videos`, `analysis_jobs` 2개만 존재)
-- **실제 AI 연동**: 구간 선정·Video VLM 분석(`vlm/`), 근거 검증·대응 문서 검색(`rag/`)
-- **사건(사건 후보·근거 프레임)** 생성·조회
-- **승인** 흐름과 승인 이력
-- **리포트** 생성·조회
-- 영상 목록 조회, 인증·권한, 마이그레이션(Alembic), 자동화 테스트
+## Module Integration
 
-## 폴더 구조
+`app/ai/interfaces.py`의 인터페이스를 구현한 뒤 `app/ai/registry.py`에 등록하면 됩니다. 라우터와 DB는 수정하지 않습니다.
+
+| Module | Interface | Output |
+|---|---|---|
+| 전처리 | `Preprocessor.run` | 구간, 프레임(`frame_id`, 시점, 이미지 경로), 체류 시간 |
+| VLM | `VlmAnalyzer.analyze` | 아래 규격의 JSON 텍스트 |
+| 검증 | `Verifier.verify` | 주장별 `SUPPORTED` / `CONTRADICTED` / `INSUFFICIENT` + 사유 |
+| 검색 | `Retriever.search` | `document_chunks` ID 목록 (결과 없음은 빈 목록, 장애는 `RetrievalError`) |
+| 리포트 | `ReportGenerator.generate` | 안내 문장 + 근거 chunk ID |
+
+**VLM output**
+
+```json
+{
+  "video_id": "...", "segment_id": "seg_01",
+  "start_time": 14.0, "end_time": 31.5,
+  "event_type": "unpaid_exit",
+  "summary": "...",
+  "claims": [{ "claim_id": "c1", "text": "...", "frame_ids": ["f_0312"] }],
+  "people_count": 1,
+  "confidence": "high",
+  "uncertain_points": ["..."]
+}
+```
+
+- `frame_ids`는 전처리에서 받은 ID만 허용합니다.
+- 시간은 `VLM_TIME_BASIS`에 따라 원본 영상 기준 초로 변환해 저장합니다.
+
+## Open Decisions
+
+- VLM 출력 시간 표현과 기준
+- 사건 유형 코드 확정 (`유기` 추가 여부)
+- 우선순위(`priority`) 산정 기준
+- `confidence`별 처리 기준
+- 검증 결과 종합 규칙
+- 문서 적재 및 검색 결과 형식
+
+## Test
+
+```bash
+pytest
+```
+
+임시 DB와 저장소에서 실행되며 외부 API를 호출하지 않습니다.
+
+## Structure
 
 ```
 backend/
 ├── app/
-│   ├── main.py            # FastAPI 앱, CORS, 라우터 등록, /health
-│   ├── config.py          # .env 설정 로드
-│   ├── db.py              # SQLAlchemy 엔진·세션
-│   ├── models.py          # Video, AnalysisJob
-│   ├── schemas.py         # 요청·응답 스키마
-│   ├── routers/
-│   │   ├── videos.py      # /videos
-│   │   └── jobs.py        # /jobs
-│   └── services/
-│       └── pipeline.py    # 분석 파이프라인 (placeholder)
-├── requirements.txt
-├── .env.example
-└── .gitignore
+│   ├── ai/          # AI 모듈 인터페이스, mock, registry
+│   ├── routers/     # API 엔드포인트
+│   ├── services/    # 파이프라인, 결과 처리, 검증, 저장소
+│   ├── models.py    # DB 모델
+│   └── schemas.py   # 요청·응답 스키마
+├── migrations/      # Alembic
+└── tests/
 ```
