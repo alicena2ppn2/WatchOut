@@ -1,0 +1,48 @@
+# WatchOut!
+
+무인 점포 CCTV 영상에서 이상상황 의심 구간을 찾아 근거 장면과 함께 설명하고, 공개 법률·신고 절차 문서를 바탕으로 대응 리포트를 만드는 AI Agent입니다.
+
+> 시스템은 의심 구간과 근거만 제시하며, 신고 등 최종 판단은 점주가 합니다.
+
+## Pipeline
+
+```
+영상 업로드 → 의심 구간 선정 → 상황 분석(VLM) → 근거 검증 → 점주 승인 → 대응 문서 검색(RAG) → 리포트
+```
+
+대상 유형: 절도 · 파손 · 흡연 · 유기 · 장시간 체류
+
+## Structure
+
+| Folder | Role | Stack |
+|---|---|---|
+| `frontend/` | 업로드, 진행 상태, 리포트 화면 | React |
+| `backend/` | API 서버, 분석 작업 관리, DB | FastAPI, SQLite |
+| `vlm/` | 구간 선정, 영상 분석 | Qwen3-VL |
+| `rag/` | 대응 문서 검색, 근거 검증 | BGE-M3, Chroma, bge-reranker |
+
+## Getting Started
+
+각 폴더의 README를 참고하세요.
+
+- Backend: [backend/README.md](backend/README.md)
+
+## Branch
+
+- `main`은 데모 가능한 상태만 유지하며, PR로만 병합합니다.
+- 각자 파트 브랜치에서 작업하고, 기능 단위가 크면 `backend/upload-api`처럼 분리합니다.
+- 작업 전 `main`의 최신 내용을 받아오고, 주 1회 이상 병합합니다.
+- 자기 파트 폴더 밖을 수정할 때는 PR에 이유를 적습니다.
+
+## Commit
+
+```
+feat: 기능 추가
+fix: 버그 수정
+docs: 문서 수정
+refactor / test / chore
+```
+
+## Data
+
+영상, 모델 가중치, `.env`는 저장소에 올리지 않습니다. 공유가 필요하면 팀 드라이브에 두고 경로만 문서에 남깁니다.
