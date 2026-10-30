@@ -30,7 +30,7 @@ AI-Hub에서 제공하는 이상행동 및 구매행동 데이터를 대상으�
 | Dumping | 75 |
 | **Total** | **300** |
 
-### `select_normal_150.py`
+### `select_normal_100.py`
 
 **정상 구매행동 영상 선별**
 
