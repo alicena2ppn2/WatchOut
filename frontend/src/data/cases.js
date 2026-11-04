@@ -3,8 +3,6 @@ import imgF1 from "../assets/f1.jpg";
 import imgF2 from "../assets/f2.jpg";
 import imgF3 from "../assets/f3.jpg";
 
-export const HUD_IMG = imgMain;
-
 export const CASES = [
   {
     id:"c1", prio:1, status:"pending", time:"10:44",
@@ -99,14 +97,14 @@ export const SOURCES = [
 
 export const STEPS = [
   {t:"원본 영상 보존", d:"해당 구간 원본을 별도 저장하고 덮어쓰기를 막아 두세요. [S2]"},
-  {t:"112 신고 접수", d:"아래 자동 작성된 경위 요약을 그대로 전달하면 됩니다. [S3]"},
+  {t:"112 신고 접수", d:"위에 자동 작성된 경위 요약을 그대로 전달하면 됩니다. [S3]"},
   {t:"재고·결제 대조", d:"피해 품목 수량과 해당 시간 POS 내역을 맞춰 보세요. [S1]"}
 ];
 
 export const STATUS = {
-  pending:{l:"확인 필요", c:"s-pending", o:false},
-  approved:{l:"승인됨", c:"s-approved", o:true},
-  rejected:{l:"미승인", c:"s-rejected", o:true}
+  pending:{l:"확인 필요", c:"s-pending"},
+  approved:{l:"승인됨", c:"s-approved"},
+  rejected:{l:"미승인", c:"s-rejected"}
 };
 
 export const VERDICT = {sup:["지지","v-sup"], ref:["반박","v-ref"], und:["판단 불가","v-und"]};
