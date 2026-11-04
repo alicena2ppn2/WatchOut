@@ -3,8 +3,6 @@ import imgF1 from "../assets/f1.jpg";
 import imgF2 from "../assets/f2.jpg";
 import imgF3 from "../assets/f3.jpg";
 
-export const HUD_IMG = imgMain;
-
 export const CASES = [
   {
     id:"c1", prio:1, status:"pending", time:"10:44",
@@ -104,9 +102,9 @@ export const STEPS = [
 ];
 
 export const STATUS = {
-  pending:{l:"확인 필요", c:"s-pending", o:false},
-  approved:{l:"승인됨", c:"s-approved", o:true},
-  rejected:{l:"미승인", c:"s-rejected", o:true}
+  pending:{l:"확인 필요", c:"s-pending"},
+  approved:{l:"승인됨", c:"s-approved"},
+  rejected:{l:"미승인", c:"s-rejected"}
 };
 
 export const VERDICT = {sup:["지지","v-sup"], ref:["반박","v-ref"], und:["판단 불가","v-und"]};

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CamIcon, GridIcon, PauseIcon, PlayIcon } from "../icons.jsx";
+import { CamIcon, PauseIcon, PlayIcon } from "../icons.jsx";
 
 function addSec(hms, s) {
   const [h, m, x] = hms.split(":").map(Number);
@@ -8,7 +8,6 @@ function addSec(hms, s) {
 }
 
 export default function Evidence({ c }) {
-  const [view, setView] = useState("video");
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -36,63 +35,56 @@ export default function Evidence({ c }) {
   const p = (t / c.dur) * 100;
 
   return (
-    <section className="panel">
+    <section className="evidence">
       <div className="vhead">
-        <i className="rec"></i>
-        <h2>{c.cam} 녹화 영상</h2>
-        <span className="range mono">{c.range[0]} ~ {c.range[1]}</span>
-        <div className="seg" role="group" aria-label="보기 전환">
-          <button type="button" aria-pressed={view === "video"} onClick={() => setView("video")}><PlayIcon />영상 재생</button>
-          <button type="button" aria-pressed={view === "frames"} onClick={() => setView("frames")}><GridIcon strokeWidth={2.2} />근거 프레임 보기</button>
+        <div>
+          <h2>{c.title}</h2>
+          <span className="sub"><i className="rec"></i>{c.cam} · {c.range[0]} ~ {c.range[1]}</span>
         </div>
       </div>
 
-      <div hidden={view !== "video"}>
-        <div className="stage">
-          {c.img ? (
-            <>
-              <img src={c.img} alt={`${c.cam} 녹화 화면`} />
-              {c.flag && <span className="flag">⚠ {c.flag}</span>}
-            </>
-          ) : (
-            <div className="noimg">
-              <div className="osd">{c.range[0]} (KST)<br />{c.camId} <em>[REC]</em><br />SEOUL/GS25-089</div>
-              <div className="c"><CamIcon />데모 데이터: 이 사건의 영상 미리보기는 없습니다</div>
-            </div>
-          )}
-        </div>
+      <div className="stage">
+        {c.img ? (
+          <>
+            <img src={c.img} alt={`${c.cam} 녹화 화면`} />
+            {c.flag && <span className="flag">{c.flag}</span>}
+          </>
+        ) : (
+          <div className="noimg">
+            <div className="osd">{c.range[0]} (KST)<br />{c.camId} <em>[REC]</em></div>
+            <div className="c"><CamIcon />이 사건의 영상 미리보기는 없습니다</div>
+          </div>
+        )}
         <div className="controls">
           <button className="play" type="button" aria-label={playing ? "일시정지" : "재생"} onClick={togglePlay}>
             {playing ? <PauseIcon /> : <PlayIcon />}
           </button>
-          <span className="tc">{addSec(c.range[0], t)} <span>/ {c.range[1]}</span></span>
           <div className="track" onClick={seek}>
             <div className="sus" style={{ left: `${(c.sus[0] / c.dur) * 100}%`, width: `${((c.sus[1] - c.sus[0]) / c.dur) * 100}%` }}></div>
             <div className="prog" style={{ width: `${p}%` }}></div>
             <div className="head" style={{ left: `${p}%` }}></div>
           </div>
-          <span className="speed">배속 1.0x</span>
+          <span className="tc">{addSec(c.range[0], t)}</span>
         </div>
       </div>
 
-      <div hidden={view !== "frames"}>
-        <div className="frames-note"><span>사건 진행 단계별 핵심 근거 장면</span><span>클릭 시 해당 구간으로 이동</span></div>
-        <div className="frames">
-          {c.frames.map((f) => (
-            <button
-              key={f.st}
-              className={`frame ${f.key ? "key" : ""}`}
-              type="button"
-              onClick={() => { setT(f.at); setPlaying(false); setView("video"); }}
-            >
-              <div className="th">
-                {f.img ? <img src={f.img} alt="" /> : <div className="noimg"></div>}
-                <span className="st">{f.st}</span><span className="ts">{f.ts}</span>
-              </div>
-              <div className="cap"><b>{f.t}</b>{f.d && <span>{f.d}</span>}</div>
-            </button>
-          ))}
-        </div>
+      <div className="frames">
+        {c.frames.map((f, i) => (
+          <button
+            key={f.st}
+            className={`frame${f.key ? " key" : ""}`}
+            type="button"
+            title="클릭하면 해당 장면으로 이동합니다"
+            onClick={() => { setT(f.at); setPlaying(false); }}
+          >
+            <div className="th">
+              {f.img ? <img src={f.img} alt="" /> : <div className="noimg"></div>}
+              <span className="st">{String(i + 1).padStart(2, "0")} · {f.st.replace(/^\d단계:\s*/, "")}</span>
+              <span className="ts">{f.ts}</span>
+            </div>
+            <div className="cap"><b>{f.t}</b>{f.d && <span>{f.d}</span>}</div>
+          </button>
+        ))}
       </div>
     </section>
   );

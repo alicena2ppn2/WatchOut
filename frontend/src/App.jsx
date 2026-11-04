@@ -12,6 +12,14 @@ export default function App() {
   const [curId, setCurId] = useState(CASES[0].id);
   const [toastMsg, setToastMsg] = useState({ text: "", on: false });
   const toastTimer = useRef(null);
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("wo-theme") || "light"; } catch { return "light"; }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("wo-theme", theme); } catch { /* 저장 불가 환경 */ }
+  }, [theme]);
 
   const toast = useCallback((text) => {
     setToastMsg({ text, on: true });
@@ -43,13 +51,13 @@ export default function App() {
 
   return (
     <>
-      <Header tab={tab} onGo={go} />
+      <Header tab={tab} onGo={go} theme={theme} onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))} />
       {page === "home"
-        ? <Home onGo={go} onAnalyzed={onAnalyzed} />
+        ? <Home onAnalyzed={onAnalyzed} />
         : <Console cases={cases} setCases={setCases} curId={curId} onSelect={setCurId} toast={toast} />}
       <footer>
         <span><b>WatchOut!</b> 지능형 무인매장 안심 영상 관제 솔루션</span>
-        <span>고객센터 및 긴급 접수 지원: 1588-0000 (24시간 운영) · AI 보안인증 V2.4 Ready</span>
+        <span>고객센터 1588-0000 (24시간)</span>
       </footer>
       <div className={`toast${toastMsg.on ? " on" : ""}`}>{toastMsg.text}</div>
     </>

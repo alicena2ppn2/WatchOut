@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { CamIcon } from "../icons.jsx";
 import StatusPill from "./StatusPill.jsx";
 
 const FILTERS = [
@@ -9,7 +8,7 @@ const FILTERS = [
   { f: "rejected", label: "미승인" },
 ];
 
-const KEY_COLOR = { pending: "var(--amber)", approved: "var(--mint)", rejected: "var(--ink-3)" };
+const PRIO = { 1: ["긴급", "prio-high"], 2: ["높음", "prio-mid"] };
 
 export default function CaseList({ cases, curId, onSelect }) {
   const [filter, setFilter] = useState("all");
@@ -20,27 +19,26 @@ export default function CaseList({ cases, curId, onSelect }) {
 
   return (
     <aside>
-      <section className="panel">
-        <div className="ph">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
-          <span>사건 후보<small style={{ display: "block", fontWeight: 500, color: "var(--ink-3)", fontSize: "11.5px" }}>우선순위순</small></span>
-          <span className="sub">확인 필요 {pending} / {cases.length}건</span>
-        </div>
-        <div className="tabs" role="group" aria-label="상태 필터">
-          {FILTERS.map((x) => (
-            <button key={x.f} type="button" aria-pressed={filter === x.f} onClick={() => setFilter(x.f)}>{x.label}</button>
-          ))}
-        </div>
-      </section>
+      <div className="list-head">
+        <h2>사건 후보</h2>
+        <span>확인 필요 <b>{pending}</b> / {cases.length}건</span>
+      </div>
+      <div className="tabs" role="group" aria-label="상태 필터">
+        {FILTERS.map((x) => (
+          <button key={x.f} type="button" aria-pressed={filter === x.f} onClick={() => setFilter(x.f)}>{x.label}</button>
+        ))}
+      </div>
       <div className="list">
-        {items.length ? items.map((c) => (
-          <button key={c.id} className="case" type="button" aria-current={c.id === curId} onClick={() => onSelect(c.id)}>
-            <div className="row"><StatusPill status={c.status} /><span className="prio">P{c.prio}</span><span className="time">오늘 {c.time}</span></div>
-            <h3>{c.title}</h3>
-            <p>{c.desc}</p>
-            <div className="meta"><CamIcon />{c.camShort}<span className="k" style={{ color: KEY_COLOR[c.status] }}>{c.key}</span></div>
-          </button>
-        )) : <div className="panel empty">해당 상태의 사건이 없습니다.</div>}
+        {items.length ? items.map((c) => {
+          const [pl, pc] = PRIO[c.prio] || ["보통", "prio-low"];
+          return (
+            <button key={c.id} className="case" type="button" aria-current={c.id === curId} onClick={() => onSelect(c.id)}>
+              <div className="row"><span className={`prio ${pc}`}>{pl}</span><StatusPill status={c.status} /></div>
+              <h3>{c.title}</h3>
+              <p>{c.camShort} · 오늘 {c.time}</p>
+            </button>
+          );
+        }) : <div className="empty">해당 상태의 사건이 없습니다.</div>}
       </div>
     </aside>
   );
