@@ -27,6 +27,7 @@ MEDIA_TYPES = {".mp4": "video/mp4", ".avi": "video/x-msvideo", ".mov": "video/qu
 def upload_video(
     file: UploadFile,
     recorded_at: str | None = Form(default=None, description="타임존 포함 촬영 시작 시각. 모르면 비움"),
+    camera_name: str | None = Form(default=None, max_length=100, description="화면 표시용 카메라 이름"),
     db: Session = Depends(get_db),
 ):
     ext = Path(file.filename or "").suffix.lower()
@@ -63,6 +64,7 @@ def upload_video(
         storage_key=storage_key,
         duration_sec=duration,
         recorded_at=recorded_utc,
+        camera_name=camera_name or None,
     )
     db.add(video)
     db.commit()

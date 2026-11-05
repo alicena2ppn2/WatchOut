@@ -1,10 +1,13 @@
 """ORM 객체 → 응답 스키마 (JSON 컬럼은 파싱해서 내려준다)"""
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.registry import PROVIDERS, get_providers
 from app.models import AnalysisJob, Event, ExecutionLog, Report, Video
 from app.schemas import (
-    Claim,
+    ClaimOut,
     DecisionOut,
     EventDetail,
     EventOut,
@@ -32,6 +35,7 @@ def video_out(v: Video) -> VideoOut:
         recorded_at=v.recorded_at,
         created_at=v.created_at,
         file_url=f"/videos/{v.id}/file",
+        camera_name=v.camera_name,
         dataset_video_id=v.dataset_video_id,
         split=v.split,
         source=v.source,
@@ -57,12 +61,35 @@ def job_out(job: AnalysisJob) -> JobOut:
     )
 
 
+def _wall_clock(recorded_at: str | None, sec: float) -> str | None:
+    if not recorded_at:
+        return None
+    start = datetime.fromisoformat(recorded_at.replace("Z", "+00:00"))
+    return (start + timedelta(seconds=sec)).astimezone(timezone.utc).isoformat(timespec="milliseconds").replace(
+        "+00:00", "Z")
+
+
+def _claim_verdicts(db: Session, event_id: str) -> dict[str, dict]:
+    log = db.scalars(
+        select(ExecutionLog)
+        .where(ExecutionLog.event_id == event_id, ExecutionLog.stage == "VERIFYING",
+               ExecutionLog.status == "SUCCEEDED")
+        .order_by(ExecutionLog.started_at.desc(), ExecutionLog.id.desc())
+    ).first()
+    claims = (loads(log.result_json, {}) or {}).get("claims", []) if log else []
+    return {c["claim_id"]: c for c in claims}
+
+
 def _event_base(db: Session, e: Event) -> dict:
     latest = latest_decision(db, e.id)
+    video = e.job.video
     return dict(
         id=e.id,
         analysis_job_id=e.analysis_job_id,
         video_id=e.job.video_id,
+        camera_name=video.camera_name,
+        start_at=_wall_clock(video.recorded_at, e.start_sec),
+        end_at=_wall_clock(video.recorded_at, e.end_sec),
         is_mock=job_is_mock(e.job),
         segment_id=e.segment_id,
         candidate_source=e.candidate_source,
@@ -88,9 +115,14 @@ def event_out(db: Session, e: Event) -> EventOut:
 
 def event_detail(db: Session, e: Event) -> EventDetail:
     base, latest = _event_base(db, e)
+    verdicts = _claim_verdicts(db, e.id)
     return EventDetail(
         **base,
-        claims=[Claim(**c) for c in loads(e.claims_json, [])],
+        claims=[
+            ClaimOut(**c, verdict=v.get("verdict"), verdict_reason=v.get("reason"))
+            for c in loads(e.claims_json, [])
+            for v in [verdicts.get(c["claim_id"], {})]
+        ],
         uncertain_points=loads(e.uncertain_points_json, []),
         verification_reason=e.verification_reason,
         evidence_frames=[

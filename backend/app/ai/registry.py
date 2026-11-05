@@ -13,10 +13,12 @@ from collections.abc import Callable
 from typing import Any
 
 from app.ai.interfaces import Providers
-from app.ai.mock import MOCK_SCENARIOS, build_mock_providers
+from app.ai.mock import MOCK_SCENARIOS, build_mock_providers, build_mock_rag_providers
 
 PROVIDERS: dict[str, Callable[[], Providers]] = {
     "mock": build_mock_providers,
+    # 분석은 mock, 법령 검색은 rag/ 모듈 (RAG_DIR, rag 의존성·인덱스 필요)
+    "mock+rag": build_mock_rag_providers,
 }
 
 
@@ -37,7 +39,7 @@ def validate_job_config(config: dict[str, Any]) -> None:
     if provider not in PROVIDERS:
         raise UnknownProvider(f"등록되지 않은 AI provider입니다: {provider} (사용 가능: {', '.join(PROVIDERS)})")
     mock = config.get("mock") or {}
-    if mock and provider != "mock":
+    if mock and not provider.startswith("mock"):
         raise ValueError("mock 시나리오는 provider가 mock일 때만 쓸 수 있습니다")
     if not isinstance(mock, dict):
         raise ValueError("mock 설정은 객체여야 합니다")

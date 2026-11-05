@@ -23,9 +23,9 @@ from app.utils import new_id, utc_now
 RUN_STATUSES = ("QUEUED", "RUNNING", "SUCCEEDED", "FAILED")
 JOB_STAGES = ("PREPROCESSING", "ANALYZING", "VERIFYING")
 # 유형 코드는 데이터 담당이 최종 변경하면 이 목록·문서를 함께 수정한다.
-EVENT_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "dumping", "normal", "unclear")
+EVENT_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "abandonment", "normal", "unclear")
 # 이상행동(평가·정답 라벨 대상). normal·unclear는 사건이 아니다.
-ABNORMAL_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "dumping")
+ABNORMAL_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "abandonment")
 # 사건 후보 구간을 어디서 만들었는지. xml은 데이터셋 주석에서 온 조건부 실험용 구간이다.
 CANDIDATE_SOURCES = ("uniform", "xml", "manual")
 SPLITS = ("dev", "test")
@@ -56,6 +56,7 @@ class Video(Base):
     storage_key: Mapped[str] = mapped_column(Text)
     duration_sec: Mapped[float] = mapped_column(Float)
     recorded_at: Mapped[str | None] = mapped_column(Text)
+    camera_name: Mapped[str | None] = mapped_column(Text)  # 화면 표시용 (예: "2번 카메라 (스낵/음료 매대)")
     created_at: Mapped[str] = mapped_column(Text, default=utc_now)
     # ── 평가용 메타데이터 ──
     dataset_video_id: Mapped[str | None] = mapped_column(Text, unique=True)  # 원본 데이터셋 파일 ID

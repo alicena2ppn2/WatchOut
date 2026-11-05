@@ -30,7 +30,7 @@ def apply_video_meta(db: Session, video: Video, meta: dict[str, Any]) -> None:
         if other is not None and other.id != video.id:
             raise DuplicateDatasetId(f"dataset_video_id '{meta['dataset_video_id']}'는 다른 영상에 이미 있습니다")
         video.dataset_video_id = meta["dataset_video_id"]
-    for key in ("split", "source", "license_note"):
+    for key in ("camera_name", "split", "source", "license_note"):
         if key in meta:
             setattr(video, key, meta[key])
     if meta.get("scenario_tags") is not None:

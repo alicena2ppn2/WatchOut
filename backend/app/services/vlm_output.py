@@ -86,8 +86,11 @@ def normalize_items(
         if it.segment_id != segment.segment_id:
             errors.append(f"{where}: 요청한 구간({segment.segment_id})이 아닌 결과입니다")
         try:
-            start = to_source_seconds(it.start_time, basis=basis, segment=segment, recorded_at=recorded_at)
-            end = to_source_seconds(it.end_time, basis=basis, segment=segment, recorded_at=recorded_at)
+            if it.start_sec is not None:  # 원본 기준 초는 변환하지 않는다
+                start, end = round(it.start_sec, 3), round(it.end_sec, 3)
+            else:
+                start = to_source_seconds(it.start_time, basis=basis, segment=segment, recorded_at=recorded_at)
+                end = to_source_seconds(it.end_time, basis=basis, segment=segment, recorded_at=recorded_at)
         except TimeConversionError as e:
             errors.append(f"{where}: 시간 변환 실패 — {e}")
             continue
