@@ -23,7 +23,13 @@ from app.utils import new_id, utc_now
 RUN_STATUSES = ("QUEUED", "RUNNING", "SUCCEEDED", "FAILED")
 JOB_STAGES = ("PREPROCESSING", "ANALYZING", "VERIFYING")
 # 유형 코드는 데이터 담당이 최종 변경하면 이 목록·문서를 함께 수정한다.
-EVENT_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "normal", "unclear")
+EVENT_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "dumping", "normal", "unclear")
+# 이상행동(평가·정답 라벨 대상). normal·unclear는 사건이 아니다.
+ABNORMAL_TYPES = ("unpaid_exit", "vandalism", "long_stay", "smoking", "dumping")
+# 사건 후보 구간을 어디서 만들었는지. xml은 데이터셋 주석에서 온 조건부 실험용 구간이다.
+CANDIDATE_SOURCES = ("uniform", "xml", "manual")
+SPLITS = ("dev", "test")
+LABEL_STATUSES = ("UNLABELED", "LABELED")
 CONFIDENCES = ("high", "medium", "low")
 VERIFICATION_STATUSES = ("PENDING", "SUPPORTED", "CONTRADICTED", "INSUFFICIENT")
 DECISIONS = ("APPROVED", "REJECTED")
@@ -39,7 +45,11 @@ def _in(column: str, values: tuple[str, ...]) -> str:
 # ── 영상·분석 ─────────────────────────────────────────────
 class Video(Base):
     __tablename__ = "videos"
-    __table_args__ = (CheckConstraint("duration_sec >= 0", name="ck_videos_duration"),)
+    __table_args__ = (
+        CheckConstraint("duration_sec >= 0", name="ck_videos_duration"),
+        CheckConstraint(f"split IS NULL OR {_in('split', SPLITS)}", name="ck_videos_split"),
+        CheckConstraint(_in("label_status", LABEL_STATUSES), name="ck_videos_label_status"),
+    )
 
     id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
     original_name: Mapped[str] = mapped_column(Text)
@@ -47,9 +57,21 @@ class Video(Base):
     duration_sec: Mapped[float] = mapped_column(Float)
     recorded_at: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[str] = mapped_column(Text, default=utc_now)
+    # ── 평가용 메타데이터 ──
+    dataset_video_id: Mapped[str | None] = mapped_column(Text, unique=True)  # 원본 데이터셋 파일 ID
+    split: Mapped[str | None] = mapped_column(Text)  # 영상 단위 분할 (dev / test)
+    source: Mapped[str | None] = mapped_column(Text)  # 영상 출처
+    license_note: Mapped[str | None] = mapped_column(Text)  # 이용 조건
+    scenario_tags_json: Mapped[str] = mapped_column(Text, default="[]")  # 예: ["low_light", "occlusion"]
+    # LABELED인데 라벨이 0건이면 이상행동이 없는 정상 영상으로 본다 (오탐 계산 대상)
+    label_status: Mapped[str] = mapped_column(Text, default="UNLABELED")
 
     jobs: Mapped[list["AnalysisJob"]] = relationship(
         back_populates="video", cascade="all, delete-orphan", passive_deletes=True
+    )
+    labels: Mapped[list["GroundTruthLabel"]] = relationship(
+        back_populates="video", cascade="all, delete-orphan", passive_deletes=True,
+        order_by="GroundTruthLabel.start_sec",
     )
 
 
@@ -59,6 +81,7 @@ class AnalysisJob(Base):
         CheckConstraint(_in("status", RUN_STATUSES), name="ck_analysis_jobs_status"),
         CheckConstraint(f"stage IS NULL OR {_in('stage', JOB_STAGES)}", name="ck_analysis_jobs_stage"),
         Index("ix_analysis_jobs_video_created", "video_id", "created_at"),
+        Index("ix_analysis_jobs_experiment", "experiment_id"),
     )
 
     id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
@@ -67,6 +90,7 @@ class AnalysisJob(Base):
     stage: Mapped[str | None] = mapped_column(Text)
     preprocessing_json: Mapped[str | None] = mapped_column(Text)
     config_json: Mapped[str] = mapped_column(Text)
+    experiment_id: Mapped[str | None] = mapped_column(Text)  # 비교 실험 ID (예: B0~B3). config에서 복사
     error_message: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[str] = mapped_column(Text, default=utc_now)
     started_at: Mapped[str | None] = mapped_column(Text)
@@ -91,12 +115,17 @@ class Event(Base):
         CheckConstraint("people_count IS NULL OR people_count >= 0", name="ck_events_people_count"),
         CheckConstraint(_in("verification_status", VERIFICATION_STATUSES), name="ck_events_verification"),
         CheckConstraint("start_sec >= 0 AND start_sec <= end_sec", name="ck_events_time_range"),
+        CheckConstraint(_in("candidate_source", CANDIDATE_SOURCES), name="ck_events_candidate_source"),
         Index("ix_events_job_start", "analysis_job_id", "start_sec"),
     )
 
     id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
     analysis_job_id: Mapped[str] = mapped_column(Text, ForeignKey("analysis_jobs.id", ondelete="CASCADE"))
     segment_id: Mapped[str] = mapped_column(Text)
+    # 후보 구간 정보 — 어디를 보게 했는지(입력). 아래 event_type·start/end_sec는 VLM이 프레임을 보고 낸 판정(출력)이다.
+    candidate_source: Mapped[str] = mapped_column(Text, default="uniform")
+    candidate_start_sec: Mapped[float | None] = mapped_column(Float)
+    candidate_end_sec: Mapped[float | None] = mapped_column(Float)
     event_type: Mapped[str] = mapped_column(Text)
     start_sec: Mapped[float] = mapped_column(Float)
     end_sec: Mapped[float] = mapped_column(Float)
@@ -142,6 +171,32 @@ class EvidenceFrame(Base):
     description: Mapped[str | None] = mapped_column(Text)
 
     event: Mapped[Event] = relationship(back_populates="evidence_frames")
+
+
+class GroundTruthLabel(Base):
+    """독립 정답 라벨 — 사람이 영상을 보고 단 이상행동 구간.
+
+    XML 이벤트(후보 구간 생성용)와 별개로 관리하며, 모델 성능은 이 라벨로만 계산한다.
+    """
+
+    __tablename__ = "ground_truth_labels"
+    __table_args__ = (
+        CheckConstraint(_in("event_type", ABNORMAL_TYPES), name="ck_gt_labels_event_type"),
+        CheckConstraint("start_sec >= 0 AND start_sec <= end_sec", name="ck_gt_labels_time_range"),
+        Index("ix_gt_labels_video", "video_id", "start_sec"),
+    )
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    video_id: Mapped[str] = mapped_column(Text, ForeignKey("videos.id", ondelete="CASCADE"))
+    event_type: Mapped[str] = mapped_column(Text)
+    start_sec: Mapped[float] = mapped_column(Float)
+    end_sec: Mapped[float] = mapped_column(Float)
+    annotator: Mapped[str] = mapped_column(Text)
+    guideline_version: Mapped[str] = mapped_column(Text)  # 라벨링 기준 문서 버전
+    note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[str] = mapped_column(Text, default=utc_now)
+
+    video: Mapped[Video] = relationship(back_populates="labels")
 
 
 # ── 점주 검토·리포트 ───────────────────────────────────────

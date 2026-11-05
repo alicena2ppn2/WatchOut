@@ -9,9 +9,10 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.db import get_db
 from app.models import Video
-from app.schemas import VideoOut
+from app.schemas import LabelOut, VideoMetaUpdate, VideoOut
 from app.serializers import video_out
 from app.services import storage
+from app.services.labels import DuplicateDatasetId, apply_video_meta
 from app.services.results import load_preprocessing
 from app.services.video_probe import VideoProbeError, probe_duration_sec
 from app.utils import new_id, parse_aware_datetime
@@ -83,6 +84,29 @@ def get_video(video_id: str, db: Session = Depends(get_db)):
     if video is None:
         raise HTTPException(404, "영상을 찾을 수 없습니다")
     return video_out(video)
+
+
+@router.patch("/{video_id}", response_model=VideoOut)
+def update_video_meta(video_id: str, body: VideoMetaUpdate, db: Session = Depends(get_db)):
+    """평가용 메타데이터(데이터셋 ID·분할·출처·이용 조건·시나리오 태그) 수정."""
+    video = db.get(Video, video_id)
+    if video is None:
+        raise HTTPException(404, "영상을 찾을 수 없습니다")
+    try:
+        apply_video_meta(db, video, body.model_dump(exclude_unset=True))
+    except DuplicateDatasetId as e:
+        raise HTTPException(409, str(e)) from e
+    db.commit()
+    return video_out(video)
+
+
+@router.get("/{video_id}/labels", response_model=list[LabelOut])
+def list_video_labels(video_id: str, db: Session = Depends(get_db)):
+    """독립 정답 라벨 목록 (평가 전용 — 분석 파이프라인은 읽지 않는다)."""
+    video = db.get(Video, video_id)
+    if video is None:
+        raise HTTPException(404, "영상을 찾을 수 없습니다")
+    return video.labels
 
 
 @router.get("/{video_id}/file", response_class=FileResponse)

@@ -6,7 +6,7 @@ from app.db import get_db
 from app.models import AnalysisJob, Event, ExecutionLog, Video
 from app.schemas import EventOut, ExecutionLogOut, JobCreate, JobOut
 from app.serializers import event_out, job_out, log_out
-from app.ai.registry import validate_job_config
+from app.ai.registry import validate_experiment_config, validate_job_config
 from app.services.pipeline import DEFAULT_JOB_CONFIG, run_analysis
 from app.utils import dumps
 
@@ -22,16 +22,21 @@ def _get_job(db: Session, job_id: str) -> AnalysisJob:
 
 @router.post("", response_model=JobOut, status_code=202)
 def create_job(body: JobCreate, background: BackgroundTasks, db: Session = Depends(get_db)):
-    if db.get(Video, body.video_id) is None:
+    video = db.get(Video, body.video_id)
+    if video is None:
         raise HTTPException(404, "영상을 찾을 수 없습니다")
 
     config = {**DEFAULT_JOB_CONFIG, **(body.config or {})}
     try:
         validate_job_config(config)
+        validate_experiment_config(config, duration_sec=video.duration_sec)
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
 
-    job = AnalysisJob(video_id=body.video_id, status="QUEUED", config_json=dumps(config))
+    job = AnalysisJob(
+        video_id=body.video_id, status="QUEUED", config_json=dumps(config),
+        experiment_id=config.get("experiment_id"),
+    )
     db.add(job)
     db.commit()
     out = job_out(job)
