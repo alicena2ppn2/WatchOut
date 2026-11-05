@@ -56,18 +56,18 @@ class MockPreprocessor:
     info = ModuleInfo(name="mock-preprocessor", model_version="mock", is_mock=True)
 
     def run(self, video: VideoContext, options: dict[str, Any]) -> Preprocessing:
-        n = max(1, int(options.get("segment_count") or settings.mock_segment_count))
-        length = video.duration_sec / n
+        windows = self._windows(video, options)
+        per_segment = min(int(options.get("num_frames") or 2), 8)  # mock은 구간당 최대 8장
         cap = cv2.VideoCapture(str(video.path))
         if not cap.isOpened():
             raise RuntimeError("mock 전처리: 영상을 열 수 없습니다")
         segments, frames = [], []
         try:
-            for i in range(n):
+            for i, (start, end, source) in enumerate(windows):
                 seg_id = f"seg_{i + 1:02d}"
-                start, end = round(i * length, 3), round((i + 1) * length, 3)
-                segments.append(PreprocessingSegment(segment_id=seg_id, start_sec=start, end_sec=end))
-                for k, ratio in enumerate((1 / 3, 2 / 3)):
+                segments.append(PreprocessingSegment(segment_id=seg_id, start_sec=start, end_sec=end, source=source))
+                for k in range(per_segment):
+                    ratio = (k + 1) / (per_segment + 1)
                     ts = round(start + (end - start) * ratio, 3)
                     frame_id = f"f_{i + 1:02d}_{k + 1}"
                     key = f"frames/{video.job_id}/{frame_id}.jpg"
@@ -78,6 +78,19 @@ class MockPreprocessor:
         finally:
             cap.release()
         return Preprocessing(generator=self.info.name, segments=segments, frames=frames, dwell_sec_by_track={})
+
+    @staticmethod
+    def _windows(video: VideoContext, options: dict[str, Any]) -> list[tuple[float, float, str]]:
+        """frame_strategy=candidate면 주어진 후보 구간, 아니면 영상 전체를 같은 길이로 나눈다."""
+        if options.get("frame_strategy") == "candidate":
+            return [
+                (round(float(c["start_sec"]), 3), round(min(float(c["end_sec"]), video.duration_sec), 3),
+                 c.get("source", "xml"))
+                for c in options["candidates"]
+            ]
+        n = max(1, int(options.get("segment_count") or settings.mock_segment_count))
+        length = video.duration_sec / n
+        return [(round(i * length, 3), round((i + 1) * length, 3), "uniform") for i in range(n)]
 
     @staticmethod
     def _save_frame(cap, ts: float, key: str) -> bool:
@@ -198,6 +211,7 @@ class MockRetriever:
         "vandalism": ["손괴", "파손"],
         "smoking": ["흡연"],
         "long_stay": ["체류", "퇴거"],
+        "dumping": ["투기", "유기", "폐기물"],
         "unclear": [],
         "normal": [],
     }

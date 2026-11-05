@@ -32,6 +32,12 @@ def video_out(v: Video) -> VideoOut:
         recorded_at=v.recorded_at,
         created_at=v.created_at,
         file_url=f"/videos/{v.id}/file",
+        dataset_video_id=v.dataset_video_id,
+        split=v.split,
+        source=v.source,
+        license_note=v.license_note,
+        scenario_tags=loads(v.scenario_tags_json, []),
+        label_status=v.label_status,
     )
 
 
@@ -59,6 +65,9 @@ def _event_base(db: Session, e: Event) -> dict:
         video_id=e.job.video_id,
         is_mock=job_is_mock(e.job),
         segment_id=e.segment_id,
+        candidate_source=e.candidate_source,
+        candidate_start_sec=e.candidate_start_sec,
+        candidate_end_sec=e.candidate_end_sec,
         event_type=e.event_type,
         start_sec=e.start_sec,
         end_sec=e.end_sec,

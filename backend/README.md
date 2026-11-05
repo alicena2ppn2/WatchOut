@@ -46,6 +46,7 @@ uvicorn app.main:app --reload
 | `POST` | `/videos` | 영상 업로드 |
 | `GET` | `/videos`, `/videos/{id}` | 영상 목록·정보 |
 | `GET` | `/videos/{id}/file` | 원본 영상 |
+| `PATCH` | `/videos/{id}` | 평가용 정보 (데이터셋 ID·분할·출처·이용 조건·시나리오 태그) |
 | `DELETE` | `/videos/{id}` | 영상 및 관련 데이터 삭제 |
 | `POST` | `/analysis-jobs` | 분석 작업 생성 |
 | `GET` | `/analysis-jobs/{id}` | 작업 상태 |
@@ -59,15 +60,84 @@ uvicorn app.main:app --reload
 | `GET` | `/reports/{id}`, `/reports/{id}/logs` | 리포트 결과, 로그 |
 | `GET` | `/analysis-jobs/{id}/metrics` | 작업별 처리 시간·단계별 시간·호출량 |
 | `GET` | `/metrics/summary` | 성공률, 처리 시간 통계, 비용 합계 (`?include_mock=false`) |
+| `POST` | `/labels/import` | 독립 정답 라벨 가져오기 |
+| `GET` | `/videos/{id}/labels` | 영상의 정답 라벨 |
+| `GET` | `/evaluation` | 정답 라벨 기준 성능 (`?experiment_id=B0&split=test&iou=0.3`) |
+| `GET` | `/evaluation/compare` | 실험별 비교 (`?experiments=B0,B1,B2,B3`) |
 
 > 토큰·비용은 실행 로그에 기록된 값만 합산합니다. mock이나 미기록 건은 `null`입니다.
 
 **Status**
 
 - Job: `QUEUED` → `RUNNING` → `SUCCEEDED` / `FAILED`
-- Event type: `unpaid_exit` `vandalism` `long_stay` `smoking` `normal` `unclear`
+- Event type: `unpaid_exit` `vandalism` `long_stay` `smoking` `dumping` `normal` `unclear`
 - Verification: `PENDING` `SUPPORTED` `CONTRADICTED` `INSUFFICIENT`
 - Report guidance: `AVAILABLE` `NOT_FOUND`
+
+## Evaluation
+
+모델 성능은 **사람이 단 독립 정답 라벨**로만 계산합니다. XML 이벤트는 정답이 아니라 "어느 구간을 볼지" 정하는 후보로만 씁니다.
+
+**입력과 판정 구분**
+
+| 구분 | 필드 | 의미 |
+|---|---|---|
+| 후보 구간 (입력) | `candidate_source` `candidate_start_sec` `candidate_end_sec` | 모델에게 보여 준 구간. `uniform`(영상 전체 분할) / `xml`(데이터셋 주석) |
+| 모델 판정 (출력) | `event_type` `start_sec` `end_sec` `claims` | VLM이 프레임을 보고 낸 결과 |
+
+**실험 설정** (작업 생성 `config`)
+
+```json
+{
+  "experiment_id": "B2",
+  "frame_strategy": "candidate",
+  "candidates": [{ "start_sec": 12.0, "end_sec": 31.0, "source": "xml" }],
+  "num_frames": 16,
+  "prompt_version": "basic"
+}
+```
+
+| 실험 | `frame_strategy` | `prompt_version` |
+|---|---|---|
+| B0 | `uniform` | `basic` |
+| B1 | `uniform` | `structured` |
+| B2 | `candidate` (XML) | `basic` |
+| B3 | `candidate` (XML) | `structured` |
+
+B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidates: true`로 표시됩니다.
+
+**정답 라벨** (`POST /labels/import`)
+
+```json
+{
+  "annotator": "subin",
+  "guideline_version": "v1",
+  "videos": [
+    { "dataset_video_id": "C_3_12_1", "split": "test", "scenario_tags": ["occlusion"],
+      "source": "AI-Hub 실내 이상행동", "events": [{ "event_type": "theft", "start_sec": 14, "end_sec": 31 }] },
+    { "dataset_video_id": "N_0_01", "split": "test", "scenario_tags": ["normal_business"], "events": [] }
+  ]
+}
+```
+
+- `events: []`는 이상행동 없는 정상 영상입니다 (오탐 계산에 사용).
+- 분할은 영상 단위(`dev` / `test`)입니다. 영상은 `PATCH /videos/{id}`로 `dataset_video_id`를 먼저 지정합니다.
+- 데이터셋 클래스명(`theft` `damage` `smoking` `dumping`)도 받습니다.
+- 권장 시나리오 태그: `normal_business` `occlusion` `low_light` `overlapping`
+
+**평가 결과** (`GET /evaluation`)
+
+| 항목 | 내용 |
+|---|---|
+| `vlm` | VLM 모듈 점수 (검증 전 이상행동 판정 전부) |
+| `system` | 전체 시스템 성능 (검증 통과 `SUPPORTED`만 탐지로 인정) |
+| `per_type` | 유형별 재현율·정밀도·F1·오탐률·근거 정확도 |
+| `abstention` | 판단 보류(`unclear`, `INSUFFICIENT`)가 실제 사건/정상 중 어디서 났는지 |
+| `scenarios` | 시나리오 태그별 재현율·정상 영상 오탐률 |
+| `citations` | 리포트 법령·절차 인용이 검색 결과와 맞는지 |
+| `errors` | 누락·오탐 목록 |
+
+보고서용 파일: `python -m app.scripts.export_evaluation --experiments B0,B1,B2,B3 --out eval`
 
 ## Mock Scenarios
 
@@ -116,7 +186,9 @@ uvicorn app.main:app --reload
 ## Open Decisions
 
 - VLM 출력 시간 표현과 기준
-- 사건 유형 코드 확정 (`유기` 추가 여부)
+- 사건 유형 코드 확정 (`dumping`(유기)은 발표 기준으로 추가함)
+- 사건 일치 기준 시간 IoU (현재 0.3), 근거 프레임 허용 오차 (현재 1초)
+- 라벨링 기준 문서와 라벨러 (독립 라벨 작성자)
 - 우선순위(`priority`) 산정 기준
 - `confidence`별 처리 기준
 - 검증 결과 종합 규칙
@@ -137,7 +209,7 @@ backend/
 ├── app/
 │   ├── ai/          # AI 모듈 인터페이스, mock, registry
 │   ├── routers/     # API 엔드포인트
-│   ├── services/    # 파이프라인, 결과 처리, 검증, 저장소
+│   ├── services/    # 파이프라인, 결과 처리, 검증, 평가, 저장소
 │   ├── models.py    # DB 모델
 │   └── schemas.py   # 요청·응답 스키마
 ├── migrations/      # Alembic

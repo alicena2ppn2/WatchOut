@@ -111,11 +111,18 @@ def save_vlm_results(db: Session, job: AnalysisJob, results: list[VlmSegmentResu
     if errors:
         raise ResultValidationError(errors)
 
-    frames = {f.frame_id: f for f in load_preprocessing(job).frames}
+    pre = load_preprocessing(job)
+    frames = {f.frame_id: f for f in pre.frames}
+    segments = {s.segment_id: s for s in pre.segments}
     saved: list[Event] = []
     for r in results:
+        seg = segments[r.segment_id]
         # confidence가 high여도 검증 전에는 PENDING. 자동으로 SUPPORTED로 바꾸지 않는다.
-        event = Event(analysis_job_id=job.id, verification_status="PENDING")
+        # 후보 구간(입력)과 VLM 판정(출력)을 함께 남겨, XML 구간을 모델 판정으로 오인하지 않게 한다.
+        event = Event(
+            analysis_job_id=job.id, verification_status="PENDING",
+            candidate_source=seg.source, candidate_start_sec=seg.start_sec, candidate_end_sec=seg.end_sec,
+        )
         _apply_result(event, r, frames)
         db.add(event)
         saved.append(event)

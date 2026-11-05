@@ -139,7 +139,8 @@ def run_analysis(job_id: str) -> None:
             job.stage = stage
             info = providers.vlm.info
             log = start_log(db, stage=stage, analysis_job_id=job.id,
-                            model_version=info.model_version, prompt_version=info.prompt_version)
+                            model_version=info.model_version,
+                            prompt_version=options.get("prompt_version") or info.prompt_version)
             collected, per_segment, usages = [], [], []
             for seg in pre.segments:
                 frames = [f for f in pre.frames if f.segment_id == seg.segment_id]
@@ -154,7 +155,10 @@ def run_analysis(job_id: str) -> None:
                 raise StageError("VLM 결과 검증 실패", {"errors": e.errors}) from e
             finish_log(log, status="SUCCEEDED", usage=_sum_usage(usages),
                        result={"module": info.name, "is_mock": info.is_mock,
-                               "time_basis": settings.vlm_time_basis, "segments": per_segment})
+                               "time_basis": settings.vlm_time_basis, "segments": per_segment,
+                               "experiment_id": options.get("experiment_id"),
+                               "frame_strategy": options.get("frame_strategy", "uniform"),
+                               "num_frames": options.get("num_frames")})
             db.commit()
 
             # 3) 근거 검증·재분석 (BE-05)
@@ -221,7 +225,8 @@ def _reanalyze(db, job, event, pre, ctx, providers, options, payload, vr, attemp
     segment = next(s for s in pre.segments if s.segment_id == event.segment_id)
     frames = [f for f in pre.frames if f.segment_id == segment.segment_id]
     log = start_log(db, stage="REANALYZING", analysis_job_id=job.id, event_id=event.id,
-                    model_version=info.model_version, prompt_version=info.prompt_version)
+                    model_version=info.model_version,
+                    prompt_version=options.get("prompt_version") or info.prompt_version)
     resp = providers.vlm.reanalyze(ctx, segment, frames, payload, vr, options)
     status, results = _parse_and_normalize(resp.raw_text, ctx, segment)
     if status == "EMPTY" or len(results) != 1:
