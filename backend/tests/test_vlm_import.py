@@ -145,3 +145,68 @@ def test_import_script(tmp_path, capsys):
     s = import_vlm_results.main(["--inputs", str(inp), "--outputs", str(out), "--experiment", "B0"])
     assert s["succeeded"] == 1
     assert '"succeeded": 1' in capsys.readouterr().out
+
+
+def _small_input(vid, frames_dir):
+    """3초 영상용 입력 — 프레임 0·1·2초, 실제 JPG 파일 포함"""
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    frames = []
+    for i in range(3):
+        p = frames_dir / f"frame_{i:04d}.jpg"
+        p.write_bytes(b"jpg")
+        frames.append({"frame_id": f"f_{i:04d}", "timestamp_sec": i, "frame_path": str(p)})
+    return {"video_id": vid, "frames": frames, "dwell_sec_by_track": {"p1": 2.5}}
+
+
+def test_duration_sources_and_demo_copies(client, db, tmp_path, sample_video):
+    import shutil
+
+    from app.services import storage
+    from app.services.vlm_import import load_durations
+
+    videos = tmp_path / "videos"
+    videos.mkdir()
+    shutil.copy(sample_video, videos / "V1.mp4")
+    inputs = [_small_input("V1", tmp_path / "frames" / "V1"), _small_input("V2", tmp_path / "frames" / "V2")]
+    # 끝 시각 2.9초: 추정 길이(마지막 프레임 + 1초 = 3초) 안 / V2는 길이 파일로 10초
+    outputs = [
+        _event("V1", start=0.5, end=2.9, frames=("f_0001",)) | {"frame_descriptions": {"f_0001": "가방에 넣음"}},
+        _event("V2", start=4.0, end=9.0, frames=("f_0002",)),
+    ]
+    dur = tmp_path / "durations.csv"
+    dur.write_text("video_id,duration_sec\nV2,10\n", encoding="utf-8")
+    assert load_durations(dur) == {"V2": 10.0}
+
+    s = import_results(db, inputs, outputs, ImportOptions(
+        experiment_id="B0", durations=load_durations(dur), videos_root=str(videos),
+        frames_root=str(tmp_path / "frames"), copy_frames=True, copy_videos=True,
+    ))
+    assert s["succeeded"] == 2 and s["duration_sources"] == {"video": 1, "durations": 1}
+    assert "warning" not in s
+
+    v1 = db.query(Video).filter_by(dataset_video_id="V1").one()
+    assert abs(v1.duration_sec - 3.0) < 0.2 and v1.storage_key.startswith("videos/")
+    assert client.get(f"/videos/{v1.id}/file").status_code == 200  # 데모 재생
+    v2 = db.query(Video).filter_by(dataset_video_id="V2").one()
+    assert v2.duration_sec == 10.0 and v2.storage_key == "external/V2"
+
+    job = db.query(AnalysisJob).filter_by(video_id=v1.id).one()
+    assert json.loads(job.preprocessing_json)["dwell_sec_by_track"] == {"p1": 2.5}
+    event = client.get(f"/analysis-jobs/{job.id}/events").json()[0]
+    detail = client.get(f"/events/{event['id']}").json()
+    [frame] = detail["evidence_frames"]
+    assert frame["description"] == "가방에 넣음"
+    assert client.get(frame["image_url"]).status_code == 200  # 복사한 근거 이미지
+    assert storage.resolve("dataset/V1/frame_0001.jpg").is_file()
+
+
+def test_estimated_duration_warns_and_rejects_overflow(db, tmp_path):
+    item = _small_input("V3", tmp_path / "f")
+    s = import_results(db, [item], [_event("V3", start=1, end=5, frames=("f_0001",))],
+                       ImportOptions(experiment_id="B0"))
+    assert s["failed"] == 1 and s["duration_sources"] == {"estimated": 1} and "추정" in s["warning"]
+    # 실제 길이를 주면 같은 결과가 들어감
+    s = import_results(db, [item | {"duration_sec": 8}], [_event("V3", start=1, end=5, frames=("f_0001",))],
+                       ImportOptions(experiment_id="B0"))
+    assert s["succeeded"] == 1 and s["duration_sources"] == {"input": 1}
+    assert db.query(Video).filter_by(dataset_video_id="V3").one().duration_sec == 8

@@ -15,6 +15,7 @@ VLM 출력 기록 1건 — 아래 중 하나 (JSON 배열 또는 JSONL)
     영상에 기록이 없으면 '실행 안 됨'으로 건너뛴다 (empty_if_missing=True면 '이상 없음'으로 저장).
 """
 import json
+import shutil
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -27,9 +28,11 @@ from sqlalchemy.orm import Session
 from app.ai.interfaces import EventForVerification, Usage
 from app.models import AnalysisJob, Video
 from app.schemas import Preprocessing, PreprocessingFrame, PreprocessingSegment
+from app.services import storage
 from app.services.logs import finish_log, start_log
-from app.services.results import ResultValidationError, save_vlm_results, validate_preprocessing
+from app.services.results import ResultValidationError, check_results, save_vlm_results, validate_preprocessing
 from app.services.verification import aggregate
+from app.services.video_probe import VideoProbeError, probe_duration_sec
 from app.services.vlm_output import NormalizationError, normalize_items, parse_vlm_output
 from app.utils import dumps, loads, utc_now
 
@@ -74,8 +77,14 @@ def _storage_key(frame_path: str, video_id: str, frames_root: str | None) -> str
     return f"dataset/{video_id}/{p.name}"
 
 
-def preprocessing_from_vlm_input(item: dict, *, frames_root: str | None = None) -> tuple[Preprocessing, float]:
-    """VLM 입력 1건 → 백엔드 전처리 형식(구간·프레임)과 영상 길이."""
+def preprocessing_from_vlm_input(
+    item: dict, *, frames_root: str | None = None, duration_sec: float | None = None,
+) -> tuple[Preprocessing, float]:
+    """VLM 입력 1건 → 백엔드 전처리 형식(구간·프레임)과 영상 길이.
+
+    영상 길이: duration_sec 인자 > 입력의 duration_sec > 마지막 프레임 + 1초(추정).
+    추정값보다 긴 사건·라벨은 거부되므로 실제 길이를 넣는 것이 좋다.
+    """
     vid = item.get("video_id")
     frames_in = item.get("frames") or []
     if not vid or not frames_in:
@@ -84,7 +93,7 @@ def preprocessing_from_vlm_input(item: dict, *, frames_root: str | None = None) 
     if None in ids or len(ids) != len(set(ids)):
         raise VlmInputError(f"{vid}: frame_id가 없거나 중복됩니다")
     times = [float(f["timestamp_sec"]) for f in frames_in]
-    duration = float(item.get("duration_sec") or (max(times) + 1.0))
+    duration = float(duration_sec or item.get("duration_sec") or (max(times) + 1.0))
 
     if item.get("segments"):
         segments = [
@@ -109,7 +118,8 @@ def preprocessing_from_vlm_input(item: dict, *, frames_root: str | None = None) 
             frame_id=f["frame_id"], segment_id=seg, timestamp_sec=ts,
             storage_key=_storage_key(f["frame_path"], vid, frames_root),
         ))
-    pre = Preprocessing(generator="vlm-input-import", segments=segments, frames=frames)
+    pre = Preprocessing(generator="vlm-input-import", segments=segments, frames=frames,
+                        dwell_sec_by_track=item.get("dwell_sec_by_track") or {})
     errors = validate_preprocessing(pre, duration)
     if errors:
         raise VlmInputError(f"{vid}: " + "; ".join(errors))
@@ -154,6 +164,27 @@ def _sum(usages: list[Usage]) -> Usage:
     return Usage(total("input_tokens"), total("output_tokens"), total("cost"), cur.pop() if len(cur) == 1 else None)
 
 
+def check_output(item: dict, raw_texts: list[str], *, duration_sec: float | None = None,
+                 segment_ids: list[str | None] | None = None) -> list[str]:
+    """VLM 입력 1건과 출력 원문 → 오류 목록 (비어 있으면 가져오기 통과).
+
+    import_vlm_results와 같은 규칙이다. 맥 배치 스크립트가 저장 직후 검사·재시도에 쓴다.
+    """
+    try:
+        pre, duration = preprocessing_from_vlm_input(item, duration_sec=duration_sec)
+        by_seg, errors = _segment_raws(pre, list(zip(segment_ids or [None] * len(raw_texts), raw_texts, strict=True)))
+        if errors:
+            return errors
+        results = []
+        for seg in pre.segments:
+            results += _parse_segment(by_seg[seg.segment_id], item["video_id"], seg, _whole_video(pre))[0]
+        return check_results(pre, duration, results)
+    except VlmInputError as e:
+        return [str(e)]
+    except ResultValidationError as e:
+        return e.errors
+
+
 # ── 가져오기 ─────────────────────────────────────────────
 @dataclass
 class ImportOptions:
@@ -165,16 +196,83 @@ class ImportOptions:
     source: str | None = None  # 영상 출처 (예: "AI-Hub 238-2")
     empty_if_missing: bool = False
     verifier: Any = None  # app.ai.interfaces.Verifier. None이면 검증하지 않음(PENDING)
+    durations: dict[str, float] | None = None  # {video_id: 영상 길이(초)}
+    videos_root: str | None = None  # 원본 MP4 폴더. 길이를 읽고, copy_videos면 저장소로 복사
+    copy_frames: bool = False  # 프레임 JPG를 저장소로 복사 (근거 이미지 표시용)
+    copy_videos: bool = False  # 원본 MP4를 저장소로 복사 (영상 재생용)
 
 
-def _get_or_create_video(db: Session, vid: str, duration: float, opts: ImportOptions) -> Video:
+def load_durations(path: str | Path) -> dict[str, float]:
+    """영상 길이 파일: JSON {video_id: 초} / [{video_id, duration_sec}] 또는 CSV(video_id,duration_sec)."""
+    p = Path(path)
+    text = p.read_text(encoding="utf-8-sig")
+    if p.suffix.lower() == ".csv":
+        import csv
+
+        return {r["video_id"]: float(r["duration_sec"]) for r in csv.DictReader(text.splitlines())}
+    data = json.loads(text)
+    if isinstance(data, dict):
+        return {k: float(v) for k, v in data.items()}
+    return {r["video_id"]: float(r["duration_sec"]) for r in data}
+
+
+def _find_video_file(root: str, vid: str) -> Path | None:
+    for ext in (".mp4", ".MP4", ".avi", ".mov", ".mkv"):
+        hits = list(Path(root).rglob(f"{vid}{ext}"))
+        if hits:
+            return hits[0]
+    return None
+
+
+def _resolve_duration(item: dict, opts: ImportOptions) -> tuple[float | None, str, Path | None]:
+    """(길이, 출처, 원본 파일) — 출처: input / durations / video / estimated"""
+    vid = item["video_id"]
+    video_file = _find_video_file(opts.videos_root, vid) if opts.videos_root else None
+    if item.get("duration_sec"):
+        return float(item["duration_sec"]), "input", video_file
+    if opts.durations and vid in opts.durations:
+        return opts.durations[vid], "durations", video_file
+    if video_file is not None:
+        try:
+            return probe_duration_sec(video_file), "video", video_file
+        except VideoProbeError:
+            pass
+    return None, "estimated", video_file
+
+
+def _copy_frames(pre: Preprocessing, item: dict) -> int:
+    """프레임 JPG를 저장소(storage_key 위치)로 복사. 원본이 없으면 건너뛴다. 복사한 수 반환."""
+    paths = {f["frame_id"]: f.get("frame_path") for f in item.get("frames", [])}
+    copied = 0
+    for f in pre.frames:
+        src = paths.get(f.frame_id)
+        if not src or not Path(src).is_file():
+            continue
+        dest = storage.resolve(f.storage_key)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists():
+            shutil.copy2(src, dest)
+        copied += 1
+    return copied
+
+
+def _get_or_create_video(db: Session, vid: str, duration: float, opts: ImportOptions,
+                         video_file: Path | None = None) -> Video:
     video = db.scalar(select(Video).where(Video.dataset_video_id == vid))
     if video is None:
-        # 원본 MP4는 서버에 올리지 않았으므로 파일 없이 등록한다 (영상 재생은 404).
+        # 원본 MP4를 복사하지 않으면 파일 없이 등록한다 (영상 재생은 404).
         video = Video(original_name=vid, storage_key=f"external/{vid}", duration_sec=duration,
                       dataset_video_id=vid, source=opts.source)
         db.add(video)
         db.flush()
+    elif video.storage_key.startswith("external/") and duration > video.duration_sec:
+        video.duration_sec = duration  # 처음에 추정했던 길이를 실제 길이로 갱신
+    if opts.copy_videos and video_file is not None and video.storage_key.startswith("external/"):
+        key = f"videos/{video.id}{video_file.suffix.lower()}"
+        dest = storage.resolve(key)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(video_file, dest)
+        video.storage_key, video.original_name = key, video_file.name
     return video
 
 
@@ -224,8 +322,10 @@ def _parse_segment(raws: list[str], vid: str, segment: PreprocessingSegment, sin
 
 def import_video(db: Session, item: dict, outputs: _VideoOutputs | None, opts: ImportOptions) -> dict:
     vid = item["video_id"]
-    pre, duration = preprocessing_from_vlm_input(item, frames_root=opts.frames_root)
-    video = _get_or_create_video(db, vid, duration, opts)
+    known, duration_source, video_file = _resolve_duration(item, opts)
+    pre, duration = preprocessing_from_vlm_input(item, frames_root=opts.frames_root, duration_sec=known)
+    video = _get_or_create_video(db, vid, duration, opts, video_file)
+    frames_copied = _copy_frames(pre, item) if opts.copy_frames else 0
     if opts.source and not video.source:
         video.source = opts.source
 
@@ -244,8 +344,10 @@ def import_video(db: Session, item: dict, outputs: _VideoOutputs | None, opts: I
     db.add(job)
     db.flush()
     log = start_log(db, stage="PREPROCESSING", analysis_job_id=job.id)
-    finish_log(log, status="SUCCEEDED", result={"module": "vlm-input-import", "segments": len(pre.segments),
-                                                 "frames": len(pre.frames), "is_mock": False})
+    finish_log(log, status="SUCCEEDED", result={
+        "module": "vlm-input-import", "segments": len(pre.segments), "frames": len(pre.frames), "is_mock": False,
+        "duration_sec": duration, "duration_source": duration_source, "frames_copied": frames_copied,
+    })
 
     job.stage = "ANALYZING"
     log = start_log(db, stage="ANALYZING", analysis_job_id=job.id,
@@ -268,7 +370,7 @@ def import_video(db: Session, item: dict, outputs: _VideoOutputs | None, opts: I
         finish_log(log, status="FAILED", result={"error": "VLM 결과 검증 실패", "errors": e.errors[:50]})
         job.status, job.error_message, job.finished_at = "FAILED", "; ".join(e.errors)[:2000], iso(finished)
         db.flush()
-        return {"video_id": vid, "status": "FAILED", "errors": e.errors[:5]}
+        return {"video_id": vid, "status": "FAILED", "errors": e.errors[:5], "duration_source": duration_source}
     finish_log(log, status="SUCCEEDED", usage=_sum(outputs.usages) if outputs else None,
                result={"module": "vlm-import", "is_mock": False, "experiment_id": opts.experiment_id,
                        "frame_strategy": opts.frame_strategy, "segments": per_segment})
@@ -279,7 +381,7 @@ def import_video(db: Session, item: dict, outputs: _VideoOutputs | None, opts: I
         _verify(db, job, event, pre, opts)
     job.status, job.finished_at = "SUCCEEDED", iso(finished)
     db.flush()
-    return {"video_id": vid, "status": "SUCCEEDED", "events": len(events)}
+    return {"video_id": vid, "status": "SUCCEEDED", "events": len(events), "duration_source": duration_source}
 
 
 def _verify(db: Session, job: AnalysisJob, event, pre: Preprocessing, opts: ImportOptions) -> None:
@@ -312,7 +414,8 @@ def import_results(db: Session, inputs: list[dict], outputs: list[dict], opts: I
     grouped = group_outputs(outputs)
     known = {i.get("video_id") for i in inputs}
     summary = {"experiment_id": opts.experiment_id, "succeeded": 0, "failed": 0, "skipped_no_output": 0,
-               "unknown_output_videos": sorted(v for v in grouped if v not in known)[:50], "failures": []}
+               "unknown_output_videos": sorted(v for v in grouped if v not in known)[:50], "failures": [],
+               "duration_sources": {}}
     for item in inputs:
         vid = item.get("video_id")
         outs = grouped.get(vid)
@@ -327,11 +430,16 @@ def import_results(db: Session, inputs: list[dict], outputs: list[dict], opts: I
             summary["failures"].append({"video_id": vid, "errors": [str(e)]})
             continue
         db.commit()
+        src = r.get("duration_source", "?")
+        summary["duration_sources"][src] = summary["duration_sources"].get(src, 0) + 1
         if r["status"] == "SUCCEEDED":
             summary["succeeded"] += 1
         else:
             summary["failed"] += 1
             summary["failures"].append(r)
     summary["failures"] = summary["failures"][:50]
+    if summary["duration_sources"].get("estimated"):
+        summary["warning"] = ("영상 길이를 모르는 영상은 '마지막 프레임 + 1초'로 추정했습니다. "
+                              "--durations 또는 --videos-root로 실제 길이를 주세요.")
     summary["imported_at"] = utc_now()
     return summary

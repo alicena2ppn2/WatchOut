@@ -20,9 +20,12 @@ def load_preprocessing(job: AnalysisJob) -> Preprocessing:
 
 
 def validate_vlm_results(job: AnalysisJob, results: list[VlmSegmentResult]) -> list[str]:
+    return check_results(load_preprocessing(job), job.video.duration_sec, results)
+
+
+def check_results(pre: Preprocessing, duration: float, results: list[VlmSegmentResult]) -> list[str]:
+    """DB 없이 쓰는 검사 (맥 배치 스크립트도 같은 규칙을 쓴다)."""
     errors: list[str] = []
-    duration = job.video.duration_sec
-    pre = load_preprocessing(job)
     segments = {s.segment_id: s for s in pre.segments}
     frames = {f.frame_id: f for f in pre.frames}
 
