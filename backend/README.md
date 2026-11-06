@@ -164,7 +164,17 @@ B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidate
 | `mock` (기본) | mock | mock |
 | `mock+rag` | mock | `rag/` 모듈 (`retrieve_for_segment`) |
 
-`mock+rag`는 rag 의존성 설치와 `python build_kb.py` 인덱스가 필요합니다. 모듈 중 하나라도 mock이면 결과는 `is_mock: true`입니다.
+`mock+rag` 준비 (rag/README 참고)
+
+```bash
+pip install -r ../rag/requirements.txt          # langchain, chromadb, bge-m3
+cd ../rag && python build_kb.py && python export_chunks.py -o document_chunks.json && cd ../backend
+python -m app.scripts.seed_rag_documents ../rag/document_chunks.json
+```
+
+- 조각 ID는 RAG 고정 ID(`law:형법 제329조`, `manual:<절차 섹션>`)를 그대로 씁니다.
+- RAG 경고(`warnings`)와 고른 항(`paragraphs`)은 리포트 `content.warnings`와 안내 문장에 반영됩니다.
+- 모듈 중 하나라도 mock이면 결과는 `is_mock: true`입니다.
 
 **맥 일괄 추론 결과 가져오기**
 

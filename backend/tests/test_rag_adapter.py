@@ -9,13 +9,16 @@ from app.models import Document, DocumentChunk
 from tests.conftest import upload
 
 LAW = {
-    "rank": 1, "match": "rule", "paragraphs": [], "law_name": "형법", "article_no": "제329조",
-    "article_title": "절도", "text": "타인의 재물을 절취한 자는 6년 이하의 징역 또는 1천만원 이하의 벌금에 처한다.",
+    "rank": 1, "chunk_id": "law:형법 제329조", "match": "rule", "paragraphs": [],
+    "law_name": "형법", "article_no": "제329조", "article_title": "절도",
+    "text": "타인의 재물을 절취한 자는 6년 이하의 징역 또는 1천만원 이하의 벌금에 처한다.",
     "source_file": "criminal_code_art329.pdf", "enforcement": "2026. 10. 2.", "distance": None,
 }
-SEARCHED = LAW | {"rank": 2, "match": "search", "article_no": "제332조", "article_title": "상습범",
+SEARCHED = LAW | {"rank": 2, "chunk_id": "law:형법 제332조", "match": "search",
+                  "article_no": "제332조", "article_title": "상습범",
                   "text": "상습으로 제329조 내지 제331조의2의 죄를 범한 자는…", "distance": 0.41}
-PROC = {"rank": 1, "section": "1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정",
+SECTION = "1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정"
+PROC = {"rank": 1, "chunk_id": f"manual:{SECTION}", "section": SECTION,
         "text": "고소장, 고발장, 진정서를 작성한 후 경찰서 민원실에 접수한다.", "source_file": "police_procedure.md"}
 
 
@@ -58,6 +61,7 @@ def test_rag_result_becomes_cited_guidance(client, sample_video, rag, db):
     # RAG에 넘긴 값: 사건 유형·요약·확신도
     assert calls[0]["event_type"] == "unpaid_exit" and calls[0]["confidence"] == "high"
 
+    assert [s["chunk_id"] for s in rep["sources"]] == [LAW["chunk_id"], SEARCHED["chunk_id"], PROC["chunk_id"]]
     titles = [s["document_title"] for s in rep["sources"]]
     assert titles == ["형법 제329조(절도)", "형법 제332조(상습범)", "경찰 수사 절차"]
     assert rep["sources"][1]["score"] == 0.41 and rep["sources"][0]["score"] is None
@@ -98,3 +102,33 @@ def test_rag_failure_fails_report(client, sample_video, rag):
 def test_missing_rag_module(tmp_path):
     with pytest.raises(RetrievalError):
         load_retrieve_fn(str(tmp_path))
+
+
+def test_seed_rag_documents_then_search_uses_seeded_rows(client, sample_video, rag, db, tmp_path):
+    import json
+
+    from app.scripts import seed_rag_documents
+
+    rows = [
+        {"id": "law:형법 제329조", "doc_type": "law", "title": "형법 제329조", "text": "조문 전체 본문",
+         "source_file": "criminal_code_art329.pdf", "law_name": "형법", "article_no": "제329조",
+         "article_title": "절도", "enforcement": "2026. 10. 2.", "section": None},
+        {"id": PROC["chunk_id"], "doc_type": "manual", "title": PROC["section"], "text": "절차 본문",
+         "source_file": "police_procedure.md", "law_name": None, "article_no": None, "article_title": None,
+         "enforcement": None, "section": PROC["section"]},
+    ]
+    f = tmp_path / "document_chunks.json"
+    f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    assert seed_rag_documents.main([str(f)]) == {"created": 2, "updated": 0}
+    rows[0]["text"] = "개정된 본문"
+    f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    assert seed_rag_documents.main([str(f)]) == {"created": 0, "updated": 2}
+
+    _, rep = _approved_report(client, sample_video)
+    # 적재된 조문 전체 본문을 그대로 쓰고(검색 결과로 덮어쓰지 않음), 없던 조문만 새로 만든다
+    db.expire_all()
+    assert db.get(DocumentChunk, "law:형법 제329조").content == "개정된 본문"
+    assert db.get(DocumentChunk, "law:형법 제332조").content == SEARCHED["text"]
+    assert db.get(Document, "doc:law:형법 제329조").title == "형법 제329조(절도)"
+    assert db.query(Document).count() == 3 and db.query(DocumentChunk).count() == 3
+    assert rep["status"] == "SUCCEEDED"

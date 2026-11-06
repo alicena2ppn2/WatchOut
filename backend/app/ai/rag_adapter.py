@@ -3,8 +3,9 @@
 rag/src/rag_service.py의 retrieve_for_segment(segment) 결과(schema_version 1.1)를
 백엔드 리포트 출처 형식(documents → document_chunks → report_sources)으로 바꿔 저장한다.
 
-- 법령 조문 1개 = documents 1행 (제목: "형법 제329조(절도)", 버전: 시행일)
-- 경찰 수사 절차 = documents 1행, 단계(section)마다 document_chunks 1행
+- 조각 ID는 RAG 고정 chunk_id ("law:형법 제329조", "manual:<섹션>") — app/services/rag_documents.py
+- 문서는 rag/export_chunks.py 출력을 app/scripts/seed_rag_documents로 미리 적재한다
+- 경고(warnings)와 고른 항(paragraphs)은 같은 호출 결과를 리포트 생성에 넘겨 쓴다 (다시 호출하지 않음)
 - RAG가 검색하지 않은 경우(status=skipped)는 '결과 없음'(빈 목록), 호출 실패는 RetrievalError
 - 리포트 안내 문장은 LLM 없이 RAG 결과를 그대로 옮긴다. 유죄 여부를 단정하지 않는다.
   (리포트 생성 담당이 정해지면 RagReportGenerator만 교체)
@@ -13,8 +14,6 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-
-from sqlalchemy import func, select
 
 from app import db as dbmod
 from app.ai.interfaces import (
@@ -26,7 +25,7 @@ from app.ai.interfaces import (
     RetrievalQuery,
 )
 from app.config import settings
-from app.models import Document, DocumentChunk
+from app.services.rag_documents import law_title, upsert_law, upsert_manual
 
 RetrieveFn = Callable[[dict], dict]
 DO_NOT_CITE = "인용하지 마세요"  # RAG 경고: 지식 베이스에 해당 법령이 없을 때
@@ -46,50 +45,30 @@ def load_retrieve_fn(rag_dir: str | None = None) -> RetrieveFn:
     return retrieve_for_segment
 
 
-def _get_or_create_document(db, *, title: str, publisher: str, source_url: str, version: str) -> Document:
-    doc = db.scalar(select(Document).where(Document.title == title, Document.version == version))
-    if doc is None:
-        doc = Document(title=title, publisher=publisher, source_url=source_url, version=version)
-        db.add(doc)
-        db.flush()
-    return doc
-
-
-def _get_or_create_chunk(db, doc: Document, content: str, locator: str | None) -> DocumentChunk:
-    chunk = db.scalar(select(DocumentChunk).where(
-        DocumentChunk.document_id == doc.id, DocumentChunk.content == content, DocumentChunk.locator == locator,
-    ))
-    if chunk is None:
-        index = (db.scalar(select(func.max(DocumentChunk.chunk_index)).where(
-            DocumentChunk.document_id == doc.id)) or -1) + 1
-        chunk = DocumentChunk(document_id=doc.id, chunk_index=index, content=content, locator=locator)
-        db.add(chunk)
-        db.flush()
-    return chunk
-
-
 def save_rag_result(result: dict) -> tuple[list[RetrievalHit], list[dict]]:
-    """RAG 결과 → document_chunks. (검색 결과, 안내 작성용 메타데이터) 반환."""
+    """RAG 결과 → document_chunks. (검색 결과, 안내 작성용 메타데이터) 반환.
+
+    조각 ID는 RAG의 chunk_id를 그대로 쓴다. seed_rag_documents로 미리 적재했으면 그 행을 쓰고,
+    없으면 결과 내용으로 만든다 (나중에 적재하면 조문 전체로 갱신됨).
+    """
     hits, meta = [], []
     db = dbmod.SessionLocal()
     try:
         for law in result.get("legal_references", []):
-            title = f"{law['law_name']} {law['article_no']}({law.get('article_title') or ''})".replace("()", "")
-            doc = _get_or_create_document(
-                db, title=title, publisher=law["law_name"], version=law.get("enforcement") or "-",
-                source_url=f"rag/data/laws/{law.get('source_file') or ''}",
+            chunk_id = law.get("chunk_id") or f"law:{law['law_name']} {law['article_no']}"
+            chunk, _ = upsert_law(
+                db, chunk_id=chunk_id, law_name=law["law_name"], article_no=law["article_no"],
+                article_title=law.get("article_title"), text=law["text"], source_file=law.get("source_file"),
+                enforcement=law.get("enforcement"), overwrite=False,
             )
-            paragraphs = law.get("paragraphs") or []
-            chunk = _get_or_create_chunk(db, doc, law["text"], "".join(paragraphs) or None)
-            meta.append({"chunk_id": chunk.id, "kind": "law", "match": law.get("match"), "title": title,
-                         "paragraphs": paragraphs, "enforcement": law.get("enforcement")})
+            meta.append({"chunk_id": chunk.id, "kind": "law", "match": law.get("match"),
+                         "title": law_title(law["law_name"], law["article_no"], law.get("article_title")),
+                         "paragraphs": law.get("paragraphs") or [], "enforcement": law.get("enforcement")})
             hits.append(RetrievalHit(chunk_id=chunk.id, rank=len(hits) + 1, score=law.get("distance")))
         for proc in result.get("procedure_references", []):
-            doc = _get_or_create_document(
-                db, title="경찰 수사 절차", publisher="경찰청", version="-",
-                source_url=f"rag/data/manuals/{proc.get('source_file') or ''}",
-            )
-            chunk = _get_or_create_chunk(db, doc, proc["text"], proc.get("section"))
+            chunk_id = proc.get("chunk_id") or f"manual:{proc['section']}"
+            chunk, _ = upsert_manual(db, chunk_id=chunk_id, section=proc["section"], text=proc["text"],
+                                     source_file=proc.get("source_file"), overwrite=False)
             meta.append({"chunk_id": chunk.id, "kind": "procedure", "section": proc.get("section")})
             hits.append(RetrievalHit(chunk_id=chunk.id, rank=len(hits) + 1, score=None))
         db.commit()
