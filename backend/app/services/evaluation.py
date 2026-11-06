@@ -282,6 +282,10 @@ def evaluate(
         for e in r["events"]:
             candidate_counts[e.candidate_source] = candidate_counts.get(e.candidate_source, 0) + 1
     uses_xml = candidate_counts.get("xml", 0) > 0
+    unverified = sum(
+        1 for r in rows for e in r["events"]
+        if e.event_type in ABNORMAL_TYPES and e.verification_status == "PENDING"
+    )
 
     return {
         "experiment_id": experiment_id,
@@ -298,6 +302,8 @@ def evaluate(
             "num_frames": sorted({c["num_frames"] for c in configs if c.get("num_frames")}),
             "candidate_sources": candidate_counts,
             "uses_xml_candidates": uses_xml,
+            # 근거 검증을 거치지 않은 이상행동 판정 수. 0이 아니면 system 수준 결과는 아직 의미가 없다.
+            "unverified_abnormal_events": unverified,
             "note": (
                 "XML 이벤트 구간을 후보로 준 조건부 실험입니다. 자동 사건 탐지 성능과 구분해서 보고하세요."
                 if uses_xml else "후보 구간 없이 영상 전체에서 판정한 결과입니다."

@@ -211,7 +211,7 @@ class MockRetriever:
         "vandalism": ["손괴", "파손"],
         "smoking": ["흡연"],
         "long_stay": ["체류", "퇴거"],
-        "dumping": ["투기", "유기", "폐기물"],
+        "abandonment": ["투기", "유기", "폐기물"],
         "unclear": [],
         "normal": [],
     }
@@ -263,6 +263,21 @@ class MockReportGenerator:
         finally:
             db.close()
         return ReportDraft(guidance=guidance)
+
+
+def build_mock_rag_providers(retrieve_fn=None) -> Providers:
+    """분석은 mock, 법령 검색·안내는 실제 RAG 모듈(rag/)."""
+    from app.ai.rag_adapter import RagReportGenerator, RagRetriever
+
+    retriever = RagRetriever(retrieve_fn)
+    return Providers(
+        name="mock+rag",
+        preprocessor=MockPreprocessor(),
+        vlm=MockVlm(),
+        verifier=MockVerifier(),
+        retriever=retriever,
+        report_generator=RagReportGenerator(retriever),
+    )
 
 
 def build_mock_providers() -> Providers:

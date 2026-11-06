@@ -134,7 +134,7 @@ def test_module_vs_system_and_per_type(client, labeled):
     assert per["unpaid_exit"]["recall"] == 1.0
     assert per["unpaid_exit"]["false_alarm_rate"] == 0.5  # 절도 정답 없는 영상 2개 중 1개에서 오탐
     assert per["smoking"]["recall"] == 0.0 and per["smoking"]["fn"] == 1
-    assert per["dumping"]["gt"] == 0 and per["dumping"]["recall"] is None
+    assert per["abandonment"]["gt"] == 0 and per["abandonment"]["recall"] is None
 
     # 근거 프레임(f-1 0.5초, f-2 1.0초)이 정답 구간 0.3~1.3초 안
     assert ev["system"]["evidence"]["frame_accuracy"] == 1.0

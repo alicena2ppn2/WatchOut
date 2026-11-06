@@ -26,6 +26,7 @@ uvicorn app.main:app --reload
 - API 문서: http://localhost:8000/docs
 - 데모용 문서 추가(선택): `python -m app.scripts.seed_mock_documents`
 - 평가 지표 내보내기: `python -m app.scripts.export_metrics --csv metrics.csv`
+- 프론트 연결표: [docs/frontend_api.md](docs/frontend_api.md)
 
 ## Environment
 
@@ -35,9 +36,10 @@ uvicorn app.main:app --reload
 | `STORAGE_DIR` | `./storage` | 영상·이미지 저장 경로 |
 | `MAX_UPLOAD_MB` | `500` | 업로드 최대 크기 |
 | `AI_PROVIDER` | `mock` | AI 모듈 구성 |
-| `VLM_TIME_BASIS` | `segment_seconds` | VLM 출력 시간 기준 |
+| `VLM_TIME_BASIS` | `source_seconds` | VLM 출력 `start_time` 기준 (`start_sec`로 보내면 무시) |
 | `MAX_REANALYSIS_ATTEMPTS` | `1` | 재분석 최대 횟수 |
 | `MOCK_SEGMENT_COUNT` | `3` | mock 구간 수 |
+| `RAG_DIR` | `../rag` | RAG 모듈 폴더 (provider `mock+rag`) |
 
 ## API
 
@@ -70,7 +72,7 @@ uvicorn app.main:app --reload
 **Status**
 
 - Job: `QUEUED` → `RUNNING` → `SUCCEEDED` / `FAILED`
-- Event type: `unpaid_exit` `vandalism` `long_stay` `smoking` `dumping` `normal` `unclear`
+- Event type: `unpaid_exit` `vandalism` `long_stay` `smoking` `abandonment` `normal` `unclear`
 - Verification: `PENDING` `SUPPORTED` `CONTRADICTED` `INSUFFICIENT`
 - Report guidance: `AVAILABLE` `NOT_FOUND`
 
@@ -122,7 +124,7 @@ B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidate
 
 - `events: []`는 이상행동 없는 정상 영상입니다 (오탐 계산에 사용).
 - 분할은 영상 단위(`dev` / `test`)입니다. 영상은 `PATCH /videos/{id}`로 `dataset_video_id`를 먼저 지정합니다.
-- 데이터셋 클래스명(`theft` `damage` `smoking` `dumping`)도 받습니다.
+- 데이터셋 클래스명(`theft` `damage` `smoking` `dumping`)도 받습니다. `dumping`은 `abandonment`로 저장됩니다.
 - 권장 시나리오 태그: `normal_business` `occlusion` `low_light` `overlapping`
 
 **평가 결과** (`GET /evaluation`)
@@ -155,6 +157,38 @@ B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidate
 
 ## Module Integration
 
+**Provider** (작업 config의 `provider`)
+
+| 이름 | 전처리·VLM·검증 | 법령 검색·안내 |
+|---|---|---|
+| `mock` (기본) | mock | mock |
+| `mock+rag` | mock | `rag/` 모듈 (`retrieve_for_segment`) |
+
+`mock+rag` 준비 (rag/README 참고)
+
+```bash
+pip install -r ../rag/requirements.txt          # langchain, chromadb, bge-m3
+cd ../rag && python build_kb.py && python export_chunks.py -o document_chunks.json && cd ../backend
+python -m app.scripts.seed_rag_documents ../rag/document_chunks.json
+```
+
+- 조각 ID는 RAG 고정 ID(`law:형법 제329조`, `manual:<절차 섹션>`)를 그대로 씁니다.
+- RAG 경고(`warnings`)와 고른 항(`paragraphs`)은 리포트 `content.warnings`와 안내 문장에 반영됩니다.
+- 모듈 중 하나라도 mock이면 결과는 `is_mock: true`입니다.
+
+**맥 일괄 추론 결과 가져오기**
+
+```bash
+python -m app.scripts.import_vlm_results \
+  --inputs vlm_inputs_400.json --outputs vlm_outputs_B0.jsonl \
+  --experiment B0 --prompt-version basic --model-version qwen3-vl-8b
+```
+
+- 입력은 `vlm/` 담당의 `vlm_inputs_400.json` 그대로. `segments`가 있으면 후보 구간 실험(`--frame-strategy candidate`)으로 저장
+- 출력은 JSON 배열 또는 JSONL. 한 줄에 VLM 출력 객체 1개, 또는 `{"video_id", "raw_text" | "output", "usage", "latency_sec"}`
+- 영상 전체를 한 번에 분석한 경우 출력의 `segment_id`는 그대로 기록만 하고, 사건은 그 영상에 저장
+- 영상마다 따로 저장해서 한 영상이 실패해도 나머지는 들어갑니다. 근거 검증은 `--verify`로 지정할 때만 실행
+
 `app/ai/interfaces.py`의 인터페이스를 구현한 뒤 `app/ai/registry.py`에 등록하면 됩니다. 라우터와 DB는 수정하지 않습니다.
 
 | Module | Interface | Output |
@@ -170,7 +204,7 @@ B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidate
 ```json
 {
   "video_id": "...", "segment_id": "seg_01",
-  "start_time": 14.0, "end_time": 31.5,
+  "start_sec": 14.0, "end_sec": 31.5,
   "event_type": "unpaid_exit",
   "summary": "...",
   "claims": [{ "claim_id": "c1", "text": "...", "frame_ids": ["f_0312"] }],
@@ -181,18 +215,19 @@ B2·B3는 XML 후보를 준 조건부 실험이라 결과에 `uses_xml_candidate
 ```
 
 - `frame_ids`는 전처리에서 받은 ID만 허용합니다.
-- 시간은 `VLM_TIME_BASIS`에 따라 원본 영상 기준 초로 변환해 저장합니다.
+- 시간은 영상 시작 기준 초(`start_sec`/`end_sec`)로 보냅니다. `start_time`/`end_time`을 쓰면 `VLM_TIME_BASIS`로 해석합니다.
 
 ## Open Decisions
 
 - VLM 출력 시간 표현과 기준
-- 사건 유형 코드 확정 (`dumping`(유기)은 발표 기준으로 추가함)
+- 유기 유형 `abandonment` — RAG 법령 설정에 추가 필요
 - 사건 일치 기준 시간 IoU (현재 0.3), 근거 프레임 허용 오차 (현재 1초)
 - 라벨링 기준 문서와 라벨러 (독립 라벨 작성자)
 - 우선순위(`priority`) 산정 기준
 - `confidence`별 처리 기준
 - 검증 결과 종합 규칙
-- 문서 적재 및 검색 결과 형식
+- 리포트 문장 생성(112 경위 요약) 담당과 방식
+- 근거 검증 모듈 담당과 연결 시점
 
 ## Test
 
@@ -207,11 +242,12 @@ pytest
 ```
 backend/
 ├── app/
-│   ├── ai/          # AI 모듈 인터페이스, mock, registry
+│   ├── ai/          # AI 모듈 인터페이스, mock, RAG 연결, registry
 │   ├── routers/     # API 엔드포인트
 │   ├── services/    # 파이프라인, 결과 처리, 검증, 평가, 저장소
 │   ├── models.py    # DB 모델
 │   └── schemas.py   # 요청·응답 스키마
+├── docs/            # 프론트 연결표
 ├── migrations/      # Alembic
 └── tests/
 ```

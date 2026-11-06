@@ -79,6 +79,10 @@ class RetrievalQuery:
     summary: str
     claims: list[str]
     uncertain_points: list[str]
+    event_id: str | None = None
+    segment_id: str | None = None
+    video_id: str | None = None
+    confidence: str | None = None
 
 
 @dataclass
@@ -102,6 +106,7 @@ class GuidanceDraft:
 class ReportDraft:
     guidance: list[GuidanceDraft]
     usage: Usage = field(default_factory=Usage)
+    warnings: list[str] = field(default_factory=list)  # 리포트에 그대로 보여 줄 주의 문구 (근거 인용 아님)
 
 
 # ── 모듈 인터페이스 ────────────────────────────────────────
@@ -174,7 +179,8 @@ class Providers:
 
     @property
     def is_mock(self) -> bool:
-        return all(
+        """모듈 중 하나라도 mock이면 결과 전체를 mock으로 표시한다."""
+        return any(
             m.info.is_mock
             for m in (self.preprocessor, self.vlm, self.verifier, self.retriever, self.report_generator)
         )

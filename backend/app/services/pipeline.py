@@ -288,7 +288,13 @@ def run_report(report_id: str) -> None:
                 summary=event.summary,
                 claims=[c["text"] for c in payload.claims],
                 uncertain_points=payload.uncertain_points,
+                event_id=event.id,
+                segment_id=event.segment_id,
+                video_id=job.video.dataset_video_id or job.video_id,
+                confidence=event.confidence,
             )
+            # 검색 모듈이 문서 조각을 별도 세션으로 저장할 수 있게 여기서 쓰기 잠금을 풀어 둔다 (SQLite).
+            db.commit()
             hits = providers.retriever.search(query, options)  # 장애는 RetrievalError
             sources = {}
             for h in hits:
@@ -317,7 +323,9 @@ def run_report(report_id: str) -> None:
             ensure_report_allowed(db, report.decision)
 
             report.guidance_status = "AVAILABLE" if guidance else "NOT_FOUND"
-            report.content_json = dumps(build_report_content(report, guidance, providers.is_mock))
+            content = build_report_content(report, guidance, providers.is_mock)
+            content["warnings"] = draft.warnings
+            report.content_json = dumps(content)
             report.status = "SUCCEEDED"
             finish_log(log, status="SUCCEEDED", usage=draft.usage,
                        result={"guidance": len(guidance), "is_mock": ginfo.is_mock})

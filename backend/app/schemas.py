@@ -4,8 +4,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 RunStatus = Literal["QUEUED", "RUNNING", "SUCCEEDED", "FAILED"]
 JobStage = Literal["PREPROCESSING", "ANALYZING", "VERIFYING"]
-EventType = Literal["unpaid_exit", "vandalism", "long_stay", "smoking", "dumping", "normal", "unclear"]
-AbnormalType = Literal["unpaid_exit", "vandalism", "long_stay", "smoking", "dumping"]
+EventType = Literal["unpaid_exit", "vandalism", "long_stay", "smoking", "abandonment", "normal", "unclear"]
+AbnormalType = Literal["unpaid_exit", "vandalism", "long_stay", "smoking", "abandonment"]
 CandidateSource = Literal["uniform", "xml", "manual"]
 Confidence = Literal["high", "medium", "low"]
 VerificationStatus = Literal["PENDING", "SUPPORTED", "CONTRADICTED", "INSUFFICIENT"]
@@ -27,6 +27,7 @@ class VideoOut(ORM):
     recorded_at: str | None
     created_at: str
     file_url: str  # 원본 영상 조회 경로
+    camera_name: str | None = None
     dataset_video_id: str | None = None
     split: Literal["dev", "test"] | None = None
     source: str | None = None
@@ -42,6 +43,7 @@ class VideoMetaUpdate(BaseModel):
     """평가용 메타데이터 수정. 보낸 항목만 바꾼다."""
 
     dataset_video_id: str | None = Field(default=None, min_length=1, max_length=200)
+    camera_name: str | None = Field(default=None, max_length=100)
     split: Literal["dev", "test"] | None = None
     source: str | None = Field(default=None, max_length=500)
     license_note: str | None = Field(default=None, max_length=1000)
@@ -80,6 +82,12 @@ class Claim(BaseModel):
     frame_ids: list[str] = Field(default_factory=list)
 
 
+class ClaimOut(Claim):
+    # 최근 근거 검증 결과 (검증 전이면 null)
+    verdict: Literal["SUPPORTED", "CONTRADICTED", "INSUFFICIENT"] | None = None
+    verdict_reason: str | None = None
+
+
 class EvidenceFrameOut(BaseModel):
     id: str
     frame_id: str
@@ -107,6 +115,7 @@ class EventOut(BaseModel):
     id: str
     analysis_job_id: str
     video_id: str
+    camera_name: str | None = None
     is_mock: bool
     segment_id: str
     # 입력: 모델에게 보여 준 후보 구간과 그 출처 (xml이면 데이터셋 주석에서 온 조건부 구간)
@@ -117,6 +126,9 @@ class EventOut(BaseModel):
     event_type: EventType
     start_sec: float
     end_sec: float
+    # 영상 촬영 시작 시각(recorded_at)을 알면 실제 시각 (UTC ISO 8601), 모르면 null
+    start_at: str | None = None
+    end_at: str | None = None
     summary: str
     confidence: Confidence
     people_count: int | None
@@ -127,7 +139,7 @@ class EventOut(BaseModel):
 
 
 class EventDetail(EventOut):
-    claims: list[Claim]
+    claims: list[ClaimOut]
     uncertain_points: list[str]
     verification_reason: str | None
     evidence_frames: list[EvidenceFrameOut]
@@ -164,7 +176,7 @@ class ReportOut(BaseModel):
 # 데이터셋 클래스명도 받는다 (수빈님 전처리 폴더명 기준)
 LABEL_ALIASES = {
     "theft": "unpaid_exit", "damage": "vandalism", "broken": "vandalism",
-    "smoke": "smoking", "abandon": "dumping",
+    "smoke": "smoking", "abandon": "abandonment", "dumping": "abandonment",
 }
 
 
@@ -274,14 +286,31 @@ class VlmOutputItem(BaseModel):
 
     video_id: str
     segment_id: str
-    start_time: float | str
-    end_time: float | str
+    # 시간은 둘 중 한 쌍만 쓴다.
+    #   start_sec / end_sec   : 원본 영상 시작 기준 초 (vlm/README.md 6.2 — 현재 VLM 담당 기준)
+    #   start_time / end_time : VLM_TIME_BASIS 설정에 따라 해석
+    start_sec: float | None = Field(default=None, ge=0)
+    end_sec: float | None = Field(default=None, ge=0)
+    start_time: float | str | None = None
+    end_time: float | str | None = None
     event_type: EventType
     summary: str = Field(min_length=1)
     claims: list[Claim] = Field(default_factory=list)
     people_count: int | None = Field(default=None, ge=0)
     confidence: Confidence
     uncertain_points: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _one_time_pair(self):
+        has_sec = self.start_sec is not None or self.end_sec is not None
+        has_time = self.start_time is not None or self.end_time is not None
+        if has_sec == has_time:
+            raise ValueError("start_sec/end_sec 또는 start_time/end_time 중 한 쌍만 보내야 합니다")
+        if has_sec and (self.start_sec is None or self.end_sec is None):
+            raise ValueError("start_sec와 end_sec를 함께 보내야 합니다")
+        if has_time and (self.start_time is None or self.end_time is None):
+            raise ValueError("start_time과 end_time을 함께 보내야 합니다")
+        return self
 
 
 class VlmSegmentResult(BaseModel):
