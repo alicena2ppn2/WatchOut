@@ -5,4 +5,5 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 .vscode/
+document_chunks.json
 !data/
