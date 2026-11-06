@@ -110,7 +110,7 @@ def normalize_items(
                 uncertain_points=it.uncertain_points,
                 frame_descriptions={
                     k: v
-                    for k, v in (frame_descriptions or {}).items()
+                    for k, v in {**(frame_descriptions or {}), **it.frame_descriptions}.items()
                     if any(k in c.frame_ids for c in it.claims)
                 },
             )

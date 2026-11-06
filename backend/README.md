@@ -188,6 +188,11 @@ python -m app.scripts.import_vlm_results \
 - 출력은 JSON 배열 또는 JSONL. 한 줄에 VLM 출력 객체 1개, 또는 `{"video_id", "raw_text" | "output", "usage", "latency_sec"}`
 - 영상 전체를 한 번에 분석한 경우 출력의 `segment_id`는 그대로 기록만 하고, 사건은 그 영상에 저장
 - 영상마다 따로 저장해서 한 영상이 실패해도 나머지는 들어갑니다. 근거 검증은 `--verify`로 지정할 때만 실행
+- 영상 길이: 입력의 `duration_sec` > `--durations` 파일 > `--videos-root`의 MP4 > 마지막 프레임 + 1초(추정, 경고)
+- VLM 출력의 `frame_descriptions`는 근거 프레임 설명으로, 입력의 `dwell_sec_by_track`는 전처리 정보로 저장
+- 데모: `--copy-frames`(근거 이미지), `--copy-videos`(영상 재생)
+- 맥에서 돌린 검증 결과: `python -m app.scripts.import_verifications --experiment B0 --file verify_B0.jsonl`
+- 맥 배치 추론: `vlm/batch/run_batch.py`, 당일 순서: [docs/mac_runbook.md](docs/mac_runbook.md)
 
 `app/ai/interfaces.py`의 인터페이스를 구현한 뒤 `app/ai/registry.py`에 등록하면 됩니다. 라우터와 DB는 수정하지 않습니다.
 

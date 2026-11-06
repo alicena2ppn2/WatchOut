@@ -299,6 +299,8 @@ class VlmOutputItem(BaseModel):
     people_count: int | None = Field(default=None, ge=0)
     confidence: Confidence
     uncertain_points: list[str] = Field(default_factory=list)
+    # 선택: 근거 프레임별 설명 {frame_id: 설명}. 프론트 근거 프레임 뷰어(frames[].d)에 표시
+    frame_descriptions: dict[str, str] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _one_time_pair(self):
