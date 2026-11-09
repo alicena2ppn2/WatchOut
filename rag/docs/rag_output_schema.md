@@ -73,7 +73,16 @@ VLM README(4장 출력 JSON, 5장 이벤트 유형, 6.2 상대 시간)와 맞춘
       "text": "타인의 재물을 절취한 자는 6년 이하의 징역 또는 1천만원 이하의 벌금에 처한다.",
       "source_file": "criminal_code_art329.pdf",
       "enforcement": "2026. 10. 2.",
-      "distance": null
+      "distance": null,
+      "source": {
+        "publisher": "법제처 국가법령정보센터",
+        "document": "형법",
+        "locator": "제329조(절도)",
+        "version": "2026. 10. 2. 시행",
+        "url": "https://www.law.go.kr/법령/형법/제329조",
+        "file": "data/laws/criminal_code_art329.pdf",
+        "citation": "형법 제329조(절도), 2026. 10. 2. 시행 (법제처 국가법령정보센터)"
+      }
     }
   ],
   "procedure_references": [
@@ -82,7 +91,16 @@ VLM README(4장 출력 JSON, 5장 이벤트 유형, 6.2 상대 시간)와 맞춘
       "chunk_id": "manual:1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정",
       "section": "1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정",
       "text": "고소장, 고발장, 진정서를 작성한 후 경찰서 민원실에 접수한다. ...",
-      "source_file": "police_procedure.md"
+      "source_file": "police_procedure.md",
+      "source": {
+        "publisher": "경찰청",
+        "document": "수사절차안내도",
+        "locator": "1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정",
+        "version": "2024.05.21 기준",
+        "url": null,
+        "file": "data/manuals/police_procedure.md",
+        "citation": "수사절차안내도 1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정, 2024.05.21 기준 (경찰청)"
+      }
     }
   ]
 }
@@ -114,6 +132,21 @@ VLM README(4장 출력 JSON, 5장 이벤트 유형, 6.2 상대 시간)와 맞춘
 | `enforcement` | 법령 시행일. 인용할 때 기준일로 표기 |
 | `source_file` | 근거가 된 원본 파일 |
 | `distance` | 질의와의 **거리**. 작을수록 비슷함. 확률이나 정확도가 아님. `rule`이면 `null` |
+| `source` | 리포트 '출처' 표시용 (아래 표). 법령·절차 모두 같은 모양 |
+
+`source` 필드 (`src/sources.py`, 1.1에 추가된 필드라 버전은 그대로):
+
+| 필드 | 법령 | 절차 |
+|---|---|---|
+| `publisher` | `법제처 국가법령정보센터` | 매뉴얼 머리말 `- 발행:` (예: `경찰청`) |
+| `document` | 법령명 (`형법`) | 머리말 `- 자료명:` (`수사절차안내도`) |
+| `locator` | `제329조(절도)` | 섹션 이름 |
+| `version` | `2026. 10. 2. 시행` | 머리말 `- 기준일:` + ` 기준`. 없으면 `null` |
+| `url` | 국가법령정보센터 조문 링크 (법령명 공백은 `%20`) | 머리말 `- 링크:`. 없으면 `null` |
+| `file` | 지식 베이스에 보관한 원본 PDF | 매뉴얼 `.md` |
+| `citation` | 화면에 그대로 보여 줄 한 줄 | 같음 |
+
+매뉴얼을 추가할 때는 `.md`의 첫 `## ` 앞에 `- 발행:`, `- 자료명:` 줄을 꼭 넣으세요 (없으면 오류). `- 기준일:`, `- 링크:`는 선택입니다.
 
 ## 백엔드 연결 (`app/ai/interfaces.py`)
 
@@ -129,32 +162,49 @@ VLM README(4장 출력 JSON, 5장 이벤트 유형, 6.2 상대 시간)와 맞춘
 | `title` | 표시용 이름 (`형법 제329조`, 섹션 이름) |
 | `text` | 조문 전체 / 섹션 본문 (검색용 머리말·키워드 제외) |
 | `source_file`, `law_name`, `article_no`, `article_title`, `enforcement`, `section` | 출처·인용 정보 (해당 없으면 `null`) |
+| `source` | RAG 결과의 `source`와 같은 출처 객체 (발행 기관, 시행일/기준일, 링크, `citation`) |
 
 `smoking`처럼 일부 항만 고른 조문도 `document_chunks`에는 조문 전체가 들어갑니다. 고른 항은 RAG 결과의 `paragraphs`/`text`에 있습니다.
 
-**2. Retriever 구현**: `src/backend_adapter.search_hits()`가 `RetrievalQuery`를 받아 `[{"chunk_id", "rank", "score"}]`를 돌려줍니다.
-
-```python
-# backend/app/ai/rag_retriever.py (예시)
-from app.ai.interfaces import ModuleInfo, RetrievalError, RetrievalHit
-from src.backend_adapter import search_hits   # rag_kb를 PYTHONPATH에 추가
-
-class RagRetriever:
-    info = ModuleInfo(name="rag_kb", model_version="BAAI/bge-m3")
-
-    def search(self, query, options):
-        try:
-            hits = search_hits(query, k_law=options.get("k_law", 3))
-        except Exception as e:      # 인덱스 없음, 모델 로딩 실패 등
-            raise RetrievalError(str(e)) from e
-        return [RetrievalHit(**h) for h in hits]
-```
-
+**2. 검색**: 백엔드 `app/ai/rag_adapter.RagRetriever`가 `retrieve_for_segment()`를 직접 부르고 결과를 사건별로 보관합니다.
 - 순서: 법령(`rule` → `search` 거리순) 다음 절차(접수 → 수사 → 결정). `rank`가 그 순서입니다.
 - `score`: 검색 조문은 질의와의 **거리**(작을수록 가까움), 규칙 조문과 절차는 `None`. 정렬은 `rank`로 하세요.
-- `normal`, `unclear`, 모르는 유형은 빈 목록(= 결과 없음, `NOT_FOUND`)입니다.
-- `RetrievalQuery`에는 `confidence`가 없어서 확신도 경고는 붙지 않습니다.
-- **`warnings`는 `RetrievalHit`에 담을 수 없습니다.** 흡연 과태료 안내, 법령 미보유 경고 같은 내용이 리포트에 들어가야 하므로, `ReportGenerator`는 같은 사건으로 `retrieve_for_segment()`를 다시 불러 `warnings`와 고른 항 본문을 쓰세요 (결정적이라 결과가 같습니다).
+- `normal`, `unclear`, 모르는 유형은 빈 목록(= 결과 없음, `NOT_FOUND`). `dumping`도 해당 법령·절차가 없어 빈 목록입니다.
+
+**3. 리포트 생성 출력 (확정)**: `src/report_generator.build_report(result, hit_ids)` — LLM 없는 결정적 템플릿 `rag-template-2`.
+백엔드 `ReportGenerator.generate`는 이 결과를 `ReportDraft(guidance=[GuidanceDraft...], warnings=[...])`로 돌려줍니다.
+
+```json
+{
+  "guidance": [
+    {"kind": "law", "title": "국민건강증진법 제9조(금연을 위한 조치) 제4항·제7항·제8항",
+     "text": "해당 행위에 적용될 수 있는 조문입니다 (2026. 4. 30. 시행 기준).
+④ ...
+⑦ ...
+⑧ ...",
+     "chunk_ids": ["law:국민건강증진법 제9조"]},
+    {"kind": "procedure", "title": "1단계 접수 - 고소장 등 접수 및 담당 경찰관 배정",
+     "text": "고소장, 고발장, 진정서를 작성한 후 ...", "chunk_ids": ["manual:1단계 접수 - ..."]}
+  ],
+  "warnings": ["금연구역 흡연은 형사처벌이 아니라 ...", "위 법령·절차는 검색된 참고 자료이며 ..."]
+}
+```
+
+| 구분 | 들어가는 곳 | 내용 |
+|---|---|---|
+| **근거 법령** | `guidance[kind=law]` | 최대 2건(`options["report_max_laws"]`). `title`은 조문 이름 + 고른 항, `text`는 "적용될 수 있는 조문" 안내 + 고른 항 **원문**. `search` 조문은 사람 검토 안내가 붙음. 법령 미보유 유형(`covered=False`)은 넣지 않음 |
+| **대응 절차** | `guidance[kind=procedure]` | 설정된 단계 순서대로. `title`은 단계 이름, `text`는 절차 본문 |
+| **출처** | 각 안내의 `chunk_ids` → 백엔드 `report_sources` | 표시 정보는 `document_chunks` 적재 행의 `source` (발행 기관·시행일·링크·`citation`) |
+| **주의사항** | `warnings` | RAG 경고(확신도 낮음, 체류만으로는 범죄 아님, 과태료 대상, 법령 없음 등) + 안내가 있으면 면책 문구. **검색 결과가 0건이어도 나감** (예: `dumping`) |
+
+- 모든 안내는 `hits` 안의 chunk만 인용하므로 백엔드의 "근거 없는 안내 버리기"에 걸리지 않습니다.
+- 백엔드 교체용 클래스: `examples/backend_report_generator.py` (`rag_adapter.py`의 임시 `RagReportGenerator` 자리). 보관된 RAG 결과를 쓰고 RAG를 다시 부르지 않습니다. 보관된 결과가 없으면 오류로 리포트를 실패시킵니다.
+- 백엔드에서 함께 바꿀 곳 (백엔드 담당):
+  1. `GuidanceDraft`에 `kind: str | None = None`, `title: str | None = None` 추가, `pipeline.run_report`의 `guidance.append(...)`에 `"kind": g.kind, "title": g.title` 추가. 그 전에는 `title`이 `text` 첫 줄로 들어갑니다.
+  2. `rag_documents.seed_rows` / `upsert_law` / `upsert_manual`이 행의 `source`를 쓰도록: `publisher` ← `source.publisher`, `version` ← `source.version`, `source_url` ← `source.url or source.file`. 지금은 법령 publisher가 법령명, 매뉴얼은 `rag 지식 베이스`로 저장됩니다.
+  3. **버그**: `rag_documents._chunk`의 `(max(chunk_index) or -1) + 1`은 max가 0일 때 다시 0이 됩니다. 같은 문서(경찰 수사 절차)에 섹션 2개 이상을 저장하면 UNIQUE 위반 → `mock+rag` 리포트가 `unpaid_exit`·`vandalism`·`long_stay`에서 FAILED. 수정: `index = 0 if m is None else m + 1`.
+
+**4. 연결 테스트**: `python test_backend.py --backend <WatchOut/backend>` — 임시 SQLite에 `export_chunks.py` 행을 백엔드 `seed_rows`로 적재하고, 백엔드의 실제 `RagRetriever`와 교체용 `RagReportGenerator`로 `run_report`와 같은 처리(근거 없는 안내 버리기, 인용 출처 표시)를 합니다. FastAPI·alembic 불필요 (sqlalchemy, pydantic-settings 필요). 위 3번 버그가 있으면 경고를 출력하고 테스트 프로세스 안에서만 우회합니다. `-v`로 리포트 출력 전체를 봅니다.
 
 ## 리포트 담당자가 알아야 할 점
 

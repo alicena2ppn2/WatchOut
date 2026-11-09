@@ -12,6 +12,7 @@ rag_kb/
 ├─ pdf_to_json.py             # 법령 PDF -> laws.json 초안 (법령 추가/개정 때만)
 ├─ test_retrieval.py          # Top-K 검색 테스트
 ├─ test_segments.py           # event_type별 결과 규칙 테스트
+├─ test_backend.py            # 백엔드 인터페이스로 search -> generate 연결 테스트
 ├─ run_segment.py             # VLM JSON 1개 -> RAG 출력 JSON 확인
 ├─ export_chunks.py           # 조문·절차 -> 백엔드 document_chunks 적재용 JSON
 ├─ eval_rag.py                # baseline 측정 (검색 단계 + 파이프라인 단계)
@@ -30,10 +31,12 @@ rag_kb/
 │  ├─ kb.py                   # get_retriever() — 검색기
 │  ├─ query_builder.py        # event_type -> 핵심 조문, 검색 질의, 절차 단계 설정
 │  ├─ rag_service.py          # retrieve_for_segment() — 팀원이 호출하는 진입점
-│  ├─ backend_adapter.py      # search_hits() — 백엔드 Retriever.search 연결용
+│  ├─ report_generator.py     # RAG 결과 -> 리포트 출력 (근거 법령·대응 절차 guidance + 주의사항 warnings)
+│  ├─ sources.py              # 조문·절차 출처 (발행 기관, 시행일/기준일, 링크, citation)
 │  └─ prompt_formatter.py     # RAG 결과 -> 리포트 AI 프롬프트용 텍스트
 ├─ docs/rag_output_schema.md  # RAG 출력 JSON 양식 (리포트 담당자용)
-├─ examples/                  # sample_input.json (VLM 출력 예시), sample_report_prompt.txt
+├─ examples/                  # sample_input.json (VLM 출력 예시), sample_report_prompt.txt,
+│                             # backend_report_generator.py (백엔드 rag_adapter.py의 RagReportGenerator 교체용)
 ├─ tests/                     # retrieval_cases.json (검색), segment_cases.json (세그먼트 결과)
 └─ chroma_db/                 # 자동 생성, Git 제외
 ```
@@ -188,16 +191,18 @@ python eval_rag.py --save results/exp_xxx.json      # 설정·커밋·점수·�
 
 ## 백엔드에서 쓰기
 
-백엔드(`app/ai/interfaces.py`)의 검색 모듈 `Retriever.search`는 조문 본문이 아니라 **백엔드 DB `document_chunks`의 ID 목록**(`RetrievalHit`)을 돌려줘야 합니다. 그래서 RAG는 다음 두 가지를 제공합니다.
+백엔드(`app/ai/interfaces.py`)의 검색 모듈 `Retriever.search`는 조문 본문이 아니라 **백엔드 DB `document_chunks`의 ID 목록**(`RetrievalHit`)을 돌려줘야 하고, 리포트 모듈 `ReportGenerator.generate`(RAG 담당)는 검색 결과로 뒷받침되는 안내(`GuidanceDraft(text, chunk_ids)`)만 만들어야 합니다. 그래서 RAG는 다음을 제공합니다.
 
 ```
 [적재] data/ ──export_chunks.py──> document_chunks.json ──(백엔드가 적재)──> document_chunks 테이블
-[검색] RetrievalQuery ──search_hits()──> [{chunk_id, rank, score}] ──> RetrievalHit
+[검색] RetrievalQuery ──(백엔드 RagRetriever)── retrieve_for_segment() ──> RetrievalHit + 결과 보관
                          └─ chunk_id = document_chunks.id
+[리포트] 보관한 RAG 결과 + hits ──build_report()──> {guidance: [{kind, title, text, chunk_ids}], warnings} ──> ReportDraft
 ```
 
 1. **문서 적재**: `python export_chunks.py` → 조문 1개 / 절차 섹션 1개당 행 1개 (현재 법령 11개, 절차 11개).
-2. **검색**: `src/backend_adapter.search_hits(query)`가 `RetrievalQuery`를 받아 `[{chunk_id, rank, score}]`를 돌려줍니다. 백엔드에서는 `RetrievalHit(**h)`로 감싸고, 예외는 `RetrievalError`로 바꾸면 됩니다. 예시 코드는 [docs/rag_output_schema.md](docs/rag_output_schema.md)의 '백엔드 연결'에 있습니다.
+2. **검색**: 백엔드 `app/ai/rag_adapter.RagRetriever`가 `retrieve_for_segment()`를 직접 부르고, 결과를 사건별로 보관해 리포트 생성에 넘깁니다. 자세한 내용은 [docs/rag_output_schema.md](docs/rag_output_schema.md)의 '백엔드 연결'에 있습니다.
+3. **리포트 생성 (확정)**: `src/report_generator.build_report(result, hit_ids)`가 근거 법령(`kind: law`, 고른 항 원문) → 대응 절차(`kind: procedure`) 안내와 주의사항(`warnings`)을 만듭니다. 출처는 각 안내의 `chunk_ids`와 적재 행의 `source`로 이어집니다. LLM 없이 검색 원문으로만 만드는 템플릿입니다. 백엔드 교체용 클래스는 `examples/backend_report_generator.py`, 백엔드에서 함께 바꿀 곳(필드 추가, 출처 적재, `chunk_index` 버그)은 [docs/rag_output_schema.md](docs/rag_output_schema.md) '백엔드 연결' 3번에 있습니다. `python test_backend.py --backend <WatchOut/backend>`로 백엔드의 실제 `RagRetriever`와 함께 확인합니다.
 
 `chunk_id`는 `law:형법 제329조`, `manual:<절차 섹션 이름>` 형식의 고정 ID라서 인덱스를 다시 만들어도 바뀌지 않습니다. 검색 결과의 `chunk_id`가 export 파일에 없으면 `test_segments.py`가 실패합니다.
 
@@ -209,8 +214,8 @@ python eval_rag.py --save results/exp_xxx.json      # 설정·커밋·점수·�
 |---|---|---|---|
 | 1 | **`document_chunks.id` 형식** | RAG의 ID는 `law:형법 제329조` 같은 한글 문자열입니다. 컬럼이 UUID·정수라면 그대로 넣을 수 없습니다. | 문자열 컬럼이면 그대로 사용. 안 되면 별도 `external_id` 컬럼을 두고 그것으로 연결 |
 | 2 | **`document_chunks` 적재 방법** | `document_chunks.json`을 언제, 누가 DB에 넣을지 정해지지 않았습니다. 현재 백엔드에는 mock 문서용 `seed_mock_documents`만 있습니다. | 백엔드에 `seed_rag_documents` 같은 스크립트를 두고, RAG `data/`가 바뀔 때마다 다시 실행 |
-| 3 | **경고 문구(`warnings`) 전달** | `RetrievalHit`에는 ID만 있어서 "흡연은 과태료 대상", "해당 법령 없음", "장시간 체류만으로는 범죄 아님" 같은 경고가 리포트까지 가지 못합니다. | `ReportGenerator`(RAG 담당) 안에서 같은 사건으로 `retrieve_for_segment()`를 다시 불러 경고를 씀. 같은 입력이면 결과가 같음. 또는 `RetrievalHit`/검색 결과에 `notes` 필드 추가 |
-| 4 | **일부 항만 고른 조문** | 흡연은 국민건강증진법 제9조 중 ④⑦⑧항만 씁니다. `document_chunks`에는 조문 전체가 들어가므로 ID만으로는 어느 항인지 알 수 없습니다. | 3번과 같이 `ReportGenerator`가 RAG 결과의 `paragraphs`를 사용 |
+| 3 | **경고 문구(`warnings`) 전달** | `RetrievalHit`에는 ID만 있어서 "흡연은 과태료 대상", "해당 법령 없음", "장시간 체류만으로는 범죄 아님" 같은 경고가 리포트까지 가지 못합니다. **결정: `ReportGenerator`를 RAG가 맡음.** 백엔드 `RagRetriever`가 보관한 RAG 결과로 `ReportDraft.warnings`에 넣음 (검색 결과 0건이어도 전달) |
+| 4 | **일부 항만 고른 조문** | 흡연은 국민건강증진법 제9조 중 ④⑦⑧항만 씁니다. `document_chunks`에는 조문 전체가 들어가므로 ID만으로는 어느 항인지 알 수 없습니다. **반영:** 법령 안내에 고른 항 표시와 그 항 본문만 넣음 |
 | 5 | **`score`의 의미** | RAG는 **거리**(작을수록 가까움)를 넣고, 고정 조문·절차는 `None`입니다. 백엔드가 "클수록 좋음"으로 정렬하면 순서가 뒤집힙니다. | 정렬은 `rank`로 하고 `score`는 참고용으로만 저장 |
 | 6 | **`confidence` 미전달** | `RetrievalQuery`에 `confidence`가 없어서 RAG의 "확신도 낮음" 경고가 나오지 않습니다. | 승인된 사건만 검색하므로 그대로 두어도 됨. 필요하면 `RetrievalQuery`에 `confidence` 추가 |
 | 7 | **유기 유형 이름** | VLM은 `abandonment`, 백엔드는 `dumping`. | RAG는 둘 다 받음. 팀에서 하나로 확정하면 별칭 정리 |
@@ -219,6 +224,17 @@ python eval_rag.py --save results/exp_xxx.json      # 설정·커밋·점수·�
 | 10 | **RAG 코드 연결 방식** | 백엔드가 RAG를 import하려면 `rag_kb` 경로와 의존성(langchain, chromadb, bge-m3), `chroma_db/` 위치가 필요합니다. | 백엔드 `requirements`에 RAG 의존성을 추가하고 `PYTHONPATH`로 연결. 나중에 필요하면 별도 API 서버로 분리 |
 
 ## 변경 이력
+
+### 2026-11-09 — 리포트 생성(ReportGenerator)을 RAG에서 담당, 리포트용 출력 확정
+
+- 백엔드 피드백에 따라 경고 문구·일부 항 전달은 `notes` 필드 추가 대신 **RAG가 `ReportGenerator`를 맡는 방식**으로 정했습니다.
+- **리포트 출력 확정** (`src/report_generator.build_report`): `guidance`는 근거 법령(`kind: law`, 제목에 고른 항, 본문에 고른 항 원문) → 대응 절차(`kind: procedure`), `warnings`는 주의사항(RAG 경고 + 면책 문구). 백엔드 `ReportDraft.warnings`로 나가므로 검색 결과가 0건인 `dumping`도 경고가 리포트에 실립니다.
+- **출처**: RAG 결과의 모든 참조와 `export_chunks.py` 행에 `source`(발행 기관, 시행일/기준일, 국가법령정보센터 링크, `citation`)를 추가했습니다 (필드 추가라 `schema_version` 1.1 유지). 매뉴얼 출처는 `.md` 머리말의 `- 발행:`/`- 자료명:`/`- 기준일:` 줄에서 읽습니다.
+- `examples/backend_report_generator.py`: 백엔드 `rag_adapter.py`의 임시 `RagReportGenerator` 교체용. 백엔드 `RagRetriever`가 보관한 결과를 쓰고 RAG를 다시 부르지 않습니다.
+- `test_backend.py`: 백엔드의 실제 `RagRetriever` + 임시 SQLite + 백엔드 `seed_rows`로 `run_report`와 같은 처리를 확인 (8/8, `GuidanceDraft` 필드 추가 전·후 모두).
+- 백엔드에 전달할 것: `GuidanceDraft.kind/title` 추가, 적재 시 `source` 사용, `rag_documents._chunk`의 `chunk_index` 버그 (절차 2개 이상이면 리포트 FAILED).
+- `src/backend_adapter.py` 삭제: 백엔드가 `RagRetriever`를 직접 구현해 `search_hits()` 등을 쓰지 않으므로 지웠습니다.
+- 이번 범위에서 제외: 112 경위 요약(`report.store/when/who/item/body`), 현장 안전 수칙.
 
 ### 2026-11-06 — VLM·백엔드 README와 입력·출력 맞춤
 
