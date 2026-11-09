@@ -107,4 +107,4 @@ export const STATUS = {
   rejected:{l:"미승인", c:"s-rejected"}
 };
 
-export const VERDICT = {sup:["지지","v-sup"], ref:["반박","v-ref"], und:["판단 불가","v-und"]};
+export const VERDICT = {sup:["지지","v-sup"], ref:["반박","v-ref"], und:["판단 불가","v-und"], pend:["검증 전","v-pend"]};

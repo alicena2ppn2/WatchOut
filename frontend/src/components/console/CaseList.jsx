@@ -35,7 +35,7 @@ export default function CaseList({ cases, curId, onSelect }) {
             <button key={c.id} className="case" type="button" aria-current={c.id === curId} onClick={() => onSelect(c.id)}>
               <div className="row"><span className={`prio ${pc}`}>{pl}</span><StatusPill status={c.status} /></div>
               <h3>{c.title}</h3>
-              <p>{c.camShort} · 오늘 {c.time}</p>
+              <p>{c.camShort} · {c.timeLabel ?? `오늘 ${c.time}`}</p>
             </button>
           );
         }) : <div className="empty">해당 상태의 사건이 없습니다.</div>}

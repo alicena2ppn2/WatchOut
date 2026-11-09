@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ShieldIcon, UploadFileIcon } from "./icons.jsx";
+import { analyzeVideo } from "../api.js";
+import { eventToCase } from "../adapt.js";
 
 const ANALYZE_STEPS = ["프레임 추출", "객체 추적", "행동 인식(VLM)", "교차 검증", "증거 프레임 선별"];
 const SAMPLE_FILE = "편의점_스낵코너_CAM02.mp4";
@@ -39,39 +41,80 @@ const FAQ = [
   ["첫 이용 시 비용이 청구되나요?", "신규 매장은 첫 분석 3회를 무료로 이용할 수 있으며, 카드 등록 없이 바로 시작할 수 있습니다."],
 ];
 
-function UploadPanel({ onAnalyzed }) {
+// 백엔드 분석 단계 → 진행률·표시 문구
+const STAGES = {
+  UPLOAD: [8, "영상 업로드"],
+  QUEUED: [18, "분석 대기"],
+  PREPROCESSING: [35, "구간 선정·프레임 추출"],
+  ANALYZING: [60, "행동 인식(VLM)"],
+  VERIFYING: [85, "근거 검증"],
+};
+
+function UploadPanel({ onAnalyzed, onError }) {
   const [file, setFile] = useState(null);
   const [progress, setProgress] = useState(0);
+  const [stepLabel, setStepLabel] = useState("");
   const [over, setOver] = useState(false);
   const busy = file !== null;
   const timer = useRef(null);
   const input = useRef(null);
+  const alive = useRef(true);
 
-  useEffect(() => () => clearInterval(timer.current), []);
+  useEffect(() => () => { alive.current = false; clearInterval(timer.current); }, []);
 
-  const analyze = (name) => {
-    if (busy) return;
+  const reset = () => { setFile(null); setProgress(0); setStepLabel(""); };
+
+  // 데모: 진행 애니메이션 후 cases.js 데이터로 이동
+  const runDemo = (name, message) => {
     setFile(name);
     let p = 0;
     timer.current = setInterval(() => {
       p = Math.min(100, p + 4 + Math.random() * 6);
       setProgress(p);
+      setStepLabel(ANALYZE_STEPS[Math.min(ANALYZE_STEPS.length - 1, Math.floor(p / 20))]);
       if (p >= 100) {
         clearInterval(timer.current);
         setTimeout(() => {
-          setFile(null);
-          setProgress(0);
-          onAnalyzed();
+          if (!alive.current) return;
+          reset();
+          onAnalyzed(null, message);
         }, 400);
       }
     }, 120);
   };
 
+  // 실제 파일: 백엔드 업로드·분석. 서버에 연결할 수 없으면 데모로 대신 보여 준다.
+  const runReal = async (f) => {
+    setFile(f.name);
+    try {
+      const { details, isMock } = await analyzeVideo(f, (stage) => {
+        const [p, l] = STAGES[stage] ?? STAGES.QUEUED;
+        setProgress(p);
+        setStepLabel(l);
+      });
+      if (!alive.current) return;
+      setProgress(100);
+      reset();
+      const cases = details.map(eventToCase);
+      onAnalyzed({ cases, isMock }, isMock && cases.length
+        ? `분석 완료(데모 모듈) — 의심 사건 ${cases.length}건이 감지되었습니다`
+        : undefined);
+    } catch (e) {
+      if (!alive.current) return;
+      reset();
+      if (e.status === 0) runDemo(f.name, "서버에 연결할 수 없어 데모 결과를 보여 드립니다");
+      else onError(`분석하지 못했습니다 — ${e.message}`);
+    }
+  };
+
+  const analyzeFile = (f) => { if (!busy) runReal(f); };
+  const analyzeSample = () => { if (!busy) runDemo(SAMPLE_FILE); };
+
   const onDrop = (e) => {
     e.preventDefault();
     setOver(false);
     const f = e.dataTransfer.files[0];
-    if (f) analyze(f.name);
+    if (f) analyzeFile(f);
   };
 
   return (
@@ -89,7 +132,7 @@ function UploadPanel({ onAnalyzed }) {
           type="file"
           accept="video/*,.mp4,.avi,.mkv"
           hidden
-          onChange={(e) => { const f = e.target.files[0]; if (f) analyze(f.name); e.target.value = ""; }}
+          onChange={(e) => { const f = e.target.files[0]; if (f) analyzeFile(f); e.target.value = ""; }}
         />
         <span className="drop-ic"><UploadFileIcon /></span>
         {busy ? (
@@ -97,7 +140,7 @@ function UploadPanel({ onAnalyzed }) {
             <b>‘{file}’ 분석 중…</b>
             <div className="prog-wrap">
               <div className="bar"><i style={{ width: `${progress}%` }}></i></div>
-              <span>{Math.round(progress)}% · {ANALYZE_STEPS[Math.min(ANALYZE_STEPS.length - 1, Math.floor(progress / 20))]}</span>
+              <span>{Math.round(progress)}% · {stepLabel}</span>
             </div>
           </>
         ) : (
@@ -111,7 +154,7 @@ function UploadPanel({ onAnalyzed }) {
         <button className="btn btn-primary btn-lg" type="button" disabled={busy} onClick={() => input.current?.click()}>
           영상 선택하고 분석 시작
         </button>
-        <button className="btn btn-soft btn-lg" type="button" disabled={busy} onClick={() => analyze(SAMPLE_FILE)}>
+        <button className="btn btn-soft btn-lg" type="button" disabled={busy} onClick={analyzeSample}>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           샘플 영상으로 체험
         </button>
@@ -124,7 +167,7 @@ function UploadPanel({ onAnalyzed }) {
   );
 }
 
-export default function Home({ onAnalyzed }) {
+export default function Home({ onAnalyzed, onError }) {
   return (
     <div id="viewHome">
       <section className="hero" id="upload">
@@ -132,7 +175,7 @@ export default function Home({ onAnalyzed }) {
           <h1>무인매장 CCTV,<br />이제 <em>AI가 대신</em> 봅니다.</h1>
           <p className="lead">의심 장면만 골라 보여주고, 신고서까지 자동으로 만들어 드려요.</p>
         </div>
-        <UploadPanel onAnalyzed={onAnalyzed} />
+        <UploadPanel onAnalyzed={onAnalyzed} onError={onError} />
       </section>
 
       <section className="home-sec">
