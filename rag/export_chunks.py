@@ -15,6 +15,7 @@ from pathlib import Path
 
 from src.chunking import chunk_id, label
 from src.loaders import load_all
+from src.sources import source_for
 
 
 def to_row(doc) -> dict:
@@ -34,6 +35,7 @@ def to_row(doc) -> dict:
         "article_title": m.get("article_title"),
         "enforcement": m.get("enforcement") or None,
         "section": m.get("section"),
+        "source": source_for(m),  # 출처: publisher, document, locator, version, url, file, citation
     }
 
 

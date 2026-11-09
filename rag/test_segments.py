@@ -46,6 +46,10 @@ def check(case: dict, result: dict) -> list[str]:
         errors.append(f"경고에 '{case['warning_contains']}' 없음: {result['warnings']}")
     if any("지식 베이스에 없습니다: " in w for w in result["warnings"]):
         errors.append(f"설정과 지식 베이스 불일치: {result['warnings']}")
+    no_source = [r["chunk_id"] for r in result["legal_references"] + result["procedure_references"]
+                 if not (r.get("source") or {}).get("citation")]
+    if no_source:
+        errors.append(f"출처(source.citation) 없음: {no_source}")
     hit_ids = [r["chunk_id"] for r in result["legal_references"] + result["procedure_references"]]
     unknown = [i for i in hit_ids if i not in EXPORT_IDS]
     if unknown:

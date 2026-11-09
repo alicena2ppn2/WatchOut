@@ -10,11 +10,14 @@ import sys
 import config
 from src.chunking import chunk, label
 from src.loaders import load_all
+from src.sources import source_for
 
 
 def main(dry_run: bool) -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # Windows 콘솔에서 한글 깨짐 방지
     docs = load_all()
+    for d in docs:
+        source_for(d.metadata)  # 출처 정보(매뉴얼 머리말 '- 발행:' 등)가 없으면 검색 때가 아니라 지금 실패
     chunks = chunk(docs)
     print(f"문서 {len(docs)}개 -> 청크 {len(chunks)}개")
 

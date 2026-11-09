@@ -11,6 +11,7 @@ import config
 from src.chunking import chunk_id, label
 from src.kb import get_vectorstore
 from src.query_builder import EVENT_CONFIG, build_queries, resolve_event_type
+from src.sources import source_for
 
 SCHEMA_VERSION = "1.1"
 REQUIRED_FIELDS = ("segment_id", "event_type")
@@ -102,6 +103,7 @@ def _law_item(rank: int, doc: Document, dist: float | None,
         "source_file": m["source"],
         "enforcement": m.get("enforcement", ""),
         "distance": None if dist is None else round(float(dist), 4),
+        "source": source_for(m),  # 리포트 '출처' 표시용 (src/sources.py)
     }
 
 
@@ -113,6 +115,7 @@ def _procedure_item(rank: int, doc: Document) -> dict:
         "section": m["section"],
         "text": _clean_text(doc),
         "source_file": m["source"],
+        "source": source_for(m),
     }
 
 
