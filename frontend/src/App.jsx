@@ -43,17 +43,27 @@ export default function App() {
     else window.scrollTo({ top: 0, behavior: "smooth" });
   }, [scrollTarget]);
 
-  const onAnalyzed = () => {
-    setCurId(CASES[0].id);
+  // result: 백엔드 분석 결과 { cases, isMock } / null이면 데모 데이터
+  const onAnalyzed = (result, message) => {
+    if (result) {
+      setCases(result.cases);
+      setCurId(result.cases[0]?.id ?? null);
+      toast(message || (result.cases.length
+        ? `분석 완료 — 의심 사건 ${result.cases.length}건이 감지되었습니다`
+        : "분석 완료 — 의심 사건이 없습니다"));
+    } else {
+      setCases(CASES);
+      setCurId(CASES[0].id);
+      toast(message || "분석 완료 — 의심 사건 2건이 감지되었습니다");
+    }
     go("console");
-    toast("분석 완료 — 의심 사건 2건이 감지되었습니다");
   };
 
   return (
     <>
       <Header tab={tab} onGo={go} theme={theme} onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))} />
       {page === "home"
-        ? <Home onAnalyzed={onAnalyzed} />
+        ? <Home onAnalyzed={onAnalyzed} onError={toast} />
         : <Console cases={cases} setCases={setCases} curId={curId} onSelect={setCurId} toast={toast} />}
       <footer>
         <span><b>WatchOut!</b> 지능형 무인매장 안심 영상 관제 솔루션</span>

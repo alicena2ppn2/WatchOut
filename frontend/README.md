@@ -21,8 +21,10 @@ frontend/
 │  ├─ main.jsx             # React 진입점
 │  ├─ App.jsx              # 화면 전환(소개 ↔ 관제), 사건 상태, 토스트
 │  ├─ index.css            # 전체 스타일
+│  ├─ api.js               # 백엔드 API 호출·상태 폴링
+│  ├─ adapt.js             # 백엔드 응답 → 화면 데이터(cases.js 형식) 변환
 │  ├─ assets/              # CCTV 샘플 이미지
-│  ├─ data/cases.js        # 데모 사건 데이터
+│  ├─ data/cases.js        # 데모 사건 데이터 (서버 연결 실패·샘플 체험 시 사용)
 │  └─ components/
 │     ├─ Header.jsx
 │     ├─ Home.jsx          # 서비스 소개 및 영상 업로드
@@ -43,6 +45,26 @@ frontend/
 | --- | --- |
 | 서비스 소개 및 영상 업로드 안내 | 첫 방문 점주가 서비스 가치를 이해하고 영상을 업로드하는 화면 |
 | CCTV 분석 관제 (사건 검토) | 분석된 사건을 검토하고 신고·오탐 처리를 결정하는 화면 |
+
+## 백엔드 연결
+
+필드 대응은 [backend/docs/frontend_api.md](../backend/docs/frontend_api.md)를 따릅니다.
+
+1. 백엔드 실행 (`backend/README.md`, 기본 `http://localhost:8000`)
+2. 주소가 다르면 `.env.example`을 `.env.local`로 복사해 `VITE_API_URL` 수정
+3. `npm run dev` 후 영상 파일을 올리면 업로드 → 분석 → 사건 목록까지 백엔드 결과로 표시
+
+| 동작 | 처리 |
+| --- | --- |
+| 영상 업로드 | `POST /videos` → `POST /analysis-jobs` → 2초 간격 상태 조회 → 사건 목록·상세 |
+| 승인 / 오탐 처리 | `POST /events/{id}/decisions`. 서버에 '확인 필요로 되돌리기'가 없어 결정 후에는 반대 결정으로 바꾸는 버튼을 표시 |
+| 승인 후 패널 | `GET /events/{id}/report`가 끝날 때까지 조회. 근거 있는 안내·출처·주의 문구 표시 |
+| 서버 연결 실패 | 데모 데이터(`cases.js`)로 대신 표시 |
+| 샘플 영상으로 체험 | 항상 데모 데이터 |
+
+- mock 모듈 결과(`is_mock: true`)는 제목 옆에 "데모 결과"로 표시합니다.
+- 백엔드에 아직 없는 값: 112 경위 요약(인상착의·피해 품목), 단계 이름(`st`), 우선순위(모두 0). 경위 요약은 확인된 정보(시각·카메라·사건 요약)만 보여 줍니다.
+- 근거 프레임 설명(`frames[].d`)은 VLM이 `frame_descriptions`를 줄 때만 표시됩니다.
 
 ---
 
