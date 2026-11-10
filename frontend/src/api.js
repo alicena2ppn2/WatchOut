@@ -60,6 +60,7 @@ export const api = {
   },
   createJob: (videoId) => request("/analysis-jobs", { method: "POST", json: { video_id: videoId } }),
   getJob: (jobId) => request(`/analysis-jobs/${jobId}`),
+  listJobs: () => request("/analysis-jobs?limit=20"),
   listEvents: (jobId) => request(`/analysis-jobs/${jobId}/events`),
   getEvent: (eventId) => request(`/events/${eventId}`),
   decide: (eventId, decision) => request(`/events/${eventId}/decisions`, { method: "POST", json: { decision } }),
@@ -73,7 +74,11 @@ export async function analyzeVideo(file, onStage) {
   onStage("UPLOAD");
   const video = await api.uploadVideo(file);
   const created = await api.createJob(video.id);
-  const job = await poll(() => api.getJob(created.id), (j) => FINISHED.includes(j.status), {
+  return loadAnalysis(created.id, onStage);
+}
+
+export async function loadAnalysis(jobId, onStage = () => {}) {
+  const job = await poll(() => api.getJob(jobId), (j) => FINISHED.includes(j.status), {
     onTick: (j) => onStage(j.status === "QUEUED" ? "QUEUED" : j.stage || "QUEUED"),
   });
   if (job.status === "FAILED") throw new ApiError(job.error_message || "분석에 실패했습니다", 500);

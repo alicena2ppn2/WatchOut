@@ -54,10 +54,11 @@ class MockPreprocessor:
     """
 
     info = ModuleInfo(name="mock-preprocessor", model_version="mock", is_mock=True)
+    max_frames = 8
 
     def run(self, video: VideoContext, options: dict[str, Any]) -> Preprocessing:
         windows = self._windows(video, options)
-        per_segment = min(int(options.get("num_frames") or 2), 8)  # mock은 구간당 최대 8장
+        per_segment = min(int(options.get("num_frames") or 2), self.max_frames)
         cap = cv2.VideoCapture(str(video.path))
         if not cap.isOpened():
             raise RuntimeError("mock 전처리: 영상을 열 수 없습니다")

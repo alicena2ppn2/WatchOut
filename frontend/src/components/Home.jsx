@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ShieldIcon, UploadFileIcon } from "./icons.jsx";
-import { analyzeVideo } from "../api.js";
+import { analyzeVideo, api, loadAnalysis } from "../api.js";
 import { eventToCase } from "../adapt.js";
 
 const ANALYZE_STEPS = ["프레임 추출", "객체 추적", "행동 인식(VLM)", "교차 검증", "증거 프레임 선별"];
@@ -60,7 +60,10 @@ function UploadPanel({ onAnalyzed, onError }) {
   const input = useRef(null);
   const alive = useRef(true);
 
-  useEffect(() => () => { alive.current = false; clearInterval(timer.current); }, []);
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; clearInterval(timer.current); };
+  }, []);
 
   const reset = () => { setFile(null); setProgress(0); setStepLabel(""); };
 
@@ -83,7 +86,7 @@ function UploadPanel({ onAnalyzed, onError }) {
     }, 120);
   };
 
-  // 실제 파일: 백엔드 업로드·분석. 서버에 연결할 수 없으면 데모로 대신 보여 준다.
+  // 실제 파일: 백엔드 업로드·분석. 실패하면 오류를 표시한다.
   const runReal = async (f) => {
     setFile(f.name);
     try {
@@ -102,8 +105,7 @@ function UploadPanel({ onAnalyzed, onError }) {
     } catch (e) {
       if (!alive.current) return;
       reset();
-      if (e.status === 0) runDemo(f.name, "서버에 연결할 수 없어 데모 결과를 보여 드립니다");
-      else onError(`분석하지 못했습니다 — ${e.message}`);
+      onError(`분석하지 못했습니다 — ${e.message}`);
     }
   };
 
@@ -168,6 +170,24 @@ function UploadPanel({ onAnalyzed, onError }) {
 }
 
 export default function Home({ onAnalyzed, onError }) {
+  const [jobs, setJobs] = useState([]);
+  const [loadingJob, setLoadingJob] = useState(null);
+  useEffect(() => {
+    let active = true;
+    api.listJobs().then((rows) => { if (active) setJobs(rows); }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  const openJob = async (jobId) => {
+    setLoadingJob(jobId);
+    try {
+      const { details, isMock } = await loadAnalysis(jobId);
+      onAnalyzed({ cases: details.map(eventToCase), isMock });
+    } catch (e) {
+      onError(e.message);
+    } finally {
+      setLoadingJob(null);
+    }
+  };
   return (
     <div id="viewHome">
       <section className="hero" id="upload">
@@ -177,6 +197,19 @@ export default function Home({ onAnalyzed, onError }) {
         </div>
         <UploadPanel onAnalyzed={onAnalyzed} onError={onError} />
       </section>
+
+      {jobs.length > 0 && <section className="home-sec">
+        <h2 className="section-title">최근 분석 결과</h2>
+        <p>웹 분석과 가져온 배치 결과를 다시 열 수 있습니다.</p>
+        {jobs.map((job) => <p key={job.id}>
+          <button className="btn btn-soft" type="button" disabled={loadingJob !== null || job.status === "FAILED"}
+            onClick={() => openJob(job.id)}>
+            {job.config?.experiment_id || job.id.slice(0, 8)} · {job.status} · {job.is_mock ? "데모" : "실제 분석"}
+            {loadingJob === job.id ? " · 결과 대기 중…" : ""}
+          </button>
+          {job.error_message && <span> {job.error_message}</span>}
+        </p>)}
+      </section>}
 
       <section className="home-sec">
         <h2 className="section-title">주요 기능</h2>

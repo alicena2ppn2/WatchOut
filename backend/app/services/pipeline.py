@@ -1,6 +1,6 @@
 """분석·리포트 파이프라인
 
-AI 모듈은 app/ai/interfaces.py 인터페이스로만 호출한다. 지금 등록된 provider는 mock뿐이다.
+AI 모듈은 app/ai/interfaces.py 인터페이스로만 호출한다. mock, mock+rag, mlx+rag를 지원한다.
 
 분석: PREPROCESSING → ANALYZING → VERIFYING(반박 시 재분석, 상한 MAX_REANALYSIS_ATTEMPTS)
 리포트: 최신 APPROVED 결정 확인 → RETRIEVAL → REPORT → 완료 시점 재확인
