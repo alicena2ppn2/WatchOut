@@ -70,12 +70,15 @@ def _wall_clock(recorded_at: str | None, sec: float) -> str | None:
 
 
 def _claim_verdicts(db: Session, event_id: str) -> dict[str, dict]:
-    log = db.scalars(
+    logs = db.scalars(
         select(ExecutionLog)
         .where(ExecutionLog.event_id == event_id, ExecutionLog.stage == "VERIFYING",
                ExecutionLog.status == "SUCCEEDED")
         .order_by(ExecutionLog.started_at.desc(), ExecutionLog.id.desc())
-    ).first()
+    ).all()
+    # UUID order cannot establish chronology when reanalysis finishes in the same millisecond.
+    log = max(logs, key=lambda row: (row.started_at,
+              (loads(row.result_json, {}) or {}).get("attempt", 0)), default=None)
     claims = (loads(log.result_json, {}) or {}).get("claims", []) if log else []
     return {c["claim_id"]: c for c in claims}
 

@@ -26,6 +26,7 @@
 각 폴더의 README를 참고하세요.
 
 - Backend: [backend/README.md](backend/README.md)
+- Mac Studio web AI pipeline: [backend/docs/mac_web_pipeline.md](backend/docs/mac_web_pipeline.md)
 
 ## Branch
 

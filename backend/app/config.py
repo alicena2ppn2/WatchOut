@@ -7,10 +7,13 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./watchout.db"
     storage_dir: str = "./storage"
     max_upload_mb: int = 500
+    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:3000"]
 
     # ── AI 모듈 연결 ─────────────────────────────────────
-    # 지금은 "mock"만 있다. 실제 모듈이 준비되면 app/ai/registry.py에 등록한다.
+    # mock | mock+rag | mlx+rag (Apple Silicon 실제 분석)
     ai_provider: str = "mock"
+    vlm_model: str = ""
+    vlm_max_tokens: int = 2048
     # VLM 출력 start_time/end_time의 기준. VLM 담당 README는 영상 기준 초를 쓰므로 기본값 source_seconds.
     # (VLM이 start_sec/end_sec로 보내면 이 설정과 상관없이 원본 기준 초로 저장)
     #   segment_seconds: 입력 구간 시작 기준 초 → 구간 시작 초를 더해 원본 기준으로 변환
@@ -21,10 +24,10 @@ class Settings(BaseSettings):
     max_reanalysis_attempts: int = 1
     # mock 전처리가 영상을 나눌 구간 수
     mock_segment_count: int = 3
-    # 솔은님 RAG 모듈 폴더 (rag/). provider "mock+rag"가 rag/src/rag_service.py를 불러온다.
+    # RAG 모듈 폴더 (rag/). mock+rag, mlx+rag가 rag/src/rag_service.py를 불러온다.
     rag_dir: str = "../rag"
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 
 settings = Settings()

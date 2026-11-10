@@ -14,8 +14,10 @@ from typing import Any
 
 from app.ai.interfaces import Providers
 from app.ai.mock import MOCK_SCENARIOS, build_mock_providers, build_mock_rag_providers
+from app.ai.local import build_local_providers
 
 PROVIDERS: dict[str, Callable[[], Providers]] = {
+    "mlx+rag": build_local_providers,
     "mock": build_mock_providers,
     # 분석은 mock, 법령 검색은 rag/ 모듈 (RAG_DIR, rag 의존성·인덱스 필요)
     "mock+rag": build_mock_rag_providers,

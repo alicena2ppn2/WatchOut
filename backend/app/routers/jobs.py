@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -44,6 +44,14 @@ def create_job(body: JobCreate, background: BackgroundTasks, db: Session = Depen
     # TODO: 분석이 길어지면 BackgroundTasks → 별도 작업 큐·워커로 교체
     background.add_task(run_analysis, job.id)
     return out
+
+
+@router.get("", response_model=list[JobOut])
+def list_jobs(limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0),
+              db: Session = Depends(get_db)):
+    jobs = db.scalars(select(AnalysisJob).order_by(AnalysisJob.created_at.desc(), AnalysisJob.id.desc())
+                      .offset(offset).limit(limit)).all()
+    return [job_out(job) for job in jobs]
 
 
 @router.get("/{job_id}", response_model=JobOut)

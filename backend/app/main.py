@@ -2,13 +2,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import evaluation, events, jobs, labels, metrics, reports, videos
+from app.config import settings
 
 # DB 스키마는 Alembic으로 관리한다: `alembic upgrade head` (backend/README.md 참고)
 app = FastAPI(title="WatchOut! API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=settings.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
