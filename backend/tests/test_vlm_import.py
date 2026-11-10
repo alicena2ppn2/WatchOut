@@ -210,3 +210,24 @@ def test_estimated_duration_warns_and_rejects_overflow(db, tmp_path):
                        ImportOptions(experiment_id="B0"))
     assert s["succeeded"] == 1 and s["duration_sources"] == {"input": 1}
     assert db.query(Video).filter_by(dataset_video_id="V3").one().duration_sec == 8
+
+
+def test_imported_event_report_uses_report_provider(client, tmp_path, monkeypatch):
+    """맥에서 가져온 결과(provider=import)도 승인하면 리포트가 만들어짐 (REPORT_PROVIDER 사용)"""
+    import json as _json
+    from app.config import settings
+    from app.scripts import import_vlm_results
+    monkeypatch.setattr(settings, "report_provider", "mock")
+    inp, out = tmp_path / "in.json", tmp_path / "out.jsonl"
+    inp.write_text(_json.dumps([_input("R1") | {"duration_sec": 64}]), encoding="utf-8")
+    out.write_text(_json.dumps(_event("R1", seg="R1_full"), ensure_ascii=False) + "\n", encoding="utf-8")
+    s = import_vlm_results.main(["--inputs", str(inp), "--outputs", str(out), "--experiment", "R"])
+    assert s["succeeded"] == 1, s
+    from app.db import SessionLocal
+    from app.models import Event
+    db = SessionLocal()
+    eid = db.query(Event).filter(Event.event_type == "smoking").first().id
+    db.close()
+    d = client.post(f"/events/{eid}/decisions", json={"decision": "APPROVED"}).json()
+    rep = client.get(f"/reports/{d['report_id']}").json()
+    assert rep["status"] == "SUCCEEDED", rep["error_message"]

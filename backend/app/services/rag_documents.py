@@ -32,8 +32,8 @@ def _chunk(db: Session, chunk_id: str, doc: Document, content: str, locator: str
         if overwrite:
             chunk.content, chunk.locator = content, locator
         return chunk, False
-    index = (db.scalar(select(func.max(DocumentChunk.chunk_index))
-                       .where(DocumentChunk.document_id == doc.id)) or -1) + 1
+    last = db.scalar(select(func.max(DocumentChunk.chunk_index)).where(DocumentChunk.document_id == doc.id))
+    index = 0 if last is None else last + 1  # `last or -1`은 last=0일 때 -1이 되어 0번이 중복됨
     chunk = DocumentChunk(id=chunk_id, document_id=doc.id, chunk_index=index, content=content, locator=locator)
     db.add(chunk)
     db.flush()

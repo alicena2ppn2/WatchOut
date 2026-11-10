@@ -132,3 +132,13 @@ def test_seed_rag_documents_then_search_uses_seeded_rows(client, sample_video, r
     assert db.get(Document, "doc:law:형법 제329조").title == "형법 제329조(절도)"
     assert db.query(Document).count() == 3 and db.query(DocumentChunk).count() == 3
     assert rep["status"] == "SUCCEEDED"
+
+
+def test_manual_sections_without_seed_get_distinct_indexes(db):
+    """seed 없이 같은 매뉴얼의 섹션 2개 이상을 저장해도 chunk_index가 겹치지 않음 (0 or -1 버그 회귀)"""
+    from app.services.rag_documents import upsert_manual
+    a, _ = upsert_manual(db, chunk_id="manual:A", section="A", text="a", source_file="m.md")
+    b, _ = upsert_manual(db, chunk_id="manual:B", section="B", text="b", source_file="m.md")
+    c, _ = upsert_manual(db, chunk_id="manual:C", section="C", text="c", source_file="m.md")
+    db.commit()
+    assert [a.chunk_index, b.chunk_index, c.chunk_index] == [0, 1, 2]

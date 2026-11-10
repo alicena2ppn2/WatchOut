@@ -28,6 +28,13 @@ from app.services.vlm_output import NormalizationError, normalize_items, parse_v
 from app.utils import dumps, loads, utc_now
 
 DEFAULT_JOB_CONFIG = {"provider": settings.ai_provider}
+IMPORTED_PROVIDER = "import"  # app/services/vlm_import.py IMPORT_PROVIDER와 같은 값
+
+
+def report_provider_name(options: dict) -> str:
+    """리포트(검색·안내)에 쓸 provider. 맥에서 가져온 결과는 분석 모듈이 없으므로 REPORT_PROVIDER 설정을 쓴다."""
+    name = options.get("provider", settings.ai_provider)
+    return settings.report_provider if name == IMPORTED_PROVIDER else name
 
 
 class StageError(RuntimeError):
@@ -275,7 +282,7 @@ def run_report(report_id: str) -> None:
         stage = "REPORT"
         try:
             ensure_report_allowed(db, report.decision)  # 미승인·지난 결정이면 진행하지 않음
-            providers = get_providers(options.get("provider", settings.ai_provider))
+            providers = get_providers(report_provider_name(options))
             payload = _event_for_verification(event, load_preprocessing(job))
 
             # 1) 대응 문서 검색 (BE-08)

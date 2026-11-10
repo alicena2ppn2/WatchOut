@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     mock_segment_count: int = 3
     # 솔은님 RAG 모듈 폴더 (rag/). provider "mock+rag"가 rag/src/rag_service.py를 불러온다.
     rag_dir: str = "../rag"
+    # 맥에서 가져온 VLM 결과(provider "import")를 승인했을 때 검색·리포트에 쓸 provider.
+    # 실제 법령 검색을 쓰려면 "mock+rag" (rag 의존성·chroma_db 필요). 분석 결과는 가져온 실제 값 그대로다.
+    report_provider: str = "mock"
 
     model_config = SettingsConfigDict(env_file=".env")
 

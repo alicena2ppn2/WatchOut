@@ -58,6 +58,21 @@ python -m app.scripts.import_verifications --experiment B0 --file ../results/ver
  "latency_sec": 3.1, "model_version": "..."}
 ```
 
+## 4-1. 승인 → 실제 법령 검색 → 리포트 (RAG)
+
+맥에서 가져온 결과(provider `import`)를 승인하면 `REPORT_PROVIDER`로 검색·리포트를 만듭니다.
+기본값 `mock`은 가짜 문서라서, 실제 법령 검색은 아래처럼 켭니다.
+
+```bash
+pip install -r ../rag/requirements.txt          # bge-m3 첫 실행 때 약 2GB 다운로드
+cd ../rag && python build_kb.py && python export_chunks.py && cd ../backend
+python -m app.scripts.seed_rag_documents ../rag/document_chunks.json
+REPORT_PROVIDER=mock+rag uvicorn app.main:app   # 또는 .env에 REPORT_PROVIDER=mock+rag
+```
+
+사건 승인: `curl -X POST localhost:8000/events/<event_id>/decisions -H "Content-Type: application/json" -d '{"decision":"APPROVED"}'`
+→ 응답의 `report_id`로 `curl localhost:8000/reports/<report_id>`. `status`가 `SUCCEEDED`, `guidance`에 조문·절차가 있으면 성공.
+
 ## 5. 정답 라벨 넣고 채점 (백엔드)
 
 ```bash
@@ -76,3 +91,4 @@ curl "localhost:8000/metrics/summary"
 | 정답 대비 초기 결과 | 5번 `vlm` (검증 전), `system` (검증 후) |
 | 근거 프레임·판단 보류 | 5번 `evidence`, `abstention` |
 | 실행 로그 | `/analysis-jobs/{id}/logs` |
+| 승인 후 리포트·법령 출처 | 4-1번 `/reports/{id}`, 실패 시 `/reports/{id}/logs` |
