@@ -8,33 +8,39 @@ from collections import Counter
 from pathlib import Path
 
 from config import (
+    PROJECT_ROOT,
     TRAIN_ROOT,
     NORMAL_ROOT,
+    WORKER_ID,
     EXISTING_IDS_CSV,
     EXISTING_METADATA_CSV,
-    NEW_ASSIGNMENTS_CSV,
+    TRAIN_ASSIGNMENTS_CSV,
     MASTER_ASSIGNMENTS_CSV,
     SOURCE_CATEGORIES,
+    NORMAL_ASSIGNMENT,
     TRAIN_TARGET_PER_CLASS,
-    NEW_NORMAL_TARGET,
-    WORKER_ID,
-    TARGET_VIDEOS_PER_WORKER,
-    EXISTING_FRAMES_ROOT,
+    WORKER_ROOT,
     DATASET_DIR,
     VIDEO_DIR,
     LABEL_DIR,
 )
 
+# =========================================================
+# 공통 설정
+# =========================================================
 
-FIELDS = [
+WORKERS = ("A", "B", "C", "D")
+
+ASSIGNMENT_FIELDS = [
     "video_id",
     "class",
     "source_group",
     "source_split",
     "assigned_to",
+    "normal_subtype",
 ]
 
-METADATA_FIELDS = FIELDS + [
+METADATA_FIELDS = ASSIGNMENT_FIELDS + [
     "video_path",
     "label_path",
     "frames_dir",
@@ -42,64 +48,105 @@ METADATA_FIELDS = FIELDS + [
 
 
 def norm(value):
-    return unicodedata.normalize("NFC", str(value).strip())
+    return unicodedata.normalize(
+        "NFC", str(value).strip()
+    )
 
 
-def read_csv(path):
+def read_csv(path, required=None):
     if not path.is_file():
-        raise FileNotFoundError(f"파일 없음: {path}")
+        raise FileNotFoundError(
+            f"파일이 없습니다: {path}"
+        )
 
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+    with path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as f:
+        reader = csv.DictReader(f)
+
+        if required:
+            missing = set(required) - set(
+                reader.fieldnames or []
+            )
+
+            if missing:
+                raise ValueError(
+                    f"{path.name} 필수 열 누락: {missing}"
+                )
+
+        return list(reader)
 
 
 def write_csv(path, rows, fields):
     if path.exists():
         raise FileExistsError(
-            f"기존 파일을 덮어쓰지 않습니다: {path}"
+            f"기존 파일이 있습니다: {path}\n"
+            "자동 덮어쓰기는 하지 않습니다."
         )
 
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(
+        parents=True, exist_ok=True
+    )
 
-    with path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+    with path.open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as f:
+        writer = csv.DictWriter(
+            f, fieldnames=fields
+        )
         writer.writeheader()
         writer.writerows(rows)
 
 
-def read_existing_ids():
-    rows = read_csv(EXISTING_IDS_CSV)
+def existing_ids():
+    rows = read_csv(
+        EXISTING_IDS_CSV,
+        required={"video_id"},
+    )
 
-    ids = [norm(r["video_id"]) for r in rows]
+    ids = [
+        norm(row["video_id"])
+        for row in rows
+    ]
 
     if len(ids) != 400 or len(set(ids)) != 400:
         raise ValueError(
-            "existing_video_ids_400.csv는 "
-            "고유 video_id 400개여야 합니다."
+            "기존 영상 ID는 중복 없는 400개여야 합니다."
         )
 
     return set(ids)
 
 
-def find_source_folders(root, prefix, keyword):
+# =========================================================
+# Training 원본 MP4 / XML 검색
+# =========================================================
+
+def find_source_dirs(root, prefix, keyword):
     if not root.is_dir():
-        raise FileNotFoundError(f"원본 폴더 없음: {root}")
+        raise FileNotFoundError(
+            f"원본 폴더가 없습니다: {root}"
+        )
 
     matches = []
 
     for current, dirs, _ in os.walk(root):
-        path = Path(current)
-        name = norm(path.name)
+        folder = Path(current)
+        name = norm(folder.name)
 
-        if name.startswith(prefix) and keyword in name:
-            matches.append(path)
+        if (
+            name.startswith(prefix)
+            and keyword in name
+        ):
+            matches.append(folder)
+
+            # 해당 폴더 안은 파일 검색 단계에서 탐색
             dirs[:] = []
 
     return sorted(matches)
 
 
 def collect_files(folders, extension):
-    found = {}
+    result = {}
 
     for folder in folders:
         for path in folder.rglob("*"):
@@ -109,168 +156,234 @@ def collect_files(folders, extension):
             if path.suffix.lower() != extension:
                 continue
 
-            vid = norm(path.stem)
+            video_id = norm(path.stem)
 
-            if vid in found:
+            if video_id in result:
                 raise ValueError(
-                    f"중복 파일 ID: {vid}\n"
-                    f"{found[vid]}\n{path}"
+                    f"중복 파일 ID: {video_id}\n"
+                    f"{result[video_id]}\n"
+                    f"{path}"
                 )
 
-            found[vid] = path
+            result[video_id] = path
 
-    return found
+    return result
 
 
-def get_training_pairs(category):
+def training_pairs(category):
     keyword = SOURCE_CATEGORIES[category]
 
-    video_folders = find_source_folders(
+    video_dirs = find_source_dirs(
         TRAIN_ROOT, "TS_", keyword
     )
 
-    label_folders = find_source_folders(
+    label_dirs = find_source_dirs(
         TRAIN_ROOT, "TL_", keyword
     )
 
-    if not video_folders or not label_folders:
+    if not video_dirs or not label_dirs:
         raise FileNotFoundError(
-            f"{category} Training TS/TL 폴더를 찾지 못했습니다."
+            f"{category}의 TS/TL 폴더를 찾을 수 없습니다."
         )
 
-    videos = collect_files(video_folders, ".mp4")
-    labels = collect_files(label_folders, ".xml")
+    videos = collect_files(
+        video_dirs, ".mp4"
+    )
 
-    common_ids = sorted(set(videos) & set(labels))
+    labels = collect_files(
+        label_dirs, ".xml"
+    )
+
+    ids = sorted(
+        set(videos) & set(labels)
+    )
+
+    print(
+        f"[{category}] MP4 {len(videos)}개 / "
+        f"XML {len(labels)}개 / "
+        f"매칭 {len(ids)}개"
+    )
 
     return {
         vid: (videos[vid], labels[vid])
-        for vid in common_ids
+        for vid in ids
     }
 
 
-def get_normal_videos():
-    if not NORMAL_ROOT.is_dir():
-        raise FileNotFoundError(
-            f"정상행동 폴더 없음: {NORMAL_ROOT}"
-        )
+# =========================================================
+# STEP 1. 신규 Training 이상행동 500개 배정
+# =========================================================
 
-    paths = list(NORMAL_ROOT.rglob("*"))
-
-    return collect_files(
-        [NORMAL_ROOT], ".mp4"
-    )
-
-
-def distribute_training(category, video_ids, category_index):
-    # 유형별 125개:
-    # A 50개, B 50개, C/D 12~13개씩
-    small_c = 12 if category_index % 2 == 0 else 13
-    small_d = 13 if category_index % 2 == 0 else 12
-
-    worker_sequence = (
-        ["A"] * 50
-        + ["B"] * 50
-        + ["C"] * small_c
-        + ["D"] * small_d
-    )
-
-    if len(video_ids) != len(worker_sequence):
-        raise ValueError(
-            f"{category} 배정 수 오류: {len(video_ids)}"
-        )
-
-    return [
-        {
-            "video_id": vid,
-            "class": category,
-            "source_group": "new_training",
-            "source_split": "training",
-            "assigned_to": worker,
-        }
-        for vid, worker in zip(video_ids, worker_sequence)
-    ]
-
-
-def prepare_new():
-    existing_ids = read_existing_ids()
-    selected_ids = set()
+def prepare_training():
+    used_ids = existing_ids()
     rows = []
 
-    for idx, category in enumerate(SOURCE_CATEGORIES):
-        pairs = get_training_pairs(category)
+    if TRAIN_TARGET_PER_CLASS != 125:
+        raise ValueError(
+            "현재 4인 배정은 유형별 125개를 기준으로 합니다."
+        )
+
+    for category_index, category in enumerate(
+        SOURCE_CATEGORIES
+    ):
+        pairs = training_pairs(category)
 
         available = sorted(
-            set(pairs) - existing_ids - selected_ids
+            set(pairs) - used_ids
         )
 
-        print(
-            f"[{category}] 신규 Training 후보: "
-            f"{len(available)}개"
-        )
-
-        if len(available) < TRAIN_TARGET_PER_CLASS:
+        if len(available) < 125:
             raise RuntimeError(
-                f"{category}: "
-                f"{TRAIN_TARGET_PER_CLASS}개를 확보하지 못했습니다."
+                f"{category}: 신규 125개가 필요하지만 "
+                f"{len(available)}개만 확보되었습니다."
             )
 
-        chosen = available[:TRAIN_TARGET_PER_CLASS]
-        selected_ids.update(chosen)
+        chosen = available[:125]
 
-        rows.extend(
-            distribute_training(category, chosen, idx)
+        # 유형별 A 50 / B 50 / C,D 12~13
+        c_count = (
+            12 if category_index % 2 == 0 else 13
+        )
+        d_count = 25 - c_count
+
+        workers = (
+            ["A"] * 50
+            + ["B"] * 50
+            + ["C"] * c_count
+            + ["D"] * d_count
         )
 
-    normal_videos = get_normal_videos()
+        for video_id, worker in zip(
+            chosen, workers
+        ):
+            rows.append({
+                "video_id": video_id,
+                "class": category,
+                "source_group": "new_training",
+                "source_split": "training",
+                "assigned_to": worker,
+                "normal_subtype": "",
+            })
 
-    normal_ids = sorted(
-        set(normal_videos) - existing_ids - selected_ids
+        used_ids.update(chosen)
+
+    counts = Counter(
+        row["assigned_to"]
+        for row in rows
     )
 
-    print(f"[normal] 신규 후보: {len(normal_ids)}개")
-
-    if len(normal_ids) < NEW_NORMAL_TARGET:
-        raise RuntimeError(
-            f"신규 정상행동 {NEW_NORMAL_TARGET}개를 "
-            "확보하지 못했습니다."
-        )
-
-    normal_ids = normal_ids[:NEW_NORMAL_TARGET]
-    selected_ids.update(normal_ids)
-
-    for idx, vid in enumerate(normal_ids):
-        rows.append({
-            "video_id": vid,
-            "class": "normal",
-            "source_group": "new_normal",
-            "source_split": "validation_or_custom",
-            "assigned_to": "A" if idx < 50 else "B",
-        })
-
-    if len(rows) != 600:
-        raise ValueError(f"신규 데이터 수 오류: {len(rows)}")
-
-    counts = Counter(r["assigned_to"] for r in rows)
-
-    expected = {"A": 250, "B": 250, "C": 50, "D": 50}
+    expected = {
+        "A": 200,
+        "B": 200,
+        "C": 50,
+        "D": 50,
+    }
 
     if dict(counts) != expected:
         raise ValueError(
-            f"Worker 배정 오류: {dict(counts)}"
+            f"Training 배정 오류: {dict(counts)}"
         )
 
-    write_csv(NEW_ASSIGNMENTS_CSV, rows, FIELDS)
+    write_csv(
+        TRAIN_ASSIGNMENTS_CSV,
+        rows,
+        ASSIGNMENT_FIELDS,
+    )
 
-    print("\n===== 신규 600개 배정 완료 =====")
-    print("총 영상:", len(rows))
-    print("Worker별:", dict(counts))
-    print("배정표:", NEW_ASSIGNMENTS_CSV)
+    print("\n===== Training 500개 배정 완료 =====")
+    print("담당자별:", dict(counts))
+    print("배정표:", TRAIN_ASSIGNMENTS_CSV)
+    print("정상행동은 A/B가 각자 추가합니다.")
 
+
+# =========================================================
+# STEP 2. Worker별 정상행동 선별
+# =========================================================
+
+def normal_selection_path(worker):
+    return (
+        PROJECT_ROOT
+        / f"normal_selections_{worker}.csv"
+    )
+
+
+def select_local_normal(worker, occupied_ids):
+    """
+    A: comparison 25 + testing 25
+    B: selection 25 + return 25
+
+    각자의 NORMAL_ROOT 아래 폴더에서 선별한다.
+    """
+
+    if worker not in NORMAL_ASSIGNMENT:
+        return [], []
+
+    rows = []
+    files_to_copy = []
+    used_ids = set(occupied_ids)
+
+    for subtype, target_count in (
+        NORMAL_ASSIGNMENT[worker].items()
+    ):
+        folder = NORMAL_ROOT / subtype
+
+        if not folder.is_dir():
+            raise FileNotFoundError(
+                f"정상행동 폴더 없음: {folder}"
+            )
+
+        videos = collect_files(
+            [folder], ".mp4"
+        )
+
+        candidates = sorted(
+            set(videos) - used_ids
+        )
+
+        if len(candidates) < target_count:
+            raise RuntimeError(
+                f"{worker}/{subtype}: "
+                f"{target_count}개 필요, "
+                f"{len(candidates)}개 사용 가능"
+            )
+
+        selected = candidates[:target_count]
+
+        for video_id in selected:
+            rows.append({
+                "video_id": video_id,
+                "class": "normal",
+                "source_group": "new_normal",
+                "source_split": "validation",
+                "assigned_to": worker,
+                "normal_subtype": subtype,
+            })
+
+            files_to_copy.append(
+                (video_id, videos[video_id])
+            )
+
+        used_ids.update(selected)
+
+        print(
+            f"[{worker}/{subtype}] "
+            f"정상행동 {len(selected)}개 선별"
+        )
+
+    if len(rows) != 50:
+        raise ValueError(
+            f"Worker {worker}: 정상행동 "
+            f"50개가 아닌 {len(rows)}개"
+        )
+
+    return rows, files_to_copy
+
+
+# =========================================================
+# STEP 3. 기존 400개 통합 (C/D용)
+# =========================================================
 
 def normalize_class(value):
-    value = norm(value).lower()
-
     aliases = {
         "theft": "theft",
         "절도": "theft",
@@ -282,54 +395,98 @@ def normalize_class(value):
         "abandonment": "dumping",
         "유기": "dumping",
         "normal": "normal",
-        "normal_behavior": "normal",
         "정상": "normal",
         "정상행동": "normal",
     }
 
-    if value not in aliases:
-        raise ValueError(f"알 수 없는 기존 데이터 유형: {value}")
+    key = norm(value).lower()
 
-    return aliases[value]
+    if key not in aliases:
+        raise ValueError(
+            f"알 수 없는 행동 유형: {value}"
+        )
+
+    return aliases[key]
 
 
 def attach_existing():
-    new_rows = read_csv(NEW_ASSIGNMENTS_CSV)
-    existing_rows = read_csv(EXISTING_METADATA_CSV)
-    expected_ids = read_existing_ids()
+    training_rows = read_csv(
+        TRAIN_ASSIGNMENTS_CSV,
+        ASSIGNMENT_FIELDS,
+    )
 
-    if len(new_rows) != 600:
-        raise ValueError("신규 배정표가 600행이 아닙니다.")
-
-    normalized = []
-
-    for row in existing_rows:
-        vid = norm(row.get("video_id", ""))
-        category = normalize_class(
-            row.get("class") or row.get("category") or ""
-        )
-
-        normalized.append({
-            "video_id": vid,
-            "class": category,
-        })
-
-    if len(normalized) != 400:
+    if len(training_rows) != 500:
         raise ValueError(
-            "기존 데이터 메타데이터는 400행이어야 합니다."
+            "Training 배정표는 500행이어야 합니다."
         )
 
-    ids = [r["video_id"] for r in normalized]
+    normal_rows = []
 
-    if len(set(ids)) != 400 or set(ids) != expected_ids:
+    for worker in ("A", "B"):
+        path = normal_selection_path(worker)
+
+        worker_rows = read_csv(
+            path, ASSIGNMENT_FIELDS
+        )
+
+        if len(worker_rows) != 50:
+            raise ValueError(
+                f"{path.name}: 50개가 아닙니다."
+            )
+
+        if any(
+            row["assigned_to"] != worker
+            or row["class"] != "normal"
+            for row in worker_rows
+        ):
+            raise ValueError(
+                f"{path.name}: 담당자/유형 오류"
+            )
+
+        expected_subtypes = NORMAL_ASSIGNMENT[worker]
+
+        subtype_counts = Counter(
+            row["normal_subtype"]
+            for row in worker_rows
+        )
+
+        if dict(subtype_counts) != expected_subtypes:
+            raise ValueError(
+                f"{worker} 정상행동 유형별 수량 오류: "
+                f"{dict(subtype_counts)}"
+            )
+
+        normal_rows.extend(worker_rows)
+
+    old_rows = read_csv(
+        EXISTING_METADATA_CSV,
+        required={"video_id", "class"},
+    )
+
+    if len(old_rows) != 400:
         raise ValueError(
-            "기존 metadata의 ID와 "
-            "existing_video_ids_400.csv가 다릅니다."
+            "기존 메타데이터는 400행이어야 합니다."
         )
 
-    counts = Counter(r["class"] for r in normalized)
+    old_ids = existing_ids()
 
-    expected = {
+    normalized_old = [
+        {
+            "video_id": norm(row["video_id"]),
+            "class": normalize_class(row["class"]),
+        }
+        for row in old_rows
+    ]
+
+    if {
+        row["video_id"]
+        for row in normalized_old
+    } != old_ids:
+        raise ValueError(
+            "기존 400개 ID와 메타데이터가 다릅니다."
+        )
+
+    expected_old_counts = {
         "theft": 75,
         "damage": 75,
         "smoking": 75,
@@ -337,201 +494,346 @@ def attach_existing():
         "normal": 100,
     }
 
-    if dict(counts) != expected:
+    old_counts = Counter(
+        row["class"]
+        for row in normalized_old
+    )
+
+    if dict(old_counts) != expected_old_counts:
         raise ValueError(
-            f"기존 400개 유형별 수량 확인 필요: {dict(counts)}"
+            f"기존 유형별 수량 오류: {dict(old_counts)}"
         )
 
     attached = []
 
-    for cat_idx, category in enumerate(SOURCE_CATEGORIES):
-        vids = sorted(
-            r["video_id"] for r in normalized
-            if r["class"] == category
+    for category_index, category in enumerate(
+        SOURCE_CATEGORIES
+    ):
+        ids = sorted(
+            row["video_id"]
+            for row in normalized_old
+            if row["class"] == category
         )
 
-        c_count = 38 if cat_idx % 2 == 0 else 37
+        # 신규 Training C 12/13개와 합쳐
+        # 각 유형별 C/D 50개가 되도록 조정
+        c_count = (
+            38 if category_index % 2 == 0 else 37
+        )
 
-        for idx, vid in enumerate(vids):
+        for index, video_id in enumerate(ids):
             attached.append({
-                "video_id": vid,
+                "video_id": video_id,
                 "class": category,
                 "source_group": "existing",
                 "source_split": "existing_validation",
-                "assigned_to": "C" if idx < c_count else "D",
+                "assigned_to": (
+                    "C" if index < c_count else "D"
+                ),
+                "normal_subtype": "",
             })
 
-    normal_ids = sorted(
-        r["video_id"] for r in normalized
-        if r["class"] == "normal"
+    old_normal_ids = sorted(
+        row["video_id"]
+        for row in normalized_old
+        if row["class"] == "normal"
     )
 
-    for idx, vid in enumerate(normal_ids):
+    for index, video_id in enumerate(
+        old_normal_ids
+    ):
         attached.append({
-            "video_id": vid,
+            "video_id": video_id,
             "class": "normal",
             "source_group": "existing",
             "source_split": "existing_validation",
-            "assigned_to": "C" if idx < 50 else "D",
+            "assigned_to": (
+                "C" if index < 50 else "D"
+            ),
+            "normal_subtype": "",
         })
 
-    all_rows = new_rows + attached
+    all_rows = (
+        training_rows + normal_rows + attached
+    )
+
+    ids = [
+        norm(row["video_id"])
+        for row in all_rows
+    ]
 
     if len(all_rows) != 1000:
-        raise ValueError("통합 영상 수가 1,000개가 아닙니다.")
-
-    ids = [norm(r["video_id"]) for r in all_rows]
-
-    if len(set(ids)) != 1000:
-        raise ValueError("통합 배정표에 중복 ID가 있습니다.")
-
-    counts = Counter(r["assigned_to"] for r in all_rows)
-
-    if any(counts[w] != 250 for w in "ABCD"):
         raise ValueError(
-            f"4인 균등 배정 실패: {dict(counts)}"
+            f"전체 수량 오류: {len(all_rows)}"
         )
 
-    write_csv(MASTER_ASSIGNMENTS_CSV, all_rows, FIELDS)
+    if len(set(ids)) != 1000:
+        raise ValueError(
+            "전체 1,000개에 중복 video_id가 있습니다."
+        )
 
-    print("\n===== 1,000개 통합 배정 완료 =====")
-    print("Worker별:", dict(counts))
-    print("배정표:", MASTER_ASSIGNMENTS_CSV)
+    worker_counts = Counter(
+        row["assigned_to"]
+        for row in all_rows
+    )
+
+    for worker in WORKERS:
+        if worker_counts[worker] != 250:
+            raise ValueError(
+                f"{worker}: "
+                f"{worker_counts[worker]}개 배정됨"
+            )
+
+        class_counts = Counter(
+            row["class"]
+            for row in all_rows
+            if row["assigned_to"] == worker
+        )
+
+        for category in [
+            *SOURCE_CATEGORIES, "normal"
+        ]:
+            if class_counts[category] != 50:
+                raise ValueError(
+                    f"{worker}/{category}: "
+                    f"{class_counts[category]}개"
+                )
+
+    write_csv(
+        MASTER_ASSIGNMENTS_CSV,
+        all_rows,
+        ASSIGNMENT_FIELDS,
+    )
+
+    print("\n===== 1,000개 통합 완료 =====")
+    print("Worker별:", dict(worker_counts))
+    print("저장:", MASTER_ASSIGNMENTS_CSV)
+
+
+# =========================================================
+# STEP 4. Worker별 파일 복사
+# =========================================================
+
+def safe_copy(source, destination):
+    if not source.is_file():
+        raise FileNotFoundError(
+            f"원본 파일 없음: {source}"
+        )
+
+    destination.parent.mkdir(
+        parents=True, exist_ok=True
+    )
+
+    if destination.exists():
+        if (
+            destination.stat().st_size
+            != source.stat().st_size
+        ):
+            raise RuntimeError(
+                f"기존 파일 크기가 다릅니다: {destination}"
+            )
+        return
+
+    shutil.copy2(source, destination)
 
 
 def copy_worker():
-    assignment_path = (
-        MASTER_ASSIGNMENTS_CSV
-        if MASTER_ASSIGNMENTS_CSV.exists()
-        else NEW_ASSIGNMENTS_CSV
+    if WORKER_ID in ("A", "B"):
+        assignment_file = TRAIN_ASSIGNMENTS_CSV
+    else:
+        assignment_file = MASTER_ASSIGNMENTS_CSV
+
+    assignment_rows = read_csv(
+        assignment_file,
+        ASSIGNMENT_FIELDS,
     )
 
-    rows = read_csv(assignment_path)
-
     worker_rows = [
-        r for r in rows
-        if r["assigned_to"] == WORKER_ID
+        dict(row)
+        for row in assignment_rows
+        if row["assigned_to"] == WORKER_ID
     ]
 
-    if len(worker_rows) != TARGET_VIDEOS_PER_WORKER:
+    expected_training = (
+        200 if WORKER_ID in ("A", "B") else 50
+    )
+
+    actual_training = sum(
+        row["source_group"] == "new_training"
+        for row in worker_rows
+    )
+
+    if actual_training != expected_training:
         raise ValueError(
-            f"Worker {WORKER_ID}: "
-            f"{len(worker_rows)}개 배정됨. "
-            "250개가 필요합니다. "
-            "C/D는 --attach-existing 실행 후 복사하세요."
+            f"{WORKER_ID}의 신규 이상행동 배정 수 오류"
         )
 
     metadata_path = DATASET_DIR / "metadata.csv"
 
     if metadata_path.exists():
         raise FileExistsError(
-            f"기존 metadata.csv가 있습니다: {metadata_path}"
+            f"metadata.csv가 이미 있습니다: "
+            f"{metadata_path}"
         )
 
+    normal_file = normal_selection_path(
+        WORKER_ID
+    )
+
+    if (
+        WORKER_ID in ("A", "B")
+        and normal_file.exists()
+    ):
+        raise FileExistsError(
+            f"기존 정상행동 선별표가 있습니다: "
+            f"{normal_file}"
+        )
+
+    normal_rows = []
+    normal_files = []
+
+    if WORKER_ID in ("A", "B"):
+        occupied_ids = existing_ids()
+
+        occupied_ids.update(
+            norm(row["video_id"])
+            for row in assignment_rows
+        )
+
+        normal_rows, normal_files = (
+            select_local_normal(
+                WORKER_ID, occupied_ids
+            )
+        )
+
+        worker_rows.extend(normal_rows)
+
+    if len(worker_rows) != 250:
+        raise ValueError(
+            f"{WORKER_ID}: 250개 필요, "
+            f"현재 {len(worker_rows)}개"
+        )
+
+    # 원본 파일 인덱스를 유형별로 한 번만 생성
     training_cache = {}
-    normal_videos = None
+    normal_lookup = {
+        vid: path
+        for vid, path in normal_files
+    }
+
     copy_plan = []
+    metadata_rows = []
 
     for row in worker_rows:
-        vid = norm(row["video_id"])
+        video_id = norm(row["video_id"])
         category = row["class"]
-        source_group = row["source_group"]
+        group = row["source_group"]
 
-        item = dict(row)
+        video_source = None
+        label_source = None
+        video_dest = None
+        label_dest = None
 
-        item.update({
-            "video_path": "",
-            "label_path": "",
-            "frames_dir": "",
-        })
-
-        if source_group == "existing":
-            # 기존 JPG는 전처리 단계에서 읽음
-            copy_plan.append(item)
-            continue
-
-        if source_group == "new_training":
+        if group == "new_training":
             if category not in training_cache:
                 training_cache[category] = (
-                    get_training_pairs(category)
+                    training_pairs(category)
                 )
 
             pairs = training_cache[category]
 
-            if vid not in pairs:
+            if video_id not in pairs:
                 raise FileNotFoundError(
-                    f"Training MP4/XML 없음: {vid}"
+                    f"Training MP4/XML 없음: "
+                    f"{category}/{video_id}"
                 )
 
-            video_src, label_src = pairs[vid]
+            video_source, label_source = (
+                pairs[video_id]
+            )
 
-            video_dst = VIDEO_DIR / category / f"{vid}.mp4"
-            label_dst = LABEL_DIR / category / f"{vid}.xml"
+            video_dest = (
+                VIDEO_DIR / category
+                / f"{video_id}.mp4"
+            )
 
-            item["video_path"] = str(video_dst)
-            item["label_path"] = str(label_dst)
+            label_dest = (
+                LABEL_DIR / category
+                / f"{video_id}.xml"
+            )
 
-        elif source_group == "new_normal":
-            if normal_videos is None:
-                normal_videos = get_normal_videos()
-
-            if vid not in normal_videos:
+        elif group == "new_normal":
+            if video_id not in normal_lookup:
                 raise FileNotFoundError(
-                    f"정상행동 MP4 없음: {vid}"
+                    f"정상행동 MP4 없음: {video_id}"
                 )
 
-            video_src = normal_videos[vid]
-            label_src = None
+            video_source = normal_lookup[video_id]
 
-            video_dst = VIDEO_DIR / "normal" / f"{vid}.mp4"
-            label_dst = None
+            video_dest = (
+                VIDEO_DIR / "normal"
+                / f"{video_id}.mp4"
+            )
 
-            item["video_path"] = str(video_dst)
+        elif group == "existing":
+            # 기존 400개는 JPG 재사용.
+            # MP4 복사 없이 metadata에 등록한다.
+            pass
 
         else:
             raise ValueError(
-                f"알 수 없는 source_group: {source_group}"
+                f"알 수 없는 source_group: {group}"
             )
 
-        item["_video_src"] = video_src
-        item["_video_dst"] = video_dst
-        item["_label_src"] = label_src
-        item["_label_dst"] = label_dst
-
-        copy_plan.append(item)
-
-    # 필요한 원본이 모두 있는지 확인한 뒤 복사
-    metadata_rows = []
-
-    for idx, item in enumerate(copy_plan, start=1):
-        if item["source_group"] != "existing":
-            dst = item["_video_dst"]
-            dst.parent.mkdir(parents=True, exist_ok=True)
-
-            if not dst.exists():
-                shutil.copy2(item["_video_src"], dst)
-
-            if item["_label_src"] is not None:
-                label_dst = item["_label_dst"]
-                label_dst.parent.mkdir(
-                    parents=True, exist_ok=True
-                )
-
-                if not label_dst.exists():
-                    shutil.copy2(
-                        item["_label_src"], label_dst
-                    )
+        copy_plan.append((
+            video_source,
+            video_dest,
+            label_source,
+            label_dest,
+        ))
 
         metadata_rows.append({
-            key: item.get(key, "")
-            for key in METADATA_FIELDS
+            **{
+                field: row.get(field, "")
+                for field in ASSIGNMENT_FIELDS
+            },
+            "video_path": (
+                str(video_dest.resolve())
+                if video_dest else ""
+            ),
+            "label_path": (
+                str(label_dest.resolve())
+                if label_dest else ""
+            ),
+            "frames_dir": "",
         })
 
-        if idx % 25 == 0:
+    # 원본 검색이 끝난 뒤 실제 복사
+    for index, plan in enumerate(
+        copy_plan, start=1
+    ):
+        video_src, video_dst, label_src, label_dst = plan
+
+        if video_src is not None:
+            safe_copy(video_src, video_dst)
+
+        if label_src is not None:
+            safe_copy(label_src, label_dst)
+
+        if index % 25 == 0:
             print(
                 f"[{WORKER_ID}] "
-                f"{idx}/{len(copy_plan)}개 준비"
+                f"{index}/{len(copy_plan)}개 준비 완료",
+                flush=True,
             )
+
+    # A/B는 정상행동 50개 목록을 별도 CSV로 저장
+    if WORKER_ID in ("A", "B"):
+        write_csv(
+            normal_file,
+            normal_rows,
+            ASSIGNMENT_FIELDS,
+        )
 
     write_csv(
         metadata_path,
@@ -539,32 +841,63 @@ def copy_worker():
         METADATA_FIELDS,
     )
 
-    counts = Counter(r["class"] for r in metadata_rows)
-
-    print("\n===== Worker 데이터 준비 완료 =====")
-    print("담당자:", WORKER_ID)
+    print("\n===== 담당 데이터 준비 완료 =====")
+    print("Worker:", WORKER_ID)
     print("총 영상:", len(metadata_rows))
-    print("유형별:", dict(counts))
+    print(
+        "유형별:",
+        dict(
+            Counter(
+                row["class"]
+                for row in metadata_rows
+            )
+        ),
+    )
     print("metadata:", metadata_path)
 
+    if WORKER_ID in ("A", "B"):
+        print("정상행동 선별표:", normal_file)
+
+
+# =========================================================
+# 실행
+# =========================================================
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="WatchOut! 4인 데이터 배정 및 복사"
+    )
 
-    group = parser.add_mutually_exclusive_group(required=True)
+    group = parser.add_mutually_exclusive_group(
+        required=True
+    )
 
-    group.add_argument("--prepare", action="store_true")
-    group.add_argument("--attach-existing", action="store_true")
-    group.add_argument("--copy", action="store_true")
+    group.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Training 이상행동 500개 배정표 생성",
+    )
+
+    group.add_argument(
+        "--copy",
+        action="store_true",
+        help="담당 MP4/XML 및 정상행동 준비",
+    )
+
+    group.add_argument(
+        "--attach-existing",
+        action="store_true",
+        help="기존 400개와 통합하여 1000개 배정",
+    )
 
     args = parser.parse_args()
 
     if args.prepare:
-        prepare_new()
+        prepare_training()
+    elif args.copy:
+        copy_worker()
     elif args.attach_existing:
         attach_existing()
-    else:
-        copy_worker()
 
 
 if __name__ == "__main__":

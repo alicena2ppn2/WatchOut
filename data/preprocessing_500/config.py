@@ -1,40 +1,85 @@
+
 import os
 from pathlib import Path
 
+
 # ============================================================
-# 1. 사용자별 환경 설정
+# 1. 프로젝트 및 Worker 설정
 # ============================================================
 
-# AI-Hub VS_ / VL_ 원본 폴더들이 있는 위치
-SOURCE_ROOT = Path("/사용자/AIHub_다운로드_폴더").expanduser()
-
-# 전처리 프로젝트 폴더
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-WORKER_ID = os.environ.get("WATCHOUT_WORKER_ID", "A")
+WORKER_ID = os.environ.get(
+    "WATCHOUT_WORKER_ID", "A"
+).upper()
+
+WORKERS = ("A", "B", "C", "D")
+
+if WORKER_ID not in WORKERS:
+    raise ValueError(
+        f"잘못된 WORKER_ID: {WORKER_ID}. "
+        f"A, B, C, D 중 하나여야 합니다."
+    )
+
 
 # ============================================================
-# 2. 영상 선별 설정
+# 2. 원본 데이터 경로
 # ============================================================
 
-# 신규 500개 유형별 목표 수량 (임시 균등 배분안)
-TOTAL_SELECTION_PER_CATEGORY = {
-    "theft": 125,
-    "damage": 125,
-    "smoking": 125,
-    "dumping": 125,
-}
+# AI-Hub Training 이상행동 원본 MP4/XML
+TRAIN_ROOT = Path(
+    os.environ.get(
+        "WATCHOUT_TRAIN_ROOT",
+        str(PROJECT_ROOT / "raw_training"),
+    )
+).expanduser()
 
-TARGET_VIDEOS = 250
-TOTAL_NEW_VIDEOS = sum(TOTAL_SELECTION_PER_CATEGORY.values())
+# AI-Hub Validation 정상행동 원본 MP4
+NORMAL_ROOT = Path(
+    os.environ.get(
+        "WATCHOUT_NORMAL_ROOT",
+        str(PROJECT_ROOT / "raw_normal"),
+    )
+).expanduser()
 
-# 기존 400개 영상 ID 목록
-EXISTING_IDS_CSV = PROJECT_ROOT / "existing_video_ids_400.csv"
+# 기존 400개 영상의 추출 프레임
+EXISTING_FRAMES_ROOT = Path(
+    os.environ.get(
+        "WATCHOUT_EXISTING_FRAMES_ROOT",
+        str(PROJECT_ROOT / "existing_400_frames"),
+    )
+).expanduser()
 
-# A/B 공통 배정표 (다음 단계에서 생성)
-ASSIGNMENT_CSV = PROJECT_ROOT / "assignments.csv"
 
-# AI-Hub 원본 폴더명 검색 키워드
+# ============================================================
+# 3. 공통 CSV 경로
+# ============================================================
+
+# 기존 400개 영상 ID (별도 전달)
+EXISTING_IDS_CSV = (
+    PROJECT_ROOT / "existing_video_ids_400.csv"
+)
+
+# 기존 400개 영상 메타데이터 (C/D 작업용)
+EXISTING_METADATA_CSV = (
+    PROJECT_ROOT / "existing_400_metadata.csv"
+)
+
+# 신규 Training 이상행동 500개 배정표
+TRAIN_ASSIGNMENTS_CSV = (
+    PROJECT_ROOT / "assignments_training500.csv"
+)
+
+# 최종 1,000개 통합 배정표
+MASTER_ASSIGNMENTS_CSV = (
+    PROJECT_ROOT / "assignments_1000.csv"
+)
+
+
+# ============================================================
+# 4. 이상행동 데이터 설정
+# ============================================================
+
 SOURCE_CATEGORIES = {
     "theft": "12.절도",
     "damage": "08.파손",
@@ -42,87 +87,129 @@ SOURCE_CATEGORIES = {
     "dumping": "11.유기",
 }
 
-CATEGORIES = list(SOURCE_CATEGORIES)
+# Training에서 유형별 125개
+TRAIN_TARGET_PER_CLASS = 125
+
+# 신규 이상행동 500개
+TOTAL_NEW_ABNORMAL = (
+    TRAIN_TARGET_PER_CLASS * len(SOURCE_CATEGORIES)
+)
+
 
 # ============================================================
-# 3. 팀원별 출력 경로
+# 5. 정상행동 유형별 배정
 # ============================================================
 
-WORKER_ROOT = PROJECT_ROOT / "workers" / WORKER_ID
+# 각 Worker는 2개 행동 유형을 25개씩 담당
+NORMAL_ASSIGNMENT = {
+    "A": {
+        "comparison": 25,
+        "testing": 25,
+    },
+    "B": {
+        "selection": 25,
+        "return": 25,
+    },
+}
+
+# 신규 정상행동 전체 100개
+TOTAL_NEW_NORMAL = sum(
+    sum(subtypes.values())
+    for subtypes in NORMAL_ASSIGNMENT.values()
+)
+
+
+# ============================================================
+# 6. Worker별 영상 수
+# ============================================================
+
+# 신규 Training 이상행동
+NEW_ABNORMAL_TARGETS = {
+    "A": 200,
+    "B": 200,
+    "C": 50,
+    "D": 50,
+}
+
+# 최종 추론은 전원 250개씩
+TARGET_VIDEOS_PER_WORKER = 250
+
+TOTAL_DATASET_VIDEOS = 1000
+
+
+# ============================================================
+# 7. Worker별 데이터 저장 경로
+# ============================================================
+
+WORKER_ROOT = (
+    PROJECT_ROOT / "workers_1000" / WORKER_ID
+)
 
 DATASET_DIR = WORKER_ROOT / "dataset"
+
 VIDEO_DIR = DATASET_DIR / "videos"
 LABEL_DIR = DATASET_DIR / "labels"
-PROCESSED_DIR = DATASET_DIR / "processed"
 
-# VLM 입력 및 결과
+# VLM 입력 및 추론 결과
 VLM_ROOT = WORKER_ROOT / "vlm"
-MANIFEST_DIR = VLM_ROOT / "data" / "manifests"
-FRAME_DIR = VLM_ROOT / "data" / "frames"
-SEGMENT_FRAME_DIR = VLM_ROOT / "data" / "frames_segments"
+
+FRAME_DIR = (
+    VLM_ROOT / "data" / "frames"
+)
+
+SEGMENT_FRAME_DIR = (
+    VLM_ROOT / "data" / "frames_segments"
+)
+
+MANIFEST_DIR = (
+    VLM_ROOT / "data" / "manifests"
+)
+
 RESULT_DIR = VLM_ROOT / "results"
 
+
 # ============================================================
-# 4. 프레임 전처리 설정
+# 8. 프레임 전처리 설정
 # ============================================================
 
 NUM_FRAMES = 16
+
+# 현재 B2/B3: 전반부 / 후반부 2개 구간
+SEGMENTS_PER_VIDEO = 2
+
 OUTPUT_SIZE = (960, 540)
+
 JPEG_QUALITY = 85
 
+
 # ============================================================
-# 5. XML 이벤트 라벨
+# 9. VLM 모델 설정
 # ============================================================
 
-EVENT_LABELS = {
-    "theft": ("theft_start", "theft_end"),
-    "damage": ("broken_start", "broken_end"),
-    "smoking": ("smoke_start", "smoke_end"),
-    "dumping": ("abandon_start", "abandon_end"),
+MODEL_ID = (
+    "mlx-community/Qwen3-VL-8B-Instruct-4bit"
+)
+
+# A: 기본 프롬프트, B: 구조화 프롬프트
+PROMPT_BY_EXPERIMENT = {
+    "B0": "A",
+    "B1": "B",
+    "B2": "A",
+    "B3": "B",
 }
 
-# 최종 VLM 이벤트 유형
+
+# ============================================================
+# 10. 이벤트 유형
+# ============================================================
+
+# 모델 최종 출력에서 허용하는 이벤트
 EVENT_TYPES = {
-    "theft": "theft",
-    "damage": "damage",
-    "smoking": "smoking",
-    "dumping": "abandonment",
+    "theft",
+    "damage",
+    "smoking",
+    "abandonment",
 }
 
-# AI-Hub 원본 후보 라벨과 구분
-SOURCE_EVENT_TYPES = {
-    "theft": "unpaid_exit",
-    "damage": "vandalism",
-    "smoking": "smoking",
-    "dumping": "abandonment",
-}
-
-# ============================================================
-# 6. 설정 검증
-# ============================================================
-
-if WORKER_ID not in ("A", "B"):
-    raise ValueError("WORKER_ID는 A 또는 B여야 합니다.")
-
-if TOTAL_NEW_VIDEOS != 2 * TARGET_VIDEOS:
-    raise ValueError(
-        "신규 전체 수량과 팀원별 목표 수량이 일치하지 않습니다."
-    )
-
-if set(TOTAL_SELECTION_PER_CATEGORY) != set(CATEGORIES):
-    raise ValueError("유형별 목표 수량의 클래스가 일치하지 않습니다.")
-
-if any(count < 0 for count in TOTAL_SELECTION_PER_CATEGORY.values()):
-    raise ValueError("유형별 목표 수량은 음수가 될 수 없습니다.")
-
-
-if __name__ == "__main__":
-    print("===== WatchOut! Configuration =====")
-    print("담당자:", WORKER_ID)
-    print("담당 영상:", TARGET_VIDEOS)
-    print("신규 전체 영상:", TOTAL_NEW_VIDEOS)
-    print("유형별 목표:", TOTAL_SELECTION_PER_CATEGORY)
-    print("원본 경로:", SOURCE_ROOT)
-    print("프로젝트 경로:", PROJECT_ROOT)
-    print("담당자 출력:", WORKER_ROOT)
-    print("===================================")
+# 정상행동은 별도 이벤트 유형이 아니라
+# {"events": []} 형식으로 표현
