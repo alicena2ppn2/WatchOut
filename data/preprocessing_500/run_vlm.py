@@ -2,296 +2,119 @@
 import argparse
 import json
 import time
-
-from collections import defaultdict
 from pathlib import Path
 
 from config import (
+    WORKER_ID,
     PROJECT_ROOT,
     VLM_ROOT,
     MANIFEST_DIR,
     RESULT_DIR,
-    TARGET_VIDEOS,
-    WORKER_ID,
+    MODEL_ID,
+    PROMPT_BY_EXPERIMENT,
 )
 
-from validate_vlm_output import validate_vlm_output
+from validate_vlm_output import parse_and_validate
 
 
-PROMPT_DIR = PROJECT_ROOT / "prompts"
-
-DEFAULT_MODEL = "mlx-community/Qwen3-VL-8B-Instruct-4bit"
-
-PROMPTS = {
-    "A": "promptA.txt",
-    "B": "promptB.txt",
-    "C": "promptC.txt",
-}
-
-MODEL_STATE = {}
-
-
-# ============================================================
-# 1. 입력 데이터
-# ============================================================
-
-def load_inputs(experiment):
+def load_items(experiment):
     path = MANIFEST_DIR / f"inputs_{experiment}.json"
 
     if not path.is_file():
         raise FileNotFoundError(
-            f"입력 JSON 없음: {path}"
+            f"VLM 입력 JSON 없음: {path}"
         )
 
     with path.open("r", encoding="utf-8") as f:
-        data = json.load(f)
+        items = json.load(f)
 
-    if not isinstance(data, list):
-        raise ValueError("입력 JSON은 리스트여야 합니다.")
-
-    required = {
-        "video_id",
-        "segment_id",
-        "duration_sec",
-        "frames",
-    }
-
-    for item in data:
-        missing = required - set(item)
-
-        if missing:
-            raise ValueError(
-                f"입력 필드 누락: {missing}"
-            )
-
-        if len(item["frames"]) != 16:
-            raise ValueError(
-                f"16프레임이 아닙니다: {item['segment_id']}"
-            )
-
-    unique_videos = {item["video_id"] for item in data}
-
-    if len(unique_videos) != TARGET_VIDEOS and experiment in ("B0", "B1"):
+    if not isinstance(items, list):
         raise ValueError(
-            f"전체 영상 수 불일치: "
-            f"{len(unique_videos)}/{TARGET_VIDEOS}"
+            "VLM 입력 JSON은 리스트여야 합니다."
         )
 
-    if len(unique_videos) > TARGET_VIDEOS:
-        raise ValueError(
-            "입력에 담당 영상 수보다 많은 video_id가 있습니다."
-        )
-
-    return data
+    return items
 
 
 def load_prompt(prompt_id):
-    path = PROMPT_DIR / PROMPTS[prompt_id]
+    path = (
+        PROJECT_ROOT
+        / "prompts"
+        / f"prompt{prompt_id}.txt"
+    )
 
     if not path.is_file():
         raise FileNotFoundError(
             f"프롬프트 파일 없음: {path}"
         )
 
-    prompt = path.read_text(encoding="utf-8").strip()
-
-    if not prompt:
-        raise ValueError("프롬프트가 비어 있습니다.")
-
-    return prompt
+    return path.read_text(
+        encoding="utf-8"
+    ).strip()
 
 
-def check_frames(item):
-    frames = item["frames"]
+def get_frame_paths(item):
+    frames = item.get("frames", [])
+
+    if len(frames) != 16:
+        raise ValueError(
+            f"{item.get('video_id')}: "
+            f"프레임 수 {len(frames)}개"
+        )
+
+    paths = []
 
     for frame in frames:
-        path = VLM_ROOT / frame["frame_path"]
+        path = VLM_ROOT / frame
 
         if not path.is_file():
             raise FileNotFoundError(
-                f"이미지 파일 없음: {path}"
+                f"JPG 파일 없음: {path}"
             )
 
-        if path.stat().st_size == 0:
-            raise ValueError(
-                f"빈 이미지 파일: {path}"
-            )
+        paths.append(str(path.resolve()))
+
+    return paths
 
 
-# ============================================================
-# 2. JSON 파싱 및 검증
-# ============================================================
+def item_key(item):
+    return (
+        item["video_id"],
+        item.get("segment_id"),
+    )
 
-def parse_and_validate(raw_output, input_data):
-    try:
-        text = raw_output.strip()
 
-        if text.startswith("```"):
-            lines = text.splitlines()
+def load_completed(path):
+    completed = set()
 
-            if len(lines) >= 3 and lines[-1].strip() == "```":
-                text = "\n".join(lines[1:-1]).strip()
+    if not path.exists():
+        return completed
 
-        parsed = json.loads(text)
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
 
-    except (json.JSONDecodeError, TypeError, AttributeError) as e:
-        return None, [f"JSON 파싱 실패: {e}"]
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
 
-    if isinstance(parsed, dict) and "events" in parsed:
-        events = parsed["events"]
-    elif isinstance(parsed, list):
-        events = parsed
-    elif isinstance(parsed, dict):
-        events = [parsed]
-    else:
-        return parsed, ["지원하지 않는 JSON 구조"]
+            if row.get("status") != "success":
+                continue
 
-    if not isinstance(events, list):
-        return parsed, ["events는 리스트여야 합니다."]
-
-    errors = []
-
-    allowed_events = {
-        "theft",
-        "damage",
-        "smoking",
-        "abandonment",
-        "unclear",
-    }
-
-    for index, event in enumerate(events):
-        if not isinstance(event, dict):
-            errors.append(f"events[{index}]: 객체가 아닙니다.")
-            continue
-
-        if event.get("event_type") not in allowed_events:
-            errors.append(
-                f"events[{index}]: 잘못된 event_type "
-                f"({event.get('event_type')})"
-            )
-
-        try:
-            event_errors = validate_vlm_output(
-                event,
-                input_data,
-            )
-
-            for error in event_errors:
-                errors.append(
-                    f"events[{index}]: {error}"
+            completed.add(
+                (
+                    row["video_id"],
+                    row.get("segment_id"),
                 )
-
-        except Exception as e:
-            errors.append(
-                f"events[{index}] 검증 오류: {e}"
             )
 
-    return parsed, errors
+    return completed
 
-
-# ============================================================
-# 3. MLX-VLM 모델
-# ============================================================
-
-def initialize_model(model_name):
-    if model_name not in MODEL_STATE:
-        from mlx_vlm import load
-        from mlx_vlm.utils import load_config
-
-        print(
-            f"[MODEL] 로딩 시작: {model_name}",
-            flush=True,
-        )
-
-        model, processor = load(model_name)
-        config = load_config(model_name)
-
-        MODEL_STATE[model_name] = (
-            model,
-            processor,
-            config,
-        )
-
-        print("[MODEL] 로딩 완료", flush=True)
-
-    return MODEL_STATE[model_name]
-
-
-def run_model(item, prompt, model_name, max_tokens):
-    from mlx_vlm import generate
-    from mlx_vlm.prompt_utils import apply_chat_template
-
-    model, processor, config = initialize_model(model_name)
-
-    frames = sorted(
-        item["frames"],
-        key=lambda frame: frame["timestamp_sec"],
-    )
-
-    image_paths = [
-        str(VLM_ROOT / frame["frame_path"])
-        for frame in frames
-    ]
-
-    frame_info = "\n".join(
-        f"{index + 1}. "
-        f"frame_id={frame['frame_id']}, "
-        f"timestamp_sec={frame['timestamp_sec']}"
-        for index, frame in enumerate(frames)
-    )
-
-    full_prompt = (
-        prompt
-        + "\n\n[입력 영상 정보]\n"
-        + f"video_id: {item['video_id']}\n"
-        + f"duration_sec: {item['duration_sec']}\n"
-        + "모든 시간은 원본 영상 기준 초 단위입니다.\n"
-        + "아래 순서대로 Key Frame 이미지가 제공됩니다.\n"
-        + frame_info
-        + "\n\n[출력 지침]\n"
-        + "입력 이미지만 근거로 사건을 분석하세요.\n"
-        + "event_type은 theft, damage, smoking, "
-          "abandonment, unclear 중 하나를 사용하세요.\n"
-        + "사건 시간은 start_time, end_time으로 출력하세요.\n"
-        + "서로 다른 사건은 events 배열에 기록하세요.\n"
-        + '이상행동이 없으면 {"events": []}를 반환하세요.\n'
-        + "반드시 지정된 JSON 구조만 출력하세요."
-    )
-
-    formatted_prompt = apply_chat_template(
-        processor,
-        config,
-        full_prompt,
-        num_images=len(image_paths),
-    )
-
-    output = generate(
-        model,
-        processor,
-        formatted_prompt,
-        image_paths,
-        max_tokens=max_tokens,
-    )
-
-    if isinstance(output, str):
-        return output
-
-    if hasattr(output, "text"):
-        return output.text
-
-    raise TypeError(
-        f"지원하지 않는 모델 출력 타입: {type(output).__name__}"
-    )
-
-
-# ============================================================
-# 4. 메인 실행
-# ============================================================
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="WatchOut! Worker VLM Inference"
-    )
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "--experiment",
@@ -302,18 +125,12 @@ def main():
     parser.add_argument(
         "--prompt",
         choices=["A", "B", "C"],
-        required=True,
+        default=None,
     )
 
     parser.add_argument(
         "--model",
-        default=DEFAULT_MODEL,
-    )
-
-    parser.add_argument(
-        "--max-tokens",
-        type=int,
-        default=1024,
+        default=MODEL_ID,
     )
 
     parser.add_argument(
@@ -323,173 +140,184 @@ def main():
     )
 
     parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=512,
+    )
+
+    parser.add_argument(
         "--dry-run",
         action="store_true",
     )
 
     args = parser.parse_args()
 
-    if args.limit is not None and args.limit < 1:
-        parser.error("--limit는 1 이상이어야 합니다.")
+    experiment = args.experiment
 
-    if args.max_tokens < 1:
-        parser.error("--max-tokens는 1 이상이어야 합니다.")
-
-    inputs = load_inputs(args.experiment)
-    prompt = load_prompt(args.prompt)
-
-    grouped = defaultdict(list)
-
-    for item in inputs:
-        grouped[item["video_id"]].append(item)
-
-    video_ids = sorted(grouped)
-
-    if args.limit is not None:
-        video_ids = video_ids[:args.limit]
-
-    RESULT_DIR.mkdir(parents=True, exist_ok=True)
-
-    mode = "dryrun" if args.dry_run else "inference"
-
-    output_path = RESULT_DIR / (
-        f"{args.experiment}_{args.prompt}_{mode}.jsonl"
+    prompt_id = (
+        args.prompt
+        or PROMPT_BY_EXPERIMENT[experiment]
     )
 
-    # 기존 추론 결과 보호
-    if output_path.exists() and not args.dry_run:
-        raise FileExistsError(
-            f"기존 결과 파일이 존재합니다: {output_path}\n"
-            "백업하거나 파일명을 변경한 뒤 실행하세요."
-        )
+    prompt = load_prompt(prompt_id)
+    items = load_items(experiment)
 
-    print("\n========================================")
-    print("WatchOut! VLM Inference")
-    print("========================================")
-    print("담당자:", WORKER_ID)
-    print("실험:", args.experiment)
-    print("프롬프트:", args.prompt)
-    print("처리 영상:", len(video_ids))
-    print("입력 구간:", sum(len(grouped[v]) for v in video_ids))
-    print("Dry-run:", args.dry_run)
-    print("결과 저장:", output_path)
-    print("========================================")
+    if args.limit is not None:
+        items = items[:args.limit]
 
-    with output_path.open("w", encoding="utf-8") as out:
-        for index, video_id in enumerate(video_ids, start=1):
-            video_start = time.perf_counter()
-            segment_results = []
+    print("Worker:", WORKER_ID)
+    print("Experiment:", experiment)
+    print("Prompt:", prompt_id)
+    print("입력 수:", len(items))
 
-            for item in grouped[video_id]:
-                segment_start = time.perf_counter()
+    # 모델 다운로드 전 입력 파일 확인 가능
+    if args.dry_run:
+        for idx, item in enumerate(items, start=1):
+            get_frame_paths(item)
 
-                result = {
-                    "segment_id": item["segment_id"],
-                    "status": None,
-                    "raw_output": None,
-                    "parsed_output": None,
-                    "validation_errors": [],
-                    "inference_time_sec": None,
-                    "error": None,
-                }
+            if idx % 25 == 0:
+                print(
+                    f"경로 확인: {idx}/{len(items)}"
+                )
 
-                try:
-                    check_frames(item)
+        print("Dry-run 성공")
+        return
 
-                    if args.dry_run:
-                        result["status"] = "dry_run"
+    RESULT_DIR.mkdir(
+        parents=True, exist_ok=True
+    )
 
-                    else:
-                        raw_output = run_model(
-                            item,
-                            prompt,
-                            args.model,
-                            args.max_tokens,
-                        )
+    output_path = (
+        RESULT_DIR
+        / f"{experiment}_{prompt_id}_inference.jsonl"
+    )
 
-                        result["raw_output"] = raw_output
+    completed = load_completed(output_path)
 
-                        parsed, errors = parse_and_validate(
-                            raw_output,
-                            item,
-                        )
+    pending = [
+        item for item in items
+        if item_key(item) not in completed
+    ]
 
-                        result["parsed_output"] = parsed
-                        result["validation_errors"] = errors
+    print("기존 완료:", len(completed))
+    print("이번 실행 대상:", len(pending))
 
-                        result["status"] = (
-                            "completed"
-                            if not errors
-                            else "validation_failed"
-                        )
+    if not pending:
+        print("새로 추론할 항목이 없습니다.")
+        return
 
-                except Exception as e:
-                    result["status"] = "error"
-                    result["error"] = (
-                        f"{type(e).__name__}: {e}"
-                    )
+    # Mac Studio에서만 실제 패키지 불러오기
+    from mlx_vlm import load, generate
+    from mlx_vlm.prompt_utils import apply_chat_template
+    from mlx_vlm.utils import load_config
 
-                    print(
-                        f"[ERROR] {video_id}: {result['error']}",
-                        flush=True,
-                    )
+    print("모델 로딩:", args.model)
 
-                finally:
-                    if not args.dry_run:
-                        result["inference_time_sec"] = round(
-                            time.perf_counter() - segment_start,
-                            3,
-                        )
+    model, processor = load(args.model)
+    model_config = load_config(args.model)
 
-                segment_results.append(result)
+    print("모델 로딩 완료")
 
-            statuses = [
-                item["status"]
-                for item in segment_results
-            ]
+    with output_path.open(
+        "a", encoding="utf-8"
+    ) as output_file:
 
-            if all(status == "dry_run" for status in statuses):
-                video_status = "dry_run"
-            elif all(status == "completed" for status in statuses):
-                video_status = "completed"
-            elif "error" in statuses:
-                video_status = "error"
-            else:
-                video_status = "validation_failed"
-
-            elapsed = time.perf_counter() - video_start
-
-            record = {
-                "video_id": video_id,
-                "worker_id": WORKER_ID,
-                "experiment_id": args.experiment,
-                "prompt_id": args.prompt,
-                "model_name": (
-                    None if args.dry_run else args.model
-                ),
-                "status": video_status,
-                "segment_count": len(segment_results),
-                "segment_results": segment_results,
-                "inference_time_sec": (
-                    None if args.dry_run
-                    else round(elapsed, 3)
-                ),
-            }
-
-            out.write(
-                json.dumps(record, ensure_ascii=False) + "\n"
-            )
-            out.flush()
+        for idx, item in enumerate(pending, start=1):
+            video_id = item["video_id"]
+            segment_id = item.get("segment_id")
 
             print(
-                f"[{index}/{len(video_ids)}] "
-                f"{video_id} | {video_status} "
-                f"| {elapsed:.2f}초",
+                f"[{WORKER_ID}] "
+                f"{idx}/{len(pending)} "
+                f"{video_id} {segment_id or ''}",
                 flush=True,
             )
 
-    print("\n추론 작업 종료")
-    print("결과 파일:", output_path)
+            started = time.time()
+
+            result = {
+                "worker_id": WORKER_ID,
+                "video_id": video_id,
+                "class": item["class"],
+                "source_group": item["source_group"],
+                "source_split": item["source_split"],
+                "segment_id": segment_id,
+                "start_sec": item.get("start_sec"),
+                "end_sec": item.get("end_sec"),
+                "experiment": experiment,
+                "prompt_id": prompt_id,
+                "model": args.model,
+            }
+
+            try:
+                images = get_frame_paths(item)
+
+                formatted = apply_chat_template(
+                    processor,
+                    model_config,
+                    prompt,
+                    num_images=len(images),
+                )
+
+                output = generate(
+                    model,
+                    processor,
+                    formatted,
+                    images,
+                    max_tokens=args.max_tokens,
+                    temperature=0.0,
+                    verbose=False,
+                )
+
+                raw_text = getattr(
+                    output,
+                    "text",
+                    str(output),
+                )
+
+                parsed, validation_error = (
+                    parse_and_validate(raw_text)
+                )
+
+                result.update({
+                    "status": (
+                        "success"
+                        if validation_error is None
+                        else "invalid_output"
+                    ),
+                    "raw_output": raw_text,
+                    "parsed_output": parsed,
+                    "validation_error": validation_error,
+                })
+
+            except Exception as exc:
+                result.update({
+                    "status": "error",
+                    "raw_output": None,
+                    "parsed_output": None,
+                    "error": repr(exc),
+                })
+
+            result["elapsed_sec"] = round(
+                time.time() - started, 2
+            )
+
+            output_file.write(
+                json.dumps(
+                    result,
+                    ensure_ascii=False,
+                ) + "\n"
+            )
+
+            output_file.flush()
+
+            print(
+                "상태:", result["status"],
+                "시간:", result["elapsed_sec"],
+            )
+
+    print("\n===== 추론 실행 종료 =====")
+    print("결과:", output_path)
 
 
 if __name__ == "__main__":
