@@ -11,6 +11,7 @@ from pathlib import Path
 _TMP = Path(tempfile.mkdtemp(prefix="watchout-test-"))
 os.environ["DATABASE_URL"] = f"sqlite:///{(_TMP / 'test.db').as_posix()}"
 os.environ["STORAGE_DIR"] = str(_TMP / "storage")
+os.environ["AI_PROVIDER"] = "mock"  # Local .env may select a real inference service.
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402

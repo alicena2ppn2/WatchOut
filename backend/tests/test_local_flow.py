@@ -3,13 +3,14 @@ import json
 
 import pytest
 
-from app.ai import local, rag_adapter
+from app.ai import local, ollama, rag_adapter
 from app.ai.interfaces import EventForVerification
 from app.services import storage
 from tests.conftest import upload
 
 
-def test_local_web_flow(client, sample_video, monkeypatch):
+@pytest.mark.parametrize("provider", ["mlx+rag", "ollama+rag"])
+def test_local_web_flow(client, sample_video, monkeypatch, provider):
     calls = []
 
     def infer(prompt, frames):
@@ -28,13 +29,14 @@ def test_local_web_flow(client, sample_video, monkeypatch):
         }])
 
     monkeypatch.setattr(local, "generate", infer)
+    monkeypatch.setattr(ollama, "generate", infer)
     monkeypatch.setattr(rag_adapter, "load_retrieve_fn", lambda: lambda segment: {
         "status": "ok", "legal_references": [], "warnings": [],
         "procedure_references": [{"section": "접수", "text": "원본 영상을 보존하고 사실을 확인합니다."}],
     })
     video = upload(client, sample_video).json()
     created = client.post("/analysis-jobs", json={"video_id": video["id"], "config": {
-        "provider": "mlx+rag", "segment_count": 1, "num_frames": 3,
+        "provider": provider, "segment_count": 1, "num_frames": 3,
     }})
     assert created.status_code == 202, created.text
     job_id = created.json()["id"]
