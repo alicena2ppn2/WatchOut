@@ -23,10 +23,21 @@
 
 ## Getting Started
 
-각 폴더의 README를 참고하세요.
+각 폴더의 README
 
-- Backend: [backend/README.md](backend/README.md)
+| Module | README |
+|---|---|
+| Frontend | [frontend/README.md](frontend/README.md) |
+| Backend | [backend/README.md](backend/README.md) |
+| Data | [data/README.md](data/README.md) |
+| VLM | [vlm/README.md](vlm/README.md) |
+| RAG | [rag/README.md](rag/README.md) |
+| 근거 검증 | [vlm/verification/README.md](vlm/verification/README.md) |
+
+실행 가이드
+
 - Mac Studio web AI pipeline: [backend/docs/mac_web_pipeline.md](backend/docs/mac_web_pipeline.md)
+- Windows 노트북 실행: [backend/docs/windows_web_pipeline.md](backend/docs/windows_web_pipeline.md)
 
 ## Branch
 
