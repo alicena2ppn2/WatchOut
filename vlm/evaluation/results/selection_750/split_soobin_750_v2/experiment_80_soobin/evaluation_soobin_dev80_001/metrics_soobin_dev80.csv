@@ -1,0 +1,2 @@
+﻿experiment,n,TP,FN,FP,TN,important_event_recall,precision,f1,false_alert_rate,specificity,binary_accuracy,exact_class_accuracy,empty_events_rate,unclear_video_rate,recall_theft,recall_damage,recall_smoking,recall_abandonment
+B0,80,14,46,0,20,0.23333333333333334,1.0,0.37837837837837834,0.0,1.0,0.425,0.4,0.825,0.0,0.0,0.7333333333333333,0.06666666666666667,0.0

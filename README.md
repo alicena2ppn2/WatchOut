@@ -21,6 +21,16 @@
 | `vlm/` | 구간 선정, 영상 분석 | Qwen3-VL |
 | `rag/` | 대응 문서 검색, 근거 검증 | BGE-M3, Chroma, bge-reranker |
 
+데이터·VLM 작업 기록은 다음과 같이 나눠 보존합니다.
+
+| 파트 | 위치 |
+|---|---|
+| 데이터 전처리 | [`data/preprocessing/`](data/preprocessing/) |
+| 데이터 검증 | [`data/validation/`](data/validation/) |
+| VLM 추론·프롬프트 | [`vlm/`](vlm/), [`vlm/prompts/`](vlm/prompts/) |
+| VLM 평가 | [`vlm/evaluation/`](vlm/evaluation/) |
+| VLM 출력 검증 | [`vlm/validation/`](vlm/validation/) |
+
 ## Getting Started
 
 각 폴더의 README

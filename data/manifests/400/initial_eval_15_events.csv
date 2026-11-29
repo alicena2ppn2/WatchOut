@@ -1,0 +1,16 @@
+﻿video_id,event_id,event_type_gt,start_sec_gt,end_sec_gt,uncertainty,review_status
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,event_001,abandonment,23.0,28.0,none,reviewed
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,event_002,abandonment,45.0,53.0,none,reviewed
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,event_001,abandonment,26.0,33.0,none,reviewed
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,event_002,abandonment,47.0,54.0,none,reviewed
+C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4,event_001,abandonment,19.0,26.0,none,reviewed
+C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4,event_002,abandonment,42.0,50.0,none,reviewed
+C_3_10_34_BU_DYA_08-04_14-52-40_CC_RGB_DF2_F2,event_001,smoking,7.0,52.0,none,reviewed
+C_3_10_34_BU_SMA_09-27_14-59-25_CB_RGB_DF2_F3,event_001,smoking,37.0,57.0,none,reviewed
+C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3,event_001,smoking,35.0,55.0,none,reviewed
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,event_001,unpaid_exit,29.0,53.0,none,reviewed
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,event_001,unpaid_exit,32.0,57.0,none,reviewed
+C_3_12_47_BU_SMC_10-14_16-15-55_CD_RGB_DF2_M3,event_001,unpaid_exit,29.0,54.0,none,reviewed
+C_3_8_57_BU_DYA_08-23_15-06-11_CE_RGB_DF2_M3,event_001,vandalism,26.0,50.0,none,reviewed
+C_3_8_61_BU_DYB_10-17_13-26-05_CB_RGB_DF2_F3,event_001,vandalism,26.0,45.0,none,reviewed
+C_3_8_53_BU_SMC_10-14_13-30-48_CB_RGB_DF2_F3,event_001,vandalism,24.0,49.0,none,reviewed

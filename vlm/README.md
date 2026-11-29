@@ -435,4 +435,21 @@ AI-Hub 원본 MP4, XML, 추출 JPG 및 데이터셋 압축파일은 저장소에
 
 ---
 
-**현재 VLM 모듈 상태: 입력 데이터 파이프라인 구축 완료 / 6개 이벤트 유형을 포함한 사건별 출력 구조 설계 / 실제 VLM 추론 및 성능 평가 예정**
+**현재 VLM 모듈 상태: 입력 데이터 파이프라인 구축 완료 / 6개 이벤트 유형을 포함한 사건별 출력 구조 설계 / 실제 추론 코드와 실험 산출물 보존 / 평가·근거 검증은 실험별 문서 참조**
+
+## 13. 실제 추론 코드와 실험 기록
+
+외장 저장장치에서 실제 실행에 사용한 코드와 산출물은 다음 위치에 보존합니다.
+
+| 위치 | 역할 |
+|---|---|
+| [`run_vlm.py`](run_vlm.py), [`run_vlm_b2.py`](run_vlm_b2.py) | 영상·이벤트 후보 구간 추론 |
+| [`scripts/macstudio/`](scripts/macstudio/) | Mac Studio 실행 및 배치 변형 |
+| [`preparation/`](preparation/) | VLM 입력 생성·통합·패키징 |
+| [`prompts/`](prompts/) | 실험 계열별 실제 프롬프트 |
+| [`experiments/`](experiments/) | 입력 JSON과 실험별 실행 기록 |
+| [`evaluation/`](evaluation/) | 결과 JSONL, 평가 CSV, 오류 사례 |
+| [`validation/`](validation/) | 출력 JSON·시간·근거 Frame ID의 구조 검증 |
+| [`verification/`](verification/) | 주장과 근거 프레임의 시각적 검증 |
+
+`validation/`은 출력 형식과 참조 무결성을 확인하고, `evaluation/`은 수동 검토된 GT와 예측을 비교합니다. `verification/`은 각 주장(claim)이 근거 프레임에 실제로 나타나는지를 확인하는 팀의 후속 검증 모듈입니다.

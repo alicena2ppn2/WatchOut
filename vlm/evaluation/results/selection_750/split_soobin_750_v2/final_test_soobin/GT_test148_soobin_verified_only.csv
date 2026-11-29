@@ -1,0 +1,149 @@
+﻿video_id,gt_event_type,gt_start_sec,gt_end_sec,gt_source,event_group,review_status,review_notes,original_gt_event_type,review_method,reviewed_at
+C_3_12_40_BU_SMC_10-14_11-43-44_CD_RGB_DF2_M2,theft,,,split_manifest_class,C_3_12_40_BU_SMC_10-14_11-43-44,verified,,theft,original_mp4,2026-11-26T20:33:42
+C_3_12_40_BU_SMC_10-14_11-43-44_CE_RGB_DF2_M2,theft,,,split_manifest_class,C_3_12_40_BU_SMC_10-14_11-43-44,verified,,theft,original_mp4,2026-11-26T20:35:12
+C_3_12_43_BU_DYB_10-16_14-55-05_CA_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_43_BU_DYB_10-16_14-55-05,verified,,theft,original_mp4,2026-11-26T20:35:51
+C_3_12_43_BU_DYB_10-16_14-55-05_CB_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_43_BU_DYB_10-16_14-55-05,verified,,theft,original_mp4,2026-11-26T20:36:24
+C_3_12_43_BU_DYB_10-16_14-55-05_CD_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_43_BU_DYB_10-16_14-55-05,verified,,theft,original_mp4,2026-11-26T21:10:45
+C_3_12_44_BU_DYB_10-16_14-56-44_CA_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_44_BU_DYB_10-16_14-56-44,verified,,theft,original_mp4,2026-11-26T21:11:22
+C_3_12_44_BU_DYB_10-16_14-56-44_CB_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_44_BU_DYB_10-16_14-56-44,verified,,theft,original_mp4,2026-11-26T21:11:36
+C_3_12_44_BU_DYB_10-16_14-56-44_CC_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_44_BU_DYB_10-16_14-56-44,verified,,theft,original_mp4,2026-11-26T21:11:50
+C_3_12_44_BU_DYB_10-16_14-56-44_CE_RGB_DF2_F1,theft,,,split_manifest_class,C_3_12_44_BU_DYB_10-16_14-56-44,verified,,theft,original_mp4,2026-11-26T21:12:08
+C_3_12_46_BU_SMC_10-14_16-09-57_CC_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_46_BU_SMC_10-14_16-09-57,verified,,theft,original_mp4,2026-11-26T21:12:24
+C_3_12_46_BU_SMC_10-14_16-09-57_CE_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_46_BU_SMC_10-14_16-09-57,verified,,theft,original_mp4,2026-11-26T21:12:35
+C_3_12_48_BU_DYB_10-17_13-46-19_CC_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_48_BU_DYB_10-17_13-46-19,verified,,theft,original_mp4,2026-11-26T21:12:47
+C_3_12_48_BU_DYB_10-17_13-46-19_CD_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_48_BU_DYB_10-17_13-46-19,verified,,theft,original_mp4,2026-11-26T21:13:19
+C_3_12_48_BU_DYB_10-17_13-46-19_CE_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_48_BU_DYB_10-17_13-46-19,verified,,theft,original_mp4,2026-11-26T21:13:33
+C_3_12_49_BU_DYA_07-29_14-13-29_CE_RGB_DF2_F3,theft,26,59,split_manifest_class,C_3_12_49_BU_DYA_07-29_14-13-29,verified,,theft,original_mp4,2026-11-27T12:10:08
+C_3_12_49_BU_DYA_07-29_14-13-29_CF_RGB_DF2_F3,theft,,,split_manifest_class,C_3_12_49_BU_DYA_07-29_14-13-29,verified,,theft,original_mp4,2026-11-26T21:15:10
+C_3_12_49_BU_DYB_10-17_13-47-59_CA_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_49_BU_DYB_10-17_13-47-59,verified,,theft,original_mp4,2026-11-26T21:15:24
+C_3_12_49_BU_DYB_10-17_13-47-59_CB_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_49_BU_DYB_10-17_13-47-59,verified,,theft,original_mp4,2026-11-26T21:15:35
+C_3_12_49_BU_DYB_10-17_13-47-59_CC_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_49_BU_DYB_10-17_13-47-59,verified,,theft,original_mp4,2026-11-26T21:15:45
+C_3_12_49_BU_DYB_10-17_13-47-59_CD_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_49_BU_DYB_10-17_13-47-59,verified,,theft,original_mp4,2026-11-26T21:15:56
+C_3_12_49_BU_DYB_10-17_13-47-59_CE_RGB_DF2_M3,theft,,,split_manifest_class,C_3_12_49_BU_DYB_10-17_13-47-59,verified,,theft,original_mp4,2026-11-26T21:30:42
+C_3_8_54_BU_SMC_10-14_13-32-37_CA_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_54_BU_SMC_10-14_13-32-37,verified,,damage,original_mp4,2026-11-26T21:30:52
+C_3_8_54_BU_SMC_10-14_13-32-37_CC_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_54_BU_SMC_10-14_13-32-37,verified,,damage,original_mp4,2026-11-26T21:31:04
+C_3_8_54_BU_SMC_10-14_13-32-37_CD_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_54_BU_SMC_10-14_13-32-37,verified,,damage,original_mp4,2026-11-26T22:51:19
+C_3_8_54_BU_SMC_10-14_13-32-37_CE_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_54_BU_SMC_10-14_13-32-37,verified,,damage,original_mp4,2026-11-26T22:51:27
+C_3_8_55_BU_SMC_10-14_13-35-06_CA_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_55_BU_SMC_10-14_13-35-06,verified,,damage,original_mp4,2026-11-26T22:51:36
+C_3_8_55_BU_SMC_10-14_13-35-06_CB_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_55_BU_SMC_10-14_13-35-06,verified,,damage,original_mp4,2026-11-26T22:51:45
+C_3_8_55_BU_SMC_10-14_13-35-06_CC_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_55_BU_SMC_10-14_13-35-06,verified,,damage,original_mp4,2026-11-26T22:51:52
+C_3_8_55_BU_SMC_10-14_13-35-06_CD_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_55_BU_SMC_10-14_13-35-06,verified,,damage,original_mp4,2026-11-26T22:51:57
+C_3_8_55_BU_SMC_10-14_13-35-06_CE_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_55_BU_SMC_10-14_13-35-06,verified,,damage,original_mp4,2026-11-26T22:52:03
+C_3_8_58_BU_DYB_10-17_13-20-28_CA_RGB_DF2_M3,damage,,,split_manifest_class,C_3_8_58_BU_DYB_10-17_13-20-28,verified,,damage,original_mp4,2026-11-26T22:52:12
+C_3_8_58_BU_DYB_10-17_13-20-28_CC_RGB_DF2_M3,damage,,,split_manifest_class,C_3_8_58_BU_DYB_10-17_13-20-28,verified,,damage,original_mp4,2026-11-26T22:52:42
+C_3_8_59_BU_DYB_10-17_13-22-05_CB_RGB_DF2_M3,damage,,,split_manifest_class,C_3_8_59_BU_DYB_10-17_13-22-05,verified,,damage,original_mp4,2026-11-26T22:52:50
+C_3_8_59_BU_DYB_10-17_13-22-05_CC_RGB_DF2_M3,damage,,,split_manifest_class,C_3_8_59_BU_DYB_10-17_13-22-05,verified,,damage,original_mp4,2026-11-26T22:53:03
+C_3_8_59_BU_DYB_10-17_13-22-05_CD_RGB_DF2_M3,damage,,,split_manifest_class,C_3_8_59_BU_DYB_10-17_13-22-05,verified,,damage,original_mp4,2026-11-26T22:53:09
+C_3_8_61_BU_DYB_10-17_13-26-05_CA_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_61_BU_DYB_10-17_13-26-05,verified,,damage,original_mp4,2026-11-26T22:53:26
+C_3_8_61_BU_DYB_10-17_13-26-05_CB_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_61_BU_DYB_10-17_13-26-05,verified,,damage,original_mp4,2026-11-26T22:53:33
+C_3_8_61_BU_DYB_10-17_13-26-05_CD_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_61_BU_DYB_10-17_13-26-05,verified,,damage,original_mp4,2026-11-26T22:53:42
+C_3_8_61_BU_DYB_10-17_13-26-05_CE_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_61_BU_DYB_10-17_13-26-05,verified,,damage,original_mp4,2026-11-26T22:53:50
+C_3_8_62_BU_DYB_10-17_13-27-37_CC_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_62_BU_DYB_10-17_13-27-37,verified,,damage,original_mp4,2026-11-27T09:59:13
+C_3_8_62_BU_DYB_10-17_13-27-37_CD_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_62_BU_DYB_10-17_13-27-37,verified,,damage,original_mp4,2026-11-27T09:59:19
+C_3_8_62_BU_DYB_10-17_13-27-37_CE_RGB_DF2_F3,damage,,,split_manifest_class,C_3_8_62_BU_DYB_10-17_13-27-37,verified,,damage,original_mp4,2026-11-27T09:59:25
+C_3_10_34_BU_DYA_08-04_14-52-41_CB_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_34_BU_DYA_08-04_14-52-41,verified,,smoking,original_mp4,2026-11-27T09:59:35
+C_3_10_34_BU_SMA_09-27_14-59-25_CA_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_34_BU_SMA_09-27_14-59-25,verified,,smoking,original_mp4,2026-11-27T09:59:42
+C_3_10_34_BU_SMA_09-27_14-59-25_CB_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_34_BU_SMA_09-27_14-59-25,verified,,smoking,original_mp4,2026-11-27T09:59:50
+C_3_10_34_BU_SMA_09-27_14-59-25_CC_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_34_BU_SMA_09-27_14-59-25,verified,,smoking,original_mp4,2026-11-27T10:00:04
+C_3_10_34_BU_SMA_09-27_14-59-25_CD_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_34_BU_SMA_09-27_14-59-25,verified,,smoking,original_mp4,2026-11-27T10:00:14
+C_3_10_35_BU_DYA_08-04_14-54-47_CB_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_35_BU_DYA_08-04_14-54-47,verified,,smoking,original_mp4,2026-11-27T10:00:53
+C_3_10_35_BU_DYA_08-04_14-54-47_CC_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_35_BU_DYA_08-04_14-54-47,verified,,smoking,original_mp4,2026-11-27T10:01:00
+C_3_10_36_BU_SMA_09-27_15-03-01_CB_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_36_BU_SMA_09-27_15-03-01,verified,,smoking,original_mp4,2026-11-27T10:01:08
+C_3_10_36_BU_SMA_09-27_15-03-01_CD_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_36_BU_SMA_09-27_15-03-01,verified,,smoking,original_mp4,2026-11-27T10:01:17
+C_3_10_36_BU_SYB_10-04_14-04-23_CA_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_36_BU_SYB_10-04_14-04-23,verified,,smoking,original_mp4,2026-11-27T10:01:25
+C_3_10_36_BU_SYB_10-04_14-04-23_CB_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_36_BU_SYB_10-04_14-04-23,verified,,smoking,original_mp4,2026-11-27T10:01:31
+C_3_10_37_BU_DYA_08-04_14-40-17_CA_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_37_BU_DYA_08-04_14-40-17,verified,,smoking,original_mp4,2026-11-27T10:01:39
+C_3_10_37_BU_SYB_10-04_14-02-41_CA_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_37_BU_SYB_10-04_14-02-41,verified,,smoking,original_mp4,2026-11-27T10:01:44
+C_3_10_37_BU_SYB_10-04_14-02-41_CB_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_37_BU_SYB_10-04_14-02-41,verified,,smoking,original_mp4,2026-11-27T10:01:51
+C_3_10_37_BU_SYB_10-04_14-02-41_CC_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_37_BU_SYB_10-04_14-02-41,verified,,smoking,original_mp4,2026-11-27T10:01:57
+C_3_10_37_BU_SYB_10-04_14-02-41_CD_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_37_BU_SYB_10-04_14-02-41,verified,,smoking,original_mp4,2026-11-27T10:02:02
+C_3_10_38_BU_DYA_08-04_14-46-24_CB_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_38_BU_DYA_08-04_14-46-24,verified,,smoking,original_mp4,2026-11-27T10:02:09
+C_3_10_38_BU_SYB_10-04_13-33-33_CB_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_38_BU_SYB_10-04_13-33-33,verified,,smoking,original_mp4,2026-11-27T10:02:17
+C_3_10_38_BU_SYB_10-04_13-33-33_CC_RGB_DF2_F3,smoking,,,split_manifest_class,C_3_10_38_BU_SYB_10-04_13-33-33,verified,,smoking,original_mp4,2026-11-27T10:02:26
+C_3_10_39_BU_DYA_08-04_14-48-34_CB_RGB_DF2_F2,smoking,,,split_manifest_class,C_3_10_39_BU_DYA_08-04_14-48-34,verified,,smoking,original_mp4,2026-11-27T10:02:32
+C_3_11_34_BU_DYA_08-10_16-33-05_CA_RGB_DF2_M2_F2,abandonment,,,split_manifest_class,C_3_11_34_BU_DYA_08-10_16-33-05,verified,,abandonment,original_mp4,2026-11-27T10:02:40
+C_3_11_34_BU_SMC_10-16_10-56-45_CA_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_34_BU_SMC_10-16_10-56-45,verified,,abandonment,original_mp4,2026-11-27T10:02:46
+C_3_11_34_BU_SMC_10-16_10-56-45_CB_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_34_BU_SMC_10-16_10-56-45,verified,,abandonment,original_mp4,2026-11-27T10:02:52
+C_3_11_34_BU_SMC_10-16_10-56-45_CD_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_34_BU_SMC_10-16_10-56-45,verified,,abandonment,original_mp4,2026-11-27T10:02:58
+C_3_11_35_BU_DYA_07-29_11-49-41_CD_RGB_DF2_M2,abandonment,,,split_manifest_class,C_3_11_35_BU_DYA_07-29_11-49-41,verified,,abandonment,original_mp4,2026-11-27T10:03:15
+C_3_11_35_BU_DYA_07-29_11-49-41_CE_RGB_DF2_M2,abandonment,,,split_manifest_class,C_3_11_35_BU_DYA_07-29_11-49-41,verified,,abandonment,original_mp4,2026-11-27T10:03:34
+C_3_11_35_BU_SMA_09-05_15-30-21_CA_RGB_DF2_M4_F4,abandonment,,,split_manifest_class,C_3_11_35_BU_SMA_09-05_15-30-21,verified,,abandonment,original_mp4,2026-11-27T10:03:41
+C_3_11_35_BU_SMA_09-05_15-30-21_CB_RGB_DF2_M4_F4,abandonment,,,split_manifest_class,C_3_11_35_BU_SMA_09-05_15-30-21,verified,,abandonment,original_mp4,2026-11-27T10:03:51
+C_3_11_36_BU_DYA_08-10_16-42-21_CA_RGB_DF2_M2_F2,abandonment,,,split_manifest_class,C_3_11_36_BU_DYA_08-10_16-42-21,verified,,abandonment,original_mp4,2026-11-27T10:03:59
+C_3_11_36_BU_SMA_09-05_15-33-23_CA_RGB_DF2_M4_F4,abandonment,,,split_manifest_class,C_3_11_36_BU_SMA_09-05_15-33-23,verified,,abandonment,original_mp4,2026-11-27T10:04:06
+C_3_11_36_BU_SMA_09-05_15-33-27_CD_RGB_DF2_M4_F4,abandonment,,,split_manifest_class,C_3_11_36_BU_SMA_09-05_15-33-27,verified,,abandonment,original_mp4,2026-11-27T10:04:12
+C_3_11_38_BU_DYA_07-29_15-53-58_CD_RGB_DF2_F2,abandonment,,,split_manifest_class,C_3_11_38_BU_DYA_07-29_15-53-58,verified,,abandonment,original_mp4,2026-11-27T10:04:19
+C_3_11_38_BU_DYA_07-29_15-53-58_CE_RGB_DF2_F2,abandonment,,,split_manifest_class,C_3_11_38_BU_DYA_07-29_15-53-58,verified,,abandonment,original_mp4,2026-11-27T10:04:26
+C_3_11_38_BU_DYA_07-29_15-53-58_CF_RGB_DF2_F2,abandonment,,,split_manifest_class,C_3_11_38_BU_DYA_07-29_15-53-58,verified,,abandonment,original_mp4,2026-11-27T10:04:32
+C_3_11_38_BU_DYB_10-16_14-41-46_CA_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_38_BU_DYB_10-16_14-41-46,verified,,abandonment,original_mp4,2026-11-27T10:04:39
+C_3_11_38_BU_DYB_10-16_14-41-46_CB_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_38_BU_DYB_10-16_14-41-46,verified,,abandonment,original_mp4,2026-11-27T10:04:45
+C_3_11_38_BU_DYB_10-16_14-41-46_CC_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_38_BU_DYB_10-16_14-41-46,verified,,abandonment,original_mp4,2026-11-27T10:04:52
+C_3_11_38_BU_DYB_10-16_14-41-46_CD_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_38_BU_DYB_10-16_14-41-46,verified,,abandonment,original_mp4,2026-11-27T10:04:57
+C_3_11_38_BU_DYB_10-16_14-41-46_CE_RGB_DF2_M1_F1,abandonment,,,split_manifest_class,C_3_11_38_BU_DYB_10-16_14-41-46,verified,,abandonment,original_mp4,2026-11-27T10:05:03
+C_3_11_39_BU_DYA_07-29_15-56-22_CE_RGB_DF2_F2,abandonment,,,split_manifest_class,C_3_11_39_BU_DYA_07-29_15-56-22,verified,,abandonment,original_mp4,2026-11-27T10:05:09
+C_3_11_39_BU_DYB_10-16_14-43-25_CD_RGB_DF2_F1_M1,abandonment,,,split_manifest_class,C_3_11_39_BU_DYB_10-16_14-43-25,verified,,abandonment,original_mp4,2026-11-27T10:05:15
+C_2_2_62_BU_DYB_10-20_14-06-48_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_2_62_BU_DYB_10-20_14-06-48,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:08:46
+C_2_3_59_BU_SYB_10-15_17-44-20_CB_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_3_59_BU_SYB_10-15_17-44-20,verified,,normal,original_mp4,2026-11-27T10:07:44
+C_2_3_59_BU_SYB_10-15_17-44-20_CD_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_3_59_BU_SYB_10-15_17-44-20,verified,,normal,original_mp4,2026-11-27T10:07:55
+C_2_3_60_BU_SYA_09-16_14-20-22_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_60_BU_SYA_09-16_14-20-22,verified,,normal,original_mp4,2026-11-27T10:08:03
+C_2_3_61_BU_DYB_10-20_14-23-46_CA_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_61_BU_DYB_10-20_14-23-46,verified,,normal,original_mp4,2026-11-27T10:08:16
+C_2_3_61_BU_SYB_10-15_10-18-54_CA_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_61_BU_SYB_10-15_10-18-54,verified,,normal,original_mp4,2026-11-27T10:08:24
+C_2_3_62_BU_DYB_10-20_14-26-49_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_3_62_BU_DYB_10-20_14-26-49,verified,,normal,original_mp4,2026-11-27T10:08:32
+C_2_3_63_BU_SMB_10-15_11-13-12_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_63_BU_SMB_10-15_11-13-12,verified,,normal,original_mp4,2026-11-27T10:08:39
+C_2_3_63_BU_SMB_10-15_11-13-12_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_63_BU_SMB_10-15_11-13-12,verified,,normal,original_mp4,2026-11-27T10:08:45
+C_2_3_63_BU_SYB_10-15_10-20-39_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_63_BU_SYB_10-15_10-20-39,verified,,normal,original_mp4,2026-11-27T10:08:51
+C_2_3_63_BU_SYB_10-15_10-20-39_CD_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_3_63_BU_SYB_10-15_10-20-39,verified,,normal,original_mp4,2026-11-27T10:09:00
+C_2_4_49_BU_SMC_08-20_14-46-36_CA_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_49_BU_SMC_08-20_14-46-36,verified,,normal,original_mp4,2026-11-27T10:09:09
+C_2_4_49_BU_SMC_08-20_14-46-36_CB_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_49_BU_SMC_08-20_14-46-36,verified,,normal,original_mp4,2026-11-27T10:09:20
+C_2_4_49_BU_SMC_08-20_14-46-36_CC_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_49_BU_SMC_08-20_14-46-36,verified,,normal,original_mp4,2026-11-27T10:09:25
+C_2_4_50_BU_SMC_08-20_14-49-08_CA_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_50_BU_SMC_08-20_14-49-08,verified,,normal,original_mp4,2026-11-27T10:09:30
+C_2_4_51_BU_SMC_08-20_14-51-01_CA_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_51_BU_SMC_08-20_14-51-01,verified,,normal,original_mp4,2026-11-27T10:09:35
+C_2_4_51_BU_SMC_08-20_14-51-01_CB_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_51_BU_SMC_08-20_14-51-01,verified,,normal,original_mp4,2026-11-27T10:09:40
+C_2_4_51_BU_SMC_08-20_14-51-01_CC_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_51_BU_SMC_08-20_14-51-01,verified,,normal,original_mp4,2026-11-27T10:09:46
+C_2_4_52_BU_SMC_08-20_14-53-08_CA_RGB_DF1_M4,normal,,,split_manifest_class,C_2_4_52_BU_SMC_08-20_14-53-08,verified,,normal,original_mp4,2026-11-27T10:09:51
+C_2_4_53_BU_SMC_08-20_14-56-31_CA_RGB_DF1_F4,normal,,,split_manifest_class,C_2_4_53_BU_SMC_08-20_14-56-31,verified,,normal,original_mp4,2026-11-27T10:10:00
+C_2_4_53_BU_SMC_08-20_14-56-31_CB_RGB_DF1_F4,normal,,,split_manifest_class,C_2_4_53_BU_SMC_08-20_14-56-31,verified,,normal,original_mp4,2026-11-27T10:10:06
+C_2_4_54_BU_SMB_10-16_18-08-31_CA_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_54_BU_SMB_10-16_18-08-31,verified,,normal,original_mp4,2026-11-27T10:10:14
+C_2_4_54_BU_SMB_10-16_18-08-31_CB_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_54_BU_SMB_10-16_18-08-31,verified,,normal,original_mp4,2026-11-27T10:10:24
+C_2_4_54_BU_SMB_10-16_18-08-31_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_54_BU_SMB_10-16_18-08-31,verified,,normal,original_mp4,2026-11-27T12:01:49
+C_2_4_54_BU_SMB_10-16_18-08-31_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_54_BU_SMB_10-16_18-08-31,verified,,normal,original_mp4,2026-11-27T12:01:59
+C_2_4_55_BU_SYB_10-16_18-20-51_CA_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_55_BU_SYB_10-16_18-20-51,verified,,normal,original_mp4,2026-11-27T12:02:08
+C_2_4_55_BU_SYB_10-16_18-20-51_CB_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_55_BU_SYB_10-16_18-20-51,verified,,normal,original_mp4,2026-11-27T12:02:14
+C_2_4_55_BU_SYB_10-16_18-20-51_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_55_BU_SYB_10-16_18-20-51,verified,,normal,original_mp4,2026-11-27T12:02:20
+C_2_4_55_BU_SYB_10-16_18-20-51_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_55_BU_SYB_10-16_18-20-51,verified,,normal,original_mp4,2026-11-27T12:02:28
+C_2_4_56_BU_DYA_08-24_17-32-41_CC_RGB_DF1_F2_M2,normal,,,split_manifest_class,C_2_4_56_BU_DYA_08-24_17-32-41,verified,,normal,original_mp4,2026-11-27T12:02:35
+C_2_4_56_BU_SMB_10-16_18-11-42_CA_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMB_10-16_18-11-42,verified,,normal,original_mp4,2026-11-27T12:02:45
+C_2_4_56_BU_SMB_10-16_18-11-42_CB_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMB_10-16_18-11-42,verified,,normal,original_mp4,2026-11-27T12:02:54
+C_2_4_56_BU_SMB_10-16_18-11-42_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMB_10-16_18-11-42,verified,,normal,original_mp4,2026-11-27T12:03:01
+C_2_4_56_BU_SMB_10-16_18-11-42_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMB_10-16_18-11-42,verified,,normal,original_mp4,2026-11-27T12:03:07
+C_2_4_56_BU_SMC_08-20_15-03-31_CA_RGB_DF1_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMC_08-20_15-03-31,verified,,normal,original_mp4,2026-11-27T12:03:14
+C_2_4_56_BU_SMC_08-20_15-03-31_CB_RGB_DF1_F4,normal,,,split_manifest_class,C_2_4_56_BU_SMC_08-20_15-03-31,verified,,normal,original_mp4,2026-11-27T12:03:21
+C_2_5_104_BU_DYB_10-20_15-47-19_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_104_BU_DYB_10-20_15-47-19,verified,,normal,original_mp4,2026-11-27T12:03:31
+C_2_5_104_BU_DYB_10-20_15-47-19_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_104_BU_DYB_10-20_15-47-19,verified,,normal,original_mp4,2026-11-27T12:03:40
+C_2_5_107_BU_DYB_10-20_15-51-37_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_107_BU_DYB_10-20_15-51-37,verified,,normal,original_mp4,2026-11-27T12:03:47
+C_2_5_107_BU_DYB_10-20_15-51-37_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_107_BU_DYB_10-20_15-51-37,verified,,normal,original_mp4,2026-11-27T12:03:54
+C_2_5_107_BU_DYB_10-20_15-51-37_CD_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_107_BU_DYB_10-20_15-51-37,verified,,normal,original_mp4,2026-11-27T12:04:01
+C_2_5_111_BU_DYB_10-20_15-58-00_CA_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_111_BU_DYB_10-20_15-58-00,verified,,normal,original_mp4,2026-11-27T12:04:07
+C_2_5_111_BU_DYB_10-20_15-58-00_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_111_BU_DYB_10-20_15-58-00,verified,,normal,original_mp4,2026-11-27T12:04:14
+C_2_5_111_BU_DYB_10-20_15-58-00_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_111_BU_DYB_10-20_15-58-00,verified,,normal,original_mp4,2026-11-27T12:04:22
+C_2_5_95_BU_SYA_09-16_14-58-37_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_95_BU_SYA_09-16_14-58-37,verified,,normal,original_mp4,2026-11-27T12:04:30
+C_2_5_96_BU_SYB_10-16_18-46-23_CC_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_5_96_BU_SYB_10-16_18-46-23,verified,,normal,original_mp4,2026-11-27T12:04:38
+C_2_5_98_BU_DYB_10-23_13-54-21_CA_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_5_98_BU_DYB_10-23_13-54-21,verified,,normal,original_mp4,2026-11-27T12:04:47
+C_2_5_99_BU_DYB_10-23_13-56-12_CD_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_5_99_BU_DYB_10-23_13-56-12,verified,,normal,original_mp4,2026-11-27T12:04:55
+C_2_5_99_BU_SYB_10-16_18-56-56_CB_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_5_99_BU_SYB_10-16_18-56-56,verified,,normal,original_mp4,2026-11-27T12:05:02
+C_2_5_99_BU_SYB_10-16_18-56-56_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_5_99_BU_SYB_10-16_18-56-56,verified,,normal,original_mp4,2026-11-27T12:05:11
+C_2_5_99_BU_SYB_10-16_18-56-56_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_5_99_BU_SYB_10-16_18-56-56,verified,,normal,original_mp4,2026-11-27T12:05:17
+C_2_6_55_BU_DYB_10-23_15-27-36_CC_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_55_BU_DYB_10-23_15-27-36,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:05:27
+C_2_6_56_BU_DYA_07-28_11-43-36_CC_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_6_56_BU_DYA_07-28_11-43-36,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:05:35
+C_2_6_56_BU_SYA_09-15_13-45-22_CB_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_56_BU_SYA_09-15_13-45-22,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:05:39
+C_2_6_56_BU_SYA_09-15_13-45-22_CC_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_56_BU_SYA_09-15_13-45-22,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:05:46
+C_2_6_56_BU_SYA_09-15_13-45-22_CD_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_56_BU_SYA_09-15_13-45-22,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:05:54
+C_2_6_57_BU_SYA_09-15_13-46-52_CA_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_57_BU_SYA_09-15_13-46-52,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:00
+C_2_6_57_BU_SYB_10-15_17-56-08_CA_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_57_BU_SYB_10-15_17-56-08,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:08
+C_2_6_59_BU_DYB_10-20_14-45-16_CB_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_6_59_BU_DYB_10-20_14-45-16,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:14
+C_2_6_59_BU_DYB_10-20_14-45-16_CD_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_6_59_BU_DYB_10-20_14-45-16,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:21
+C_2_6_59_BU_SYA_09-15_13-48-37_CB_RGB_DF1_F3_F3,normal,,,split_manifest_class,C_2_6_59_BU_SYA_09-15_13-48-37,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:26
+C_2_6_61_BU_DYB_10-20_14-51-00_CA_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_6_61_BU_DYB_10-20_14-51-00,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:30
+C_2_6_63_BU_DYB_10-20_14-56-02_CB_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_6_63_BU_DYB_10-20_14-56-02,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:33
+C_2_6_63_BU_SYB_10-15_10-35-02_CA_RGB_DF1_M4_M4,normal,,,split_manifest_class,C_2_6_63_BU_SYB_10-15_10-35-02,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:36
+C_2_6_65_BU_DYB_10-20_14-58-42_CD_RGB_DF1_F4_F4,normal,,,split_manifest_class,C_2_6_65_BU_DYB_10-20_14-58-42,verified,[원본 MP4 없음: 16프레임 검수],normal,frames16_only,2026-11-27T12:06:40

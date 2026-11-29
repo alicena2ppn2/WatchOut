@@ -1,8 +1,9 @@
 from pathlib import Path
 import cv2
 import csv
+import os
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 VIDEO_DIR = BASE / "normal/videos"
 FRAME_DIR = BASE / "normal/processed/frames"
 META_PATH = BASE / "normal/processed/frames_metadata_100.csv"

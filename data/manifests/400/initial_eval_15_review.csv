@@ -1,0 +1,16 @@
+﻿video_id,video_path,source_class,event_type_gt,start_sec_gt,end_sec_gt,evidence_frame_ids_gt,scenario,review_status,notes
+C_3_8_57_BU_DYA_08-23_15-06-11_CE_RGB_DF2_M3,dataset/videos/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CE_RGB_DF2_M3.mp4,damage,vandalism,26.0,50.0,,clear,reviewed,파손 행동이 약 26~50초 동안 관찰됨. 불확실성 없음. 근거 프레임 ID 추후 확인.
+C_3_8_61_BU_DYB_10-17_13-26-05_CB_RGB_DF2_F3,dataset/videos/damage/C_3_8_61_BU_DYB_10-17_13-26-05_CB_RGB_DF2_F3.mp4,damage,vandalism,26.0,45.0,,clear,reviewed,파손 행동이 약 26~45초 동안 관찰됨. 불확실성 없음. 근거 프레임 ID 추후 확인.
+C_3_8_53_BU_SMC_10-14_13-30-48_CB_RGB_DF2_F3,dataset/videos/damage/C_3_8_53_BU_SMC_10-14_13-30-48_CB_RGB_DF2_F3.mp4,damage,vandalism,24.0,49.0,,clear,reviewed,파손 행동이 약 24~49초 동안 관찰됨. 불확실성 없음. 근거 프레임 ID 추후 확인.
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,dataset/videos/dumping/C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2.mp4,dumping,abandonment,23.0,28.0,,clear,reviewed,"유기 이벤트 2개: 23~28초, 45~53초. 불확실성 없음."
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,dataset/videos/dumping/C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3.mp4,dumping,abandonment,26.0,33.0,,clear,reviewed,"유기 이벤트 2개: 26~33초, 47~54초. 불확실성 없음."
+C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4,dataset/videos/dumping/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4.mp4,dumping,abandonment,19.0,26.0,,clear,reviewed,"유기 이벤트 2개: 19~26초, 42~50초. 불확실성 없음."
+C_3_10_34_BU_DYA_08-04_14-52-40_CC_RGB_DF2_F2,dataset/videos/smoking/C_3_10_34_BU_DYA_08-04_14-52-40_CC_RGB_DF2_F2.mp4,smoking,smoking,7.0,52.0,,staged_smoking,reviewed,흡연 동작 7~52초. 연기가 없는 연출 영상. 마지막 흡연 동작 종료 기준.
+C_3_10_34_BU_SMA_09-27_14-59-25_CB_RGB_DF2_F3,dataset/videos/smoking/C_3_10_34_BU_SMA_09-27_14-59-25_CB_RGB_DF2_F3.mp4,smoking,smoking,37.0,57.0,,clear,reviewed,흡연 행동 37~57초. 불확실성 없음.
+C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3,dataset/videos/smoking/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3.mp4,smoking,smoking,35.0,55.0,,clear,reviewed,흡연 행동 35~55초. 불확실성 없음.
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,dataset/videos/theft/C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3.mp4,theft,unpaid_exit,29.0,53.0,,clear,reviewed,절도 의심 행동 29~53초. 시각적 행동 명확. 결제 여부는 별도 확인 필요.
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,dataset/videos/theft/C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3.mp4,theft,unpaid_exit,32.0,57.0,,clear,reviewed,절도 의심 행동 32~57초. 행동은 명확하게 관찰됨. 실제 결제 여부는 별도 확인 필요.
+C_3_12_47_BU_SMC_10-14_16-15-55_CD_RGB_DF2_M3,dataset/videos/theft/C_3_12_47_BU_SMC_10-14_16-15-55_CD_RGB_DF2_M3.mp4,theft,unpaid_exit,29.0,54.0,,clear,reviewed,절도 의심 행동 29~54초. 행동은 명확하게 관찰됨. 실제 결제 여부는 별도 확인 필요.
+C_2_4_53_BU_DYB_10-20_15-42-46_CA_RGB_DF1_F4_F4,dataset/normal/videos/C_2_4_53_BU_DYB_10-20_15-42-46_CA_RGB_DF1_F4_F4.mp4,normal_purchase,normal,,,,normal_purchase,reviewed,전체 영상 수동 검수 완료. 정상 구매행동이며 이상 이벤트 없음.
+C_2_4_54_BU_DYB_10-20_15-44-16_CD_RGB_DF1_F4_F4,dataset/normal/videos/C_2_4_54_BU_DYB_10-20_15-44-16_CD_RGB_DF1_F4_F4.mp4,normal_purchase,normal,,,,normal_purchase,reviewed,전체 영상 수동 검수 완료. 정상 구매행동이며 이상 이벤트 없음.
+C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4,dataset/normal/videos/C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4.mp4,normal_purchase,normal,,,,normal_purchase,reviewed,전체 영상 수동 검수 완료. 정상 구매행동이며 이상 이벤트 없음.

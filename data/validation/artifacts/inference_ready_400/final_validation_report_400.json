@@ -1,0 +1,24 @@
+{
+  "dataset_name": "WatchOut_400",
+  "total_videos": 400,
+  "group_counts": {
+    "abnormal": 300,
+    "normal": 100
+  },
+  "class_counts": {
+    "unknown": 300,
+    "normal_purchase": 100
+  },
+  "total_vlm_frames": 6400,
+  "frame_count_min": 16,
+  "frame_count_max": 16,
+  "missing_frame_count": 0,
+  "abnormal_event_segments": 363,
+  "manual_review_entries": 126,
+  "manual_review_status_counts": {
+    "pending": 126
+  },
+  "validation_passed": true,
+  "errors": [],
+  "warnings": []
+}

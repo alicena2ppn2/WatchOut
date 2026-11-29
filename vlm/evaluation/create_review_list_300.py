@@ -1,10 +1,9 @@
 from pathlib import Path
 import csv
+import os
 from collections import defaultdict
 
-BASE = Path(
-    "/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset"
-)
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 
 INPUT = BASE / "processed" / "segments_300.csv"
 OUTPUT = BASE / "processed" / "segments_review_300.csv"

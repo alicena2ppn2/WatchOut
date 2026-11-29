@@ -1,0 +1,21 @@
+{
+  "total_videos": 300,
+  "class_counts": {
+    "damage": 75,
+    "dumping": 75,
+    "smoking": 75,
+    "theft": 75
+  },
+  "total_vlm_frame_references": 4800,
+  "total_event_candidates": 363,
+  "review_target_segments": 126,
+  "review_source": "manual_review",
+  "review_status": {
+    "approved": 0,
+    "needs_correction": 0,
+    "unclear": 0,
+    "pending": 126
+  },
+  "validation_errors": [],
+  "basic_validation_passed": true
+}

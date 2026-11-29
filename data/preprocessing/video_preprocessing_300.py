@@ -1,9 +1,10 @@
 from pathlib import Path
 import csv
 import cv2
+import os
 import unicodedata
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 VIDEO_DIR = BASE / "videos"
 OUTPUT_DIR = BASE / "processed" / "frames"
 

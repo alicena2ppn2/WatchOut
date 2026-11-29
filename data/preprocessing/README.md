@@ -1,109 +1,67 @@
-# Video & Event Preprocessing
+# 데이터 전처리
 
-WatchOut! 프로젝트의 영상 프레임 추출과 XML 기반 이상행동 이벤트 구간 분석을 담당하는 모듈입니다.
+AI-Hub CCTV MP4/XML을 선별하고, 프레임·이벤트 후보·VLM 입력 매니페스트로 변환한 코드와 생성 산출물을 정리합니다.
 
-## 1. 목적
+## 처리 흐름
 
-원본 CCTV 영상을 VLM에서 활용하기 적합한 이미지 프레임으로 변환하고, XML 주석에서 이벤트 발생 시간 구간 후보를 추출합니다.
+```text
+MP4/XML 선별 및 중복 제거
+        ↓
+원본 영상 무결성 확인
+        ↓
+프레임 추출·리사이징·시간 기록
+        ↓
+XML 이벤트 시간 후보 생성
+        ↓
+16-frame VLM 입력 생성
+        ↓
+검토 목록 및 데이터셋 리포트 생성
+```
 
-## 2. 주요 스크립트
+## 코드 위치
 
-### `video_preprocessing_300.py`
+기존 브랜치의 300/400 데이터 처리 코드는 이 디렉터리 바로 아래에 있습니다.
 
-**이상행동 영상 전처리**
-
-- 이상행동 영상 300개 대상
-- 원본 MP4를 1 FPS로 샘플링
-- 이미지 크기 960 × 540으로 변환
-- JPEG 품질 85로 저장
-- 영상 ID별 프레임 폴더 생성
-- 영상별 프레임 메타데이터 저장
-
-**주요 출력**
-- `processed/frames/`
-- `processed/frames_metadata_300.csv`
-
-### `preprocess_normal_100.py`
-
-**정상 구매행동 영상 전처리**
-
-- 정상 구매행동 영상 100개 대상
-- 이상행동 영상과 동일하게 1 FPS 프레임 추출
-- 960 × 540 이미지 크기 적용
-- JPEG 품질 85 적용
-- 영상별 프레임 수 및 재생시간 기록
-
-**주요 출력**
-- `normal/processed/frames/`
-- `normal/processed/frames_metadata_100.csv`
-
-### `extract_event_times_300.py`
-
-**XML 기반 이벤트 구간 추출**
-
-- 이상행동 XML 300개 분석
-- XML의 `track`, `box`, `frame`, `outside` 속성 활용
-- 이벤트 시작 및 종료 프레임 탐색
-- 프레임 번호를 영상 시작 기준 상대 시간으로 변환
-- 이벤트 후보 구간 및 검토 필요 여부 기록
-
-**주요 출력**
-- `processed/event_times_300.csv`
-
-**추출 결과**
-- XML 분석: 300개
-- 이벤트 후보 구간: 363개
-- 추가 검토가 필요한 영상: 63개
-
-### `create_segments_300.py`
-
-**이벤트 구간 데이터 생성**
-
-XML에서 추출한 이벤트 후보를 후속 VLM 및 평가 모듈에서 사용할 수 있도록 구조화합니다.
-
-주요 필드:
-
-| 필드 | 설명 |
+| 위치 | 역할 |
 |---|---|
-| `segment_id` | 이벤트 후보 구간 식별자 |
-| `video_id` | 원본 영상 식별자 |
-| `source_class` | 원천 이상행동 유형 |
-| `event_type_candidate` | 이벤트 유형 후보 |
-| `start_frame` | 시작 프레임 |
-| `end_frame` | 종료 프레임 |
-| `start_sec` | 시작 상대 시간(초) |
-| `end_sec` | 종료 상대 시간(초) |
-| `needs_review` | 추가 검토 필요 여부 |
+| `select_dataset_300.py`, `select_normal_100.py` | 기존 이상행동·정상행동 선별 |
+| `video_preprocessing_300.py`, `preprocess_normal_100.py` | 프레임 전처리 |
+| `extract_event_times_300.py`, `create_segments_300.py` | XML 이벤트 후보 생성 |
+| `make_baseline_inputs.py`, `make_segment_inputs.py` | B0/B1 및 B2/B3 입력 구성 |
+| `merge_vlm_inputs_400.py`, `finalize_dataset_400.py` | 400개 입력 통합 |
 
-**주요 출력**
-- `processed/segments_300.csv`
-- 총 363개 이벤트 후보 구간
+외장 SSD의 통합 worker pipeline은 [`worker_pipeline/`](worker_pipeline/)에 원본 파일명 그대로 추가했습니다.
 
-`event_type_candidate`는 원천 클래스에 기반한 매핑 후보이며, 실제 발생 사건이 확정되었다는 의미는 아닙니다.
-
-## 3. 전처리 설정 요약
-
-| 항목 | 설정 |
+| 파일 | 역할 |
 |---|---|
-| 대상 영상 | 400개 |
-| 프레임 추출 | 1 FPS |
-| 이미지 해상도 | 960 × 540 |
-| 이미지 형식 | JPEG |
-| JPEG 품질 | 85 |
-| 이벤트 분석 | 이상행동 300개 대상 |
+| `config.py` | worker·경로·수량 설정 |
+| `select_dataset.py` | AI-Hub 유형별 MP4/XML 쌍 선별 |
+| `preprocess_worker.py` | worker별 프레임 전처리 및 B0~B3 입력 생성 |
+| `run_vlm.py` | 전처리 입력을 이용한 단일 worker 추론 |
+| `validate_vlm_output.py` | VLM 결과 구조 검증 |
 
-## 4. 실행 순서
+두 계열의 코드는 작성 시점과 데이터 구성(300/400, 신규 500/정상 100)이 다르므로 이름이 비슷하다고 자동으로 합치지 않았습니다.
 
-1. `video_preprocessing_300.py`
-2. `preprocess_normal_100.py`
-3. `extract_event_times_300.py`
-4. `create_segments_300.py`
+## 생성 산출물
 
-영상 프레임 추출과 XML 이벤트 분석은 서로 다른 처리 과정이며, 이벤트 구간 생성에는 XML 분석 결과가 필요합니다.
+공개용 경로가 정리된 실제 산출물은 [`../manifests/processed/`](../manifests/processed/)에 있습니다.
 
-## 5. 주의사항
+- `metadata_public.csv`, `video_info_public.csv`, `event_frames_public.csv`
+- `frames_metadata.csv`, `frames_metadata_300.csv`
+- `event_times.csv`, `event_times_300.csv`
+- `segments_300.csv`, `segments_review_300.csv`, `segments_review_checked_300.csv`
+- `vlm_inputs_16frames.json`, `vlm_inputs_300.json`
+- `vlm_output_schema.json`, `vlm_request_example.json`
 
-- XML 이벤트 시간은 영상 시작 기준 상대 시간입니다.
-- XML 기반 이벤트 후보 구간은 수동 검증이 완료된 정답 구간이 아닙니다.
-- 추출한 이미지 파일은 GitHub 공개 저장소에 포함하지 않습니다.
-- 실제 VLM 입력 프레임 16개 선택은 `vlm/` 모듈에서 수행합니다.
+검증 리포트는 [`../validation/artifacts/`](../validation/artifacts/)에 있습니다.
+
+## 확인된 데이터 구성
+
+- 기존 입력 산출물: 이상행동 300개 + 정상행동 100개
+- 영상별 VLM 참조: 16프레임
+- XML에서 자동 추출한 이벤트 구간은 후보이며, 수동 검토 전에는 확정 정답이 아님
+- 750개 선별·분할 기록은 [`../manifests/selection_750/`](../manifests/selection_750/)에 보존
+
+## 실행 시 주의
+
+원본 MP4/XML과 프레임은 로컬에 있어야 합니다. 공개 저장소의 매니페스트에는 상대화된 경로가 들어 있으므로, 실제 실행 전에 데이터 루트와 맞추세요. XML의 이벤트 시간은 모델 입력을 구성하는 후보 정보이며, 정답 라벨로 자동 승격하지 않습니다.

@@ -1,0 +1,321 @@
+﻿video_id,event_group,gt_class,experiment,status,predicted_types,event_count,binary_correct,class_hit,exact_match,outcome,validation_errors,summary,uncertain_points,inference_time_sec
+C_2_2_57_BU_SYA_09-15_10-48-45_CC_RGB_DF1_F3_F3,C_2_2_57_BU_SYA_09-15_10-48-45,normal,B0,completed,,0,1,1,1,success,,,,15.32
+C_2_2_57_BU_SYA_09-15_10-48-45_CC_RGB_DF1_F3_F3,C_2_2_57_BU_SYA_09-15_10-48-45,normal,B1,completed,,0,1,1,1,success,,,,16.065
+C_2_2_57_BU_SYA_09-15_10-48-45_CC_RGB_DF1_F3_F3,C_2_2_57_BU_SYA_09-15_10-48-45,normal,B2,completed,,0,1,1,1,success,,,,15.323
+C_2_2_57_BU_SYA_09-15_10-48-45_CC_RGB_DF1_F3_F3,C_2_2_57_BU_SYA_09-15_10-48-45,normal,B3,completed,,0,1,1,1,success,,,,16.12
+C_2_2_58_BU_DYB_10-20_14-00-58_CC_RGB_DF1_M4_M4,C_2_2_58_BU_DYB_10-20_14-00-58,normal,B0,completed,,0,1,1,1,success,,,,15.337
+C_2_2_58_BU_DYB_10-20_14-00-58_CC_RGB_DF1_M4_M4,C_2_2_58_BU_DYB_10-20_14-00-58,normal,B1,completed,,0,1,1,1,success,,,,16.02
+C_2_2_58_BU_DYB_10-20_14-00-58_CC_RGB_DF1_M4_M4,C_2_2_58_BU_DYB_10-20_14-00-58,normal,B2,completed,,0,1,1,1,success,,,,15.247
+C_2_2_58_BU_DYB_10-20_14-00-58_CC_RGB_DF1_M4_M4,C_2_2_58_BU_DYB_10-20_14-00-58,normal,B3,completed,,0,1,1,1,success,,,,16.032
+C_2_2_63_BU_SMA_09-16_16-02-57_CD_RGB_DF1_M4_M4,C_2_2_63_BU_SMA_09-16_16-02-57,normal,B0,completed,,0,1,1,1,success,,,,15.281
+C_2_2_63_BU_SMA_09-16_16-02-57_CD_RGB_DF1_M4_M4,C_2_2_63_BU_SMA_09-16_16-02-57,normal,B1,completed,,0,1,1,1,success,,,,16.039
+C_2_2_63_BU_SMA_09-16_16-02-57_CD_RGB_DF1_M4_M4,C_2_2_63_BU_SMA_09-16_16-02-57,normal,B2,completed,,0,1,1,1,success,,,,15.233
+C_2_2_63_BU_SMA_09-16_16-02-57_CD_RGB_DF1_M4_M4,C_2_2_63_BU_SMA_09-16_16-02-57,normal,B3,completed,,0,1,1,1,success,,,,16.038
+C_2_2_65_BU_SYA_09-16_14-08-57_CD_RGB_DF1_F4_F4,C_2_2_65_BU_SYA_09-16_14-08-57,normal,B0,completed,,0,1,1,1,success,,,,15.276
+C_2_2_65_BU_SYA_09-16_14-08-57_CD_RGB_DF1_F4_F4,C_2_2_65_BU_SYA_09-16_14-08-57,normal,B1,completed,,0,1,1,1,success,,,,16.088
+C_2_2_65_BU_SYA_09-16_14-08-57_CD_RGB_DF1_F4_F4,C_2_2_65_BU_SYA_09-16_14-08-57,normal,B2,completed,,0,1,1,1,success,,,,15.243
+C_2_2_65_BU_SYA_09-16_14-08-57_CD_RGB_DF1_F4_F4,C_2_2_65_BU_SYA_09-16_14-08-57,normal,B3,completed,,0,1,1,1,success,,,,16.008
+C_2_3_57_BU_DYB_10-20_14-16-05_CC_RGB_DF1_M4_M4,C_2_3_57_BU_DYB_10-20_14-16-05,normal,B0,completed,,0,1,1,1,success,,,,15.274
+C_2_3_57_BU_DYB_10-20_14-16-05_CC_RGB_DF1_M4_M4,C_2_3_57_BU_DYB_10-20_14-16-05,normal,B1,completed,,0,1,1,1,success,,,,16.04
+C_2_3_57_BU_DYB_10-20_14-16-05_CC_RGB_DF1_M4_M4,C_2_3_57_BU_DYB_10-20_14-16-05,normal,B2,completed,,0,1,1,1,success,,,,15.235
+C_2_3_57_BU_DYB_10-20_14-16-05_CC_RGB_DF1_M4_M4,C_2_3_57_BU_DYB_10-20_14-16-05,normal,B3,completed,,0,1,1,1,success,,,,16.025
+C_2_4_50_BU_DYB_10-20_15-38-31_CA_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B0,completed,,0,1,1,1,success,,,,15.347
+C_2_4_50_BU_DYB_10-20_15-38-31_CA_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B1,completed,,0,1,1,1,success,,,,15.955
+C_2_4_50_BU_DYB_10-20_15-38-31_CA_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B2,completed,,0,1,1,1,success,,,,15.241
+C_2_4_50_BU_DYB_10-20_15-38-31_CA_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B3,completed,,0,1,1,1,success,,,,16.034
+C_2_4_50_BU_DYB_10-20_15-38-31_CB_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B0,completed,,0,1,1,1,success,,,,15.242
+C_2_4_50_BU_DYB_10-20_15-38-31_CB_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B1,completed,,0,1,1,1,success,,,,15.952
+C_2_4_50_BU_DYB_10-20_15-38-31_CB_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B2,completed,,0,1,1,1,success,,,,15.239
+C_2_4_50_BU_DYB_10-20_15-38-31_CB_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B3,completed,,0,1,1,1,success,,,,16.002
+C_2_4_50_BU_DYB_10-20_15-38-31_CC_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B0,completed,,0,1,1,1,success,,,,15.233
+C_2_4_50_BU_DYB_10-20_15-38-31_CC_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B1,completed,,0,1,1,1,success,,,,16.013
+C_2_4_50_BU_DYB_10-20_15-38-31_CC_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B2,completed,,0,1,1,1,success,,,,15.251
+C_2_4_50_BU_DYB_10-20_15-38-31_CC_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B3,completed,,0,1,1,1,success,,,,16.025
+C_2_4_50_BU_DYB_10-20_15-38-31_CD_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B0,completed,,0,1,1,1,success,,,,15.211
+C_2_4_50_BU_DYB_10-20_15-38-31_CD_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B1,completed,,0,1,1,1,success,,,,15.972
+C_2_4_50_BU_DYB_10-20_15-38-31_CD_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B2,completed,,0,1,1,1,success,,,,15.24
+C_2_4_50_BU_DYB_10-20_15-38-31_CD_RGB_DF1_F4_F4,C_2_4_50_BU_DYB_10-20_15-38-31,normal,B3,completed,,0,1,1,1,success,,,,16.076
+C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B0,completed,,0,1,1,1,success,,,,15.224
+C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B1,completed,,0,1,1,1,success,,,,16.013
+C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B2,completed,,0,1,1,1,success,,,,15.241
+C_2_4_52_BU_DYB_10-20_15-41-32_CA_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B3,completed,,0,1,1,1,success,,,,16.015
+C_2_4_52_BU_DYB_10-20_15-41-32_CB_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B0,completed,,0,1,1,1,success,,,,15.296
+C_2_4_52_BU_DYB_10-20_15-41-32_CB_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B1,completed,,0,1,1,1,success,,,,16.042
+C_2_4_52_BU_DYB_10-20_15-41-32_CB_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B2,completed,,0,1,1,1,success,,,,15.248
+C_2_4_52_BU_DYB_10-20_15-41-32_CB_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B3,completed,,0,1,1,1,success,,,,16.016
+C_2_4_52_BU_DYB_10-20_15-41-32_CC_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B0,completed,,0,1,1,1,success,,,,15.238
+C_2_4_52_BU_DYB_10-20_15-41-32_CC_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B1,completed,,0,1,1,1,success,,,,15.974
+C_2_4_52_BU_DYB_10-20_15-41-32_CC_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B2,completed,,0,1,1,1,success,,,,15.242
+C_2_4_52_BU_DYB_10-20_15-41-32_CC_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B3,completed,,0,1,1,1,success,,,,16.015
+C_2_4_52_BU_DYB_10-20_15-41-32_CD_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B0,completed,,0,1,1,1,success,,,,15.31
+C_2_4_52_BU_DYB_10-20_15-41-32_CD_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B1,completed,,0,1,1,1,success,,,,15.966
+C_2_4_52_BU_DYB_10-20_15-41-32_CD_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B2,completed,,0,1,1,1,success,,,,15.241
+C_2_4_52_BU_DYB_10-20_15-41-32_CD_RGB_DF1_F4_F4,C_2_4_52_BU_DYB_10-20_15-41-32,normal,B3,completed,,0,1,1,1,success,,,,16.001
+C_2_4_55_BU_DYA_08-24_17-30-11_CA_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B0,completed,,0,1,1,1,success,,,,15.214
+C_2_4_55_BU_DYA_08-24_17-30-11_CA_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B1,completed,,0,1,1,1,success,,,,16.018
+C_2_4_55_BU_DYA_08-24_17-30-11_CA_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B2,completed,,0,1,1,1,success,,,,15.238
+C_2_4_55_BU_DYA_08-24_17-30-11_CA_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B3,completed,,0,1,1,1,success,,,,15.998
+C_2_4_55_BU_DYA_08-24_17-30-11_CB_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B0,completed,,0,1,1,1,success,,,,15.304
+C_2_4_55_BU_DYA_08-24_17-30-11_CB_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B1,completed,,0,1,1,1,success,,,,15.973
+C_2_4_55_BU_DYA_08-24_17-30-11_CB_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B2,completed,,0,1,1,1,success,,,,15.25
+C_2_4_55_BU_DYA_08-24_17-30-11_CB_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B3,completed,,0,1,1,1,success,,,,16.012
+C_2_4_55_BU_DYA_08-24_17-30-11_CC_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B0,completed,,0,1,1,1,success,,,,15.241
+C_2_4_55_BU_DYA_08-24_17-30-11_CC_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B1,completed,,0,1,1,1,success,,,,15.968
+C_2_4_55_BU_DYA_08-24_17-30-11_CC_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B2,completed,,0,1,1,1,success,,,,15.278
+C_2_4_55_BU_DYA_08-24_17-30-11_CC_RGB_DF1_F2_M2,C_2_4_55_BU_DYA_08-24_17-30-11,normal,B3,completed,,0,1,1,1,success,,,,16.004
+C_2_5_95_BU_SYB_10-16_18-44-40_CA_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B0,completed,,0,1,1,1,success,,,,15.272
+C_2_5_95_BU_SYB_10-16_18-44-40_CA_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B1,completed,,0,1,1,1,success,,,,15.989
+C_2_5_95_BU_SYB_10-16_18-44-40_CA_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B2,completed,,0,1,1,1,success,,,,15.303
+C_2_5_95_BU_SYB_10-16_18-44-40_CA_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B3,completed,,0,1,1,1,success,,,,16.007
+C_2_5_95_BU_SYB_10-16_18-44-40_CD_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B0,completed,,0,1,1,1,success,,,,15.268
+C_2_5_95_BU_SYB_10-16_18-44-40_CD_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B1,completed,,0,1,1,1,success,,,,15.99
+C_2_5_95_BU_SYB_10-16_18-44-40_CD_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B2,completed,,0,1,1,1,success,,,,15.322
+C_2_5_95_BU_SYB_10-16_18-44-40_CD_RGB_DF1_M4_M4,C_2_5_95_BU_SYB_10-16_18-44-40,normal,B3,completed,,0,1,1,1,success,,,,16.01
+C_2_6_65_BU_SMB_10-15_11-28-21_CA_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B0,completed,,0,1,1,1,success,,,,15.321
+C_2_6_65_BU_SMB_10-15_11-28-21_CA_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B1,completed,,0,1,1,1,success,,,,15.987
+C_2_6_65_BU_SMB_10-15_11-28-21_CA_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B2,completed,,0,1,1,1,success,,,,15.293
+C_2_6_65_BU_SMB_10-15_11-28-21_CA_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B3,completed,,0,1,1,1,success,,,,16.008
+C_2_6_65_BU_SMB_10-15_11-28-21_CB_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B0,completed,,0,1,1,1,success,,,,15.341
+C_2_6_65_BU_SMB_10-15_11-28-21_CB_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B1,completed,,0,1,1,1,success,,,,15.99
+C_2_6_65_BU_SMB_10-15_11-28-21_CB_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B2,completed,,0,1,1,1,success,,,,15.336
+C_2_6_65_BU_SMB_10-15_11-28-21_CB_RGB_DF1_F4_F4,C_2_6_65_BU_SMB_10-15_11-28-21,normal,B3,completed,,0,1,1,1,success,,,,16.108
+C_3_10_34_BU_DYA_08-04_14-52-39_CA_RGB_DF2_F2,C_3_10_34_BU_DYA_08-04_14-52-39,smoking,B0,completed,,0,0,0,0,missed,,,,15.243
+C_3_10_34_BU_DYA_08-04_14-52-39_CA_RGB_DF2_F2,C_3_10_34_BU_DYA_08-04_14-52-39,smoking,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_10_34_BU_DYA_08-04_14-52-39_CA_RGB_DF2_F2,C_3_10_34_BU_DYA_08-04_14-52-39,smoking,B2,completed,,0,0,0,0,missed,,,,15.296
+C_3_10_34_BU_DYA_08-04_14-52-39_CA_RGB_DF2_F2,C_3_10_34_BU_DYA_08-04_14-52-39,smoking,B3,completed,,0,0,0,0,missed,,,,16.051
+C_3_10_36_BU_SMB_09-02_17-04-01_CA_RGB_DF2_F3,C_3_10_36_BU_SMB_09-02_17-04-01,smoking,B0,completed,,0,0,0,0,missed,,,,15.2
+C_3_10_36_BU_SMB_09-02_17-04-01_CA_RGB_DF2_F3,C_3_10_36_BU_SMB_09-02_17-04-01,smoking,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_10_36_BU_SMB_09-02_17-04-01_CA_RGB_DF2_F3,C_3_10_36_BU_SMB_09-02_17-04-01,smoking,B2,completed,,0,0,0,0,missed,,,,15.299
+C_3_10_36_BU_SMB_09-02_17-04-01_CA_RGB_DF2_F3,C_3_10_36_BU_SMB_09-02_17-04-01,smoking,B3,completed,,0,0,0,0,missed,,,,16.046
+C_3_10_37_BU_SMA_09-27_15-04-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B0,completed,,0,0,0,0,missed,,,,30.422
+C_3_10_37_BU_SMA_09-27_15-04-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B1,completed,,0,0,0,0,missed,,,,15.937
+C_3_10_37_BU_SMA_09-27_15-04-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B2,completed,,0,0,0,0,missed,,,,15.299
+C_3_10_37_BU_SMA_09-27_15-04-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B3,completed,,0,0,0,0,missed,,,,16.058
+C_3_10_37_BU_SMA_09-27_15-04-41_CC_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B0,completed,,0,0,0,0,missed,,,,29.251
+C_3_10_37_BU_SMA_09-27_15-04-41_CC_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B1,completed,,0,0,0,0,missed,,,,15.931
+C_3_10_37_BU_SMA_09-27_15-04-41_CC_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B2,completed,,0,0,0,0,missed,,,,15.315
+C_3_10_37_BU_SMA_09-27_15-04-41_CC_RGB_DF2_F3,C_3_10_37_BU_SMA_09-27_15-04-41,smoking,B3,completed,,0,0,0,0,missed,,,,16.148
+C_3_10_37_BU_SMB_09-02_17-05-41_CA_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B0,completed,,0,0,0,0,missed,,,,15.326
+C_3_10_37_BU_SMB_09-02_17-05-41_CA_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B1,completed,,0,0,0,0,missed,,,,15.936
+C_3_10_37_BU_SMB_09-02_17-05-41_CA_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B2,completed,,0,0,0,0,missed,,,,15.313
+C_3_10_37_BU_SMB_09-02_17-05-41_CA_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B3,completed,,0,0,0,0,missed,,,,16.054
+C_3_10_37_BU_SMB_09-02_17-05-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B0,completed,,0,0,0,0,missed,,,,15.238
+C_3_10_37_BU_SMB_09-02_17-05-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B1,completed,,0,0,0,0,missed,,,,15.934
+C_3_10_37_BU_SMB_09-02_17-05-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B2,completed,,0,0,0,0,missed,,,,15.463
+C_3_10_37_BU_SMB_09-02_17-05-41_CB_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B3,completed,,0,0,0,0,missed,,,,16.051
+C_3_10_37_BU_SMB_09-02_17-05-41_CD_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B0,completed,,0,0,0,0,missed,,,,15.196
+C_3_10_37_BU_SMB_09-02_17-05-41_CD_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B1,completed,,0,0,0,0,missed,,,,15.935
+C_3_10_37_BU_SMB_09-02_17-05-41_CD_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B2,completed,,0,0,0,0,missed,,,,15.32
+C_3_10_37_BU_SMB_09-02_17-05-41_CD_RGB_DF2_F3,C_3_10_37_BU_SMB_09-02_17-05-41,smoking,B3,completed,,0,0,0,0,missed,,,,16.058
+C_3_10_37_BU_SYA_10-06_13-45-43_CA_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B0,completed,,0,0,0,0,missed,,,,15.197
+C_3_10_37_BU_SYA_10-06_13-45-43_CA_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B1,completed,,0,0,0,0,missed,,,,15.934
+C_3_10_37_BU_SYA_10-06_13-45-43_CA_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B2,completed,,0,0,0,0,missed,,,,15.297
+C_3_10_37_BU_SYA_10-06_13-45-43_CA_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B3,completed,,0,0,0,0,missed,,,,16.09
+C_3_10_37_BU_SYA_10-06_13-45-43_CD_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B0,completed,,0,0,0,0,missed,,,,15.204
+C_3_10_37_BU_SYA_10-06_13-45-43_CD_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B1,completed,,0,0,0,0,missed,,,,15.928
+C_3_10_37_BU_SYA_10-06_13-45-43_CD_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B2,completed,,0,0,0,0,missed,,,,15.294
+C_3_10_37_BU_SYA_10-06_13-45-43_CD_RGB_DF2_F3,C_3_10_37_BU_SYA_10-06_13-45-43,smoking,B3,completed,,0,0,0,0,missed,,,,16.052
+C_3_10_38_BU_DYA_08-04_14-46-22_CA_RGB_DF2_F2,C_3_10_38_BU_DYA_08-04_14-46-22,smoking,B0,completed,,0,0,0,0,missed,,,,15.287
+C_3_10_38_BU_DYA_08-04_14-46-22_CA_RGB_DF2_F2,C_3_10_38_BU_DYA_08-04_14-46-22,smoking,B1,completed,,0,0,0,0,missed,,,,15.933
+C_3_10_38_BU_DYA_08-04_14-46-22_CA_RGB_DF2_F2,C_3_10_38_BU_DYA_08-04_14-46-22,smoking,B2,completed,,0,0,0,0,missed,,,,15.296
+C_3_10_38_BU_DYA_08-04_14-46-22_CA_RGB_DF2_F2,C_3_10_38_BU_DYA_08-04_14-46-22,smoking,B3,completed,,0,0,0,0,missed,,,,16.061
+C_3_10_38_BU_SMA_09-27_14-35-50_CB_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B0,completed,,0,0,0,0,missed,,,,15.239
+C_3_10_38_BU_SMA_09-27_14-35-50_CB_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B1,completed,,0,0,0,0,missed,,,,15.927
+C_3_10_38_BU_SMA_09-27_14-35-50_CB_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B2,completed,smoking,1,1,1,1,success,,여성 한 명이 매장 내에서 담배를 피우는 행동이 관찰됨,,17.492
+C_3_10_38_BU_SMA_09-27_14-35-50_CB_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B3,completed,,0,0,0,0,missed,,,,16.04
+C_3_10_38_BU_SMA_09-27_14-35-50_CC_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B0,completed,,0,0,0,0,missed,,,,15.236
+C_3_10_38_BU_SMA_09-27_14-35-50_CC_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_10_38_BU_SMA_09-27_14-35-50_CC_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B2,completed,,0,0,0,0,missed,,,,15.302
+C_3_10_38_BU_SMA_09-27_14-35-50_CC_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B3,completed,,0,0,0,0,missed,,,,16.041
+C_3_10_38_BU_SMA_09-27_14-35-50_CD_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B0,completed,,0,0,0,0,missed,,,,15.207
+C_3_10_38_BU_SMA_09-27_14-35-50_CD_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B1,completed,,0,0,0,0,missed,,,,15.93
+C_3_10_38_BU_SMA_09-27_14-35-50_CD_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B2,completed,,0,0,0,0,missed,,,,15.296
+C_3_10_38_BU_SMA_09-27_14-35-50_CD_RGB_DF2_F3,C_3_10_38_BU_SMA_09-27_14-35-50,smoking,B3,completed,,0,0,0,0,missed,,,,16.172
+C_3_10_38_BU_SYA_10-06_13-56-00_CA_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B0,completed,,0,0,0,0,missed,,,,15.217
+C_3_10_38_BU_SYA_10-06_13-56-00_CA_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_10_38_BU_SYA_10-06_13-56-00_CA_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B2,completed,,0,0,0,0,missed,,,,15.304
+C_3_10_38_BU_SYA_10-06_13-56-00_CA_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B3,completed,,0,0,0,0,missed,,,,16.081
+C_3_10_38_BU_SYA_10-06_13-56-00_CB_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B0,completed,smoking,1,1,1,1,success,,여성이 매장 내에서 담배를 피우는 행동이 관찰됨,,18.53
+C_3_10_38_BU_SYA_10-06_13-56-00_CB_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_10_38_BU_SYA_10-06_13-56-00_CB_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B2,completed,smoking,1,1,1,1,success,,여성이 매장 내에서 담배를 피우는 행동이 관찰됨,,17.438
+C_3_10_38_BU_SYA_10-06_13-56-00_CB_RGB_DF2_F3,C_3_10_38_BU_SYA_10-06_13-56-00,smoking,B3,completed,,0,0,0,0,missed,,,,16.056
+C_3_11_34_BU_DYA_08-10_16-33-10_CB_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B0,completed,,0,0,0,0,missed,,,,15.23
+C_3_11_34_BU_DYA_08-10_16-33-10_CB_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_11_34_BU_DYA_08-10_16-33-10_CB_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B2,completed,,0,0,0,0,missed,,,,15.3
+C_3_11_34_BU_DYA_08-10_16-33-10_CB_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B3,completed,,0,0,0,0,missed,,,,16.055
+C_3_11_34_BU_DYA_08-10_16-33-10_CC_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B0,completed,,0,0,0,0,missed,,,,15.239
+C_3_11_34_BU_DYA_08-10_16-33-10_CC_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B1,completed,,0,0,0,0,missed,,,,15.937
+C_3_11_34_BU_DYA_08-10_16-33-10_CC_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B2,completed,,0,0,0,0,missed,,,,15.303
+C_3_11_34_BU_DYA_08-10_16-33-10_CC_RGB_DF2_M2_F2,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment,B3,completed,,0,0,0,0,missed,,,,16.04
+C_3_11_34_BU_SMA_09-05_15-28-52_CA_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B0,completed,,0,0,0,0,missed,,,,15.236
+C_3_11_34_BU_SMA_09-05_15-28-52_CA_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B1,completed,,0,0,0,0,missed,,,,15.93
+C_3_11_34_BU_SMA_09-05_15-28-52_CA_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B2,completed,,0,0,0,0,missed,,,,15.294
+C_3_11_34_BU_SMA_09-05_15-28-52_CA_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B3,completed,,0,0,0,0,missed,,,,16.075
+C_3_11_34_BU_SMA_09-05_15-28-52_CB_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B0,completed,,0,0,0,0,missed,,,,15.233
+C_3_11_34_BU_SMA_09-05_15-28-52_CB_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B1,completed,,0,0,0,0,missed,,,,15.929
+C_3_11_34_BU_SMA_09-05_15-28-52_CB_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B2,completed,,0,0,0,0,missed,,,,15.331
+C_3_11_34_BU_SMA_09-05_15-28-52_CB_RGB_DF2_M4_F4,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment,B3,completed,,0,0,0,0,missed,,,,16.124
+C_3_11_36_BU_DYA_08-10_16-42-26_CB_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B0,completed,,0,0,0,0,missed,,,,15.235
+C_3_11_36_BU_DYA_08-10_16-42-26_CB_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B1,completed,,0,0,0,0,missed,,,,15.937
+C_3_11_36_BU_DYA_08-10_16-42-26_CB_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B2,completed,,0,0,0,0,missed,,,,15.329
+C_3_11_36_BU_DYA_08-10_16-42-26_CB_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B3,completed,,0,0,0,0,missed,,,,16.106
+C_3_11_36_BU_DYA_08-10_16-42-26_CC_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B0,completed,,0,0,0,0,missed,,,,15.226
+C_3_11_36_BU_DYA_08-10_16-42-26_CC_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B1,completed,,0,0,0,0,missed,,,,15.935
+C_3_11_36_BU_DYA_08-10_16-42-26_CC_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B2,completed,,0,0,0,0,missed,,,,15.306
+C_3_11_36_BU_DYA_08-10_16-42-26_CC_RGB_DF2_M2_F2,C_3_11_36_BU_DYA_08-10_16-42-26,abandonment,B3,completed,,0,0,0,0,missed,,,,16.11
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B0,completed,,0,0,0,0,missed,,,,15.238
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B1,completed,,0,0,0,0,missed,,,,15.927
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B2,completed,,0,0,0,0,missed,,,,15.305
+C_3_11_36_BU_SMC_10-14_10-24-36_CA_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B3,completed,,0,0,0,0,missed,,,,16.091
+C_3_11_36_BU_SMC_10-14_10-24-36_CC_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B0,completed,,0,0,0,0,missed,,,,15.219
+C_3_11_36_BU_SMC_10-14_10-24-36_CC_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B1,completed,,0,0,0,0,missed,,,,15.933
+C_3_11_36_BU_SMC_10-14_10-24-36_CC_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B2,completed,,0,0,0,0,missed,,,,15.328
+C_3_11_36_BU_SMC_10-14_10-24-36_CC_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B3,completed,,0,0,0,0,missed,,,,16.047
+C_3_11_36_BU_SMC_10-14_10-24-36_CD_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B0,completed,,0,0,0,0,missed,,,,15.229
+C_3_11_36_BU_SMC_10-14_10-24-36_CD_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_11_36_BU_SMC_10-14_10-24-36_CD_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B2,completed,,0,0,0,0,missed,,,,15.331
+C_3_11_36_BU_SMC_10-14_10-24-36_CD_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B3,completed,abandonment,2,1,1,1,success,,남성이 가방을 바닥에 놓고 나감 | 여성이 가방을 바닥에 놓고 나감,,20.315
+C_3_11_36_BU_SMC_10-14_10-24-36_CE_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B0,completed,,0,0,0,0,missed,,,,15.246
+C_3_11_36_BU_SMC_10-14_10-24-36_CE_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B1,completed,,0,0,0,0,missed,,,,15.938
+C_3_11_36_BU_SMC_10-14_10-24-36_CE_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B2,completed,,0,0,0,0,missed,,,,15.303
+C_3_11_36_BU_SMC_10-14_10-24-36_CE_RGB_DF2_M2_F2,C_3_11_36_BU_SMC_10-14_10-24-36,abandonment,B3,completed,,0,0,0,0,missed,,,,16.03
+C_3_11_38_BU_SMC_10-14_15-22-40_CA_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B0,completed,,0,0,0,0,missed,,,,15.229
+C_3_11_38_BU_SMC_10-14_15-22-40_CA_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B1,completed,,0,0,0,0,missed,,,,15.935
+C_3_11_38_BU_SMC_10-14_15-22-40_CA_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B2,completed,,0,0,0,0,missed,,,,15.295
+C_3_11_38_BU_SMC_10-14_15-22-40_CA_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B3,completed,,0,0,0,0,missed,,,,16.024
+C_3_11_38_BU_SMC_10-14_15-22-40_CB_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B0,completed,,0,0,0,0,missed,,,,15.232
+C_3_11_38_BU_SMC_10-14_15-22-40_CB_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B1,completed,,0,0,0,0,missed,,,,15.927
+C_3_11_38_BU_SMC_10-14_15-22-40_CB_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B2,completed,,0,0,0,0,missed,,,,15.302
+C_3_11_38_BU_SMC_10-14_15-22-40_CB_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B3,completed,,0,0,0,0,missed,,,,16.019
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B0,completed,,0,0,0,0,missed,,,,15.227
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B1,completed,,0,0,0,0,missed,,,,15.94
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B2,completed,,0,0,0,0,missed,,,,15.303
+C_3_11_38_BU_SMC_10-14_15-22-40_CC_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B3,completed,,0,0,0,0,missed,,,,16.023
+C_3_11_38_BU_SMC_10-14_15-22-40_CD_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B0,completed,,0,0,0,0,missed,,,,15.231
+C_3_11_38_BU_SMC_10-14_15-22-40_CD_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_11_38_BU_SMC_10-14_15-22-40_CD_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B2,completed,,0,0,0,0,missed,,,,15.297
+C_3_11_38_BU_SMC_10-14_15-22-40_CD_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B3,completed,,0,0,0,0,missed,,,,16.012
+C_3_11_38_BU_SMC_10-14_15-22-40_CE_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B0,completed,,0,0,0,0,missed,,,,15.226
+C_3_11_38_BU_SMC_10-14_15-22-40_CE_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B1,completed,,0,0,0,0,missed,,,,15.93
+C_3_11_38_BU_SMC_10-14_15-22-40_CE_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B2,completed,,0,0,0,0,missed,,,,15.302
+C_3_11_38_BU_SMC_10-14_15-22-40_CE_RGB_DF2_F3_M3,C_3_11_38_BU_SMC_10-14_15-22-40,abandonment,B3,completed,,0,0,0,0,missed,,,,16.02
+C_3_12_42_BU_DYA_07-29_15-23-55_CD_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B0,completed,,0,0,0,0,missed,,,,15.212
+C_3_12_42_BU_DYA_07-29_15-23-55_CD_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B1,completed,,0,0,0,0,missed,,,,15.938
+C_3_12_42_BU_DYA_07-29_15-23-55_CD_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B2,completed,,0,0,0,0,missed,,,,15.302
+C_3_12_42_BU_DYA_07-29_15-23-55_CD_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B3,completed,,0,0,0,0,missed,,,,16.02
+C_3_12_42_BU_DYA_07-29_15-23-55_CE_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B0,completed,,0,0,0,0,missed,,,,15.211
+C_3_12_42_BU_DYA_07-29_15-23-55_CE_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_42_BU_DYA_07-29_15-23-55_CE_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B2,completed,,0,0,0,0,missed,,,,15.297
+C_3_12_42_BU_DYA_07-29_15-23-55_CE_RGB_DF2_F2,C_3_12_42_BU_DYA_07-29_15-23-55,theft,B3,completed,,0,0,0,0,missed,,,,16.026
+C_3_12_43_BU_SMC_10-14_12-17-14_CC_RGB_DF2_F2,C_3_12_43_BU_SMC_10-14_12-17-14,theft,B0,completed,,0,0,0,0,missed,,,,15.213
+C_3_12_43_BU_SMC_10-14_12-17-14_CC_RGB_DF2_F2,C_3_12_43_BU_SMC_10-14_12-17-14,theft,B1,completed,,0,0,0,0,missed,,,,15.935
+C_3_12_43_BU_SMC_10-14_12-17-14_CC_RGB_DF2_F2,C_3_12_43_BU_SMC_10-14_12-17-14,theft,B2,completed,,0,0,0,0,missed,,,,15.303
+C_3_12_43_BU_SMC_10-14_12-17-14_CC_RGB_DF2_F2,C_3_12_43_BU_SMC_10-14_12-17-14,theft,B3,completed,,0,0,0,0,missed,,,,16.024
+C_3_12_44_BU_SMC_10-14_12-19-55_CA_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B0,completed,,0,0,0,0,missed,,,,15.222
+C_3_12_44_BU_SMC_10-14_12-19-55_CA_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_44_BU_SMC_10-14_12-19-55_CA_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B2,completed,,0,0,0,0,missed,,,,15.293
+C_3_12_44_BU_SMC_10-14_12-19-55_CA_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B3,completed,,0,0,0,0,missed,,,,16.022
+C_3_12_44_BU_SMC_10-14_12-19-55_CB_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B0,completed,,0,0,0,0,missed,,,,15.218
+C_3_12_44_BU_SMC_10-14_12-19-55_CB_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B1,completed,,0,0,0,0,missed,,,,15.933
+C_3_12_44_BU_SMC_10-14_12-19-55_CB_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B2,completed,,0,0,0,0,missed,,,,15.312
+C_3_12_44_BU_SMC_10-14_12-19-55_CB_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B3,completed,,0,0,0,0,missed,,,,16.011
+C_3_12_44_BU_SMC_10-14_12-19-55_CC_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B0,completed,,0,0,0,0,missed,,,,15.22
+C_3_12_44_BU_SMC_10-14_12-19-55_CC_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B1,completed,,0,0,0,0,missed,,,,15.936
+C_3_12_44_BU_SMC_10-14_12-19-55_CC_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B2,completed,,0,0,0,0,missed,,,,15.294
+C_3_12_44_BU_SMC_10-14_12-19-55_CC_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B3,completed,,0,0,0,0,missed,,,,16.034
+C_3_12_44_BU_SMC_10-14_12-19-55_CD_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B0,completed,,0,0,0,0,missed,,,,15.253
+C_3_12_44_BU_SMC_10-14_12-19-55_CD_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_44_BU_SMC_10-14_12-19-55_CD_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B2,completed,,0,0,0,0,missed,,,,15.297
+C_3_12_44_BU_SMC_10-14_12-19-55_CD_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B3,completed,,0,0,0,0,missed,,,,16.015
+C_3_12_44_BU_SMC_10-14_12-19-55_CE_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B0,completed,,0,0,0,0,missed,,,,15.233
+C_3_12_44_BU_SMC_10-14_12-19-55_CE_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B1,completed,,0,0,0,0,missed,,,,15.93
+C_3_12_44_BU_SMC_10-14_12-19-55_CE_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B2,completed,,0,0,0,0,missed,,,,15.3
+C_3_12_44_BU_SMC_10-14_12-19-55_CE_RGB_DF2_F2,C_3_12_44_BU_SMC_10-14_12-19-55,theft,B3,completed,,0,0,0,0,missed,,,,16.019
+C_3_12_45_BU_SMC_10-14_16-07-18_CA_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B0,completed,,0,0,0,0,missed,,,,15.244
+C_3_12_45_BU_SMC_10-14_16-07-18_CA_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B1,completed,,0,0,0,0,missed,,,,15.93
+C_3_12_45_BU_SMC_10-14_16-07-18_CA_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B2,completed,,0,0,0,0,missed,,,,15.298
+C_3_12_45_BU_SMC_10-14_16-07-18_CA_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B3,completed,,0,0,0,0,missed,,,,16.024
+C_3_12_45_BU_SMC_10-14_16-07-18_CC_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B0,completed,,0,0,0,0,missed,,,,15.24
+C_3_12_45_BU_SMC_10-14_16-07-18_CC_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B1,completed,,0,0,0,0,missed,,,,15.942
+C_3_12_45_BU_SMC_10-14_16-07-18_CC_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B2,completed,,0,0,0,0,missed,,,,15.292
+C_3_12_45_BU_SMC_10-14_16-07-18_CC_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B3,completed,,0,0,0,0,missed,,,,16.017
+C_3_12_45_BU_SMC_10-14_16-07-18_CD_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B0,completed,,0,0,0,0,missed,,,,15.242
+C_3_12_45_BU_SMC_10-14_16-07-18_CD_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B1,completed,,0,0,0,0,missed,,,,15.935
+C_3_12_45_BU_SMC_10-14_16-07-18_CD_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B2,completed,,0,0,0,0,missed,,,,15.292
+C_3_12_45_BU_SMC_10-14_16-07-18_CD_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B3,completed,,0,0,0,0,missed,,,,16.022
+C_3_12_45_BU_SMC_10-14_16-07-18_CE_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B0,completed,,0,0,0,0,missed,,,,15.234
+C_3_12_45_BU_SMC_10-14_16-07-18_CE_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_45_BU_SMC_10-14_16-07-18_CE_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B2,completed,,0,0,0,0,missed,,,,15.3
+C_3_12_45_BU_SMC_10-14_16-07-18_CE_RGB_DF2_M3,C_3_12_45_BU_SMC_10-14_16-07-18,theft,B3,completed,,0,0,0,0,missed,,,,16.015
+C_3_12_47_BU_SMC_10-14_16-15-55_CA_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B0,completed,,0,0,0,0,missed,,,,15.289
+C_3_12_47_BU_SMC_10-14_16-15-55_CA_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_47_BU_SMC_10-14_16-15-55_CA_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B2,completed,,0,0,0,0,missed,,,,15.293
+C_3_12_47_BU_SMC_10-14_16-15-55_CA_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B3,completed,,0,0,0,0,missed,,,,16.018
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B0,completed,,0,0,0,0,missed,,,,15.244
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B1,completed,,0,0,0,0,missed,,,,15.923
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B2,completed,,0,0,0,0,missed,,,,15.294
+C_3_12_47_BU_SMC_10-14_16-15-55_CC_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B3,completed,,0,0,0,0,missed,,,,16.018
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B0,completed,,0,0,0,0,missed,,,,15.282
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B1,completed,,0,0,0,0,missed,,,,15.932
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B2,completed,,0,0,0,0,missed,,,,15.302
+C_3_12_47_BU_SMC_10-14_16-15-55_CE_RGB_DF2_M3,C_3_12_47_BU_SMC_10-14_16-15-55,theft,B3,completed,,0,0,0,0,missed,,,,16.024
+C_3_8_55_BU_DYB_10-17_14-19-01_CA_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B0,completed,theft,1,1,0,0,wrong_class,,사람이 매장 내 상품을 훔치는 행동이 관찰됨,,18.832
+C_3_8_55_BU_DYB_10-17_14-19-01_CA_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B1,completed,,0,0,0,0,missed,,,,15.94
+C_3_8_55_BU_DYB_10-17_14-19-01_CA_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B2,completed,theft,1,1,0,0,wrong_class,,사람이 매장 내 물품을 절도하는 행동이 관찰됨,,18.018
+C_3_8_55_BU_DYB_10-17_14-19-01_CA_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B3,completed,damage,2,1,1,1,success,,사람이 제품을 바닥에 떨어뜨리는 장면이 관찰됨 | 사람이 제품을 바닥에 떨어뜨리는 장면이 관찰됨,,20.135
+C_3_8_55_BU_DYB_10-17_14-19-01_CC_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B0,completed,damage,1,1,1,1,success,,사람이 매장 내 제품을 떨어뜨려 피해를 입히는 행동이 관찰됨,,18.373
+C_3_8_55_BU_DYB_10-17_14-19-01_CC_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B1,validation_failed,theft,1,1,0,0,validation_failed,events[0]: claims[0] 존재하지 않는 frame_id: f_0005,"고객이 상품을 집어 던져 바닥에 떨어뜨리고, 이후 여러 상품을 손에 쥐고 이동하며 떨어진 상품을 무시한 채 떠나가는 장면 관찰됨",,20.401
+C_3_8_55_BU_DYB_10-17_14-19-01_CC_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B2,completed,damage,1,1,1,1,success,,남성이 매장 내에서 상품을 떨어뜨리거나 파손하는 행동이 관찰됨,,18.372
+C_3_8_55_BU_DYB_10-17_14-19-01_CC_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B3,completed,theft,1,1,0,0,wrong_class,,"사람이 상품을 집어 들고, 그 후 상품이 바닥에 떨어지며, 이후 그 물건을 들고 떠나가는 장면이 관찰됨",,18.777
+C_3_8_55_BU_DYB_10-17_14-19-01_CD_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B0,completed,damage,1,1,1,1,success,,"사람이 매장 내 물품을 던지는 행동을 통해 피해를 입혔으며, 물품이 바닥에 떨어져 손상된 것으로 보임",,18.927
+C_3_8_55_BU_DYB_10-17_14-19-01_CD_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B1,completed,theft,1,1,0,0,wrong_class,,"사람이 상품을 집어 던지며, 이후 상품들이 바닥에 떨어짐",,19.434
+C_3_8_55_BU_DYB_10-17_14-19-01_CD_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장 내 제품을 바닥에 떨어뜨리는 행동이 관찰됨,,17.914
+C_3_8_55_BU_DYB_10-17_14-19-01_CD_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B3,completed,,0,0,0,0,missed,,,,16.017
+C_3_8_55_BU_DYB_10-17_14-19-01_CE_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B0,completed,theft,1,1,0,0,wrong_class,,사람이 매장 내 상품을 훔치는 행동이 관찰됨,,17.989
+C_3_8_55_BU_DYB_10-17_14-19-01_CE_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B1,completed,,0,0,0,0,missed,,,,15.933
+C_3_8_55_BU_DYB_10-17_14-19-01_CE_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장 내 제품을 바닥에 떨어뜨리는 행동이 관찰됨,,18.251
+C_3_8_55_BU_DYB_10-17_14-19-01_CE_RGB_DF2_M3,C_3_8_55_BU_DYB_10-17_14-19-01,damage,B3,completed,,0,0,0,0,missed,,,,16.02
+C_3_8_56_BU_DYB_10-17_13-16-04_CA_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B0,completed,,0,0,0,0,missed,,,,15.207
+C_3_8_56_BU_DYB_10-17_13-16-04_CA_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B1,completed,,0,0,0,0,missed,,,,15.938
+C_3_8_56_BU_DYB_10-17_13-16-04_CA_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B2,completed,damage,1,1,1,1,success,,"사람이 매장 바닥에 물건을 떨어뜨리고, 그 물건을 치는 행동이 관찰됨",,18.688
+C_3_8_56_BU_DYB_10-17_13-16-04_CA_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B3,completed,,0,0,0,0,missed,,,,16.016
+C_3_8_56_BU_DYB_10-17_13-16-04_CB_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B0,completed,damage,1,1,1,1,success,,사람이 매장 바닥에 물건을 떨어뜨리거나 파손하는 행동이 관찰됨,,17.502
+C_3_8_56_BU_DYB_10-17_13-16-04_CB_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B1,completed,,0,0,0,0,missed,,,,15.942
+C_3_8_56_BU_DYB_10-17_13-16-04_CB_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B2,completed,,0,0,0,0,missed,,,,15.326
+C_3_8_56_BU_DYB_10-17_13-16-04_CB_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B3,completed,,0,0,0,0,missed,,,,16.071
+C_3_8_56_BU_DYB_10-17_13-16-04_CC_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B0,completed,damage,1,1,1,1,success,,"사람이 매장 바닥에 물건을 떨어뜨리고, 그 물건들을 치는 행동이 관찰됨",,17.691
+C_3_8_56_BU_DYB_10-17_13-16-04_CC_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B1,completed,,0,0,0,0,missed,,,,15.945
+C_3_8_56_BU_DYB_10-17_13-16-04_CC_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B2,completed,,0,0,0,0,missed,,,,15.299
+C_3_8_56_BU_DYB_10-17_13-16-04_CC_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B3,completed,,0,0,0,0,missed,,,,16.05
+C_3_8_56_BU_DYB_10-17_13-16-04_CD_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B0,completed,damage,1,1,1,1,success,,사람이 매장 내 물건을 떨어뜨리거나 파손하는 행동이 관찰됨,,18.033
+C_3_8_56_BU_DYB_10-17_13-16-04_CD_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B1,completed,,0,0,0,0,missed,,,,15.943
+C_3_8_56_BU_DYB_10-17_13-16-04_CD_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장 내 물건을 던져 파손하는 행동이 관찰됨,,18.207
+C_3_8_56_BU_DYB_10-17_13-16-04_CD_RGB_DF2_M3,C_3_8_56_BU_DYB_10-17_13-16-04,damage,B3,completed,,0,0,0,0,missed,,,,16.14
+C_3_8_57_BU_DYB_10-17_13-18-24_CA_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B0,completed,damage,1,1,1,1,success,,"매장 내 상품이 바닥에 떨어져 있으며, 한 사람이 상품을 무단으로 가져가는 듯한 행동을 보임",,18.247
+C_3_8_57_BU_DYB_10-17_13-18-24_CA_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B1,completed,,0,0,0,0,missed,,,,15.953
+C_3_8_57_BU_DYB_10-17_13-18-24_CA_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장 내 물건을 던지거나 부딪히는 등 파손 행동을 함,,19.17
+C_3_8_57_BU_DYB_10-17_13-18-24_CA_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B3,completed,damage,1,1,1,1,success,,사람이 상품을 바닥에 떨어뜨리는 행동이 관찰됨,,18.304
+C_3_8_57_BU_DYB_10-17_13-18-24_CB_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B0,completed,damage,1,1,1,1,success,,"매장 바닥에 여러 개의 물건이 떨어져 있으며, 한 사람이 이 물건들을 정리하려는 행동을 보임",,19.736
+C_3_8_57_BU_DYB_10-17_13-18-24_CB_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B1,completed,,0,0,0,0,missed,,,,16.028
+C_3_8_57_BU_DYB_10-17_13-18-24_CB_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B2,completed,damage,1,1,1,1,success,,매장 내 물품이 바닥에 떨어져 손상된 상태로 관찰됨,,17.781
+C_3_8_57_BU_DYB_10-17_13-18-24_CB_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B3,completed,,0,0,0,0,missed,,,,16.052
+C_3_8_57_BU_DYB_10-17_13-18-24_CD_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B0,completed,damage,1,1,1,1,success,,"매장 내 여러 물건이 바닥에 떨어져 있으며, 한 사람이 이 물건들을 무언가로 떨어뜨리는 행동을 보임",,18.919
+C_3_8_57_BU_DYB_10-17_13-18-24_CD_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B1,completed,,0,0,0,0,missed,,,,15.95
+C_3_8_57_BU_DYB_10-17_13-18-24_CD_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장 내 선반의 물건을 떨어뜨리거나 파괴하는 행동이 관찰됨,,17.868
+C_3_8_57_BU_DYB_10-17_13-18-24_CD_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B3,completed,damage,1,1,1,1,success,,사람이 상품 쇼케이스에서 물건을 떨어뜨리며 파손 또는 손상의 위험이 있는 행동을 보임,,20.021
+C_3_8_57_BU_DYB_10-17_13-18-24_CE_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B0,completed,damage,1,1,1,1,success,,"사람이 매장의 선반에서 물건을 떨어뜨리거나 부수는 행동을 하며, 바닥에 물건이 산재해 있는 장면이 관찰됨",,18.206
+C_3_8_57_BU_DYB_10-17_13-18-24_CE_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B1,completed,damage,1,1,1,1,success,,사람이 상품 선반에서 물건을 떨어뜨리는 장면이 관찰됨,,18.08
+C_3_8_57_BU_DYB_10-17_13-18-24_CE_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B2,completed,damage,1,1,1,1,success,,사람이 매장의 상품을 떨어뜨리거나 손상시키는 행동이 관찰됨,,17.956
+C_3_8_57_BU_DYB_10-17_13-18-24_CE_RGB_DF2_M3,C_3_8_57_BU_DYB_10-17_13-18-24,damage,B3,completed,damage,1,1,1,1,success,,남성이 선반에 진열된 상품을 떨어뜨리며 파손하는 장면이 관찰됨,,18.491
+C_3_8_59_BU_SMC_10-13_16-36-18_CC_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B0,completed,damage,1,1,1,1,success,,남성이 테이블 위 물건을 떨어뜨리며 바닥에 떨어뜨리는 행동이 관찰됨,,17.588
+C_3_8_59_BU_SMC_10-13_16-36-18_CC_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B1,completed,,0,0,0,0,missed,,,,15.965
+C_3_8_59_BU_SMC_10-13_16-36-18_CC_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B2,completed,damage,1,1,1,1,success,,사람이 테이블 위의 물체를 떨어뜨리며 손상이 발생한 것으로 보임,,18.373
+C_3_8_59_BU_SMC_10-13_16-36-18_CC_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B3,completed,,0,0,0,0,missed,,,,16.041
+C_3_8_59_BU_SMC_10-13_16-36-18_CD_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B0,completed,damage,1,1,1,1,success,,사람이 테이블 위의 물체를 잡아 올리다가 떨어뜨리는 행동이 관찰됨,,17.492
+C_3_8_59_BU_SMC_10-13_16-36-18_CD_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B1,completed,,0,0,0,0,missed,,,,16.008
+C_3_8_59_BU_SMC_10-13_16-36-18_CD_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B2,completed,damage,1,1,1,1,success,,사람이 테이블 위의 물체를 떨어뜨리며 손상이 발생한 것으로 보임,,17.787
+C_3_8_59_BU_SMC_10-13_16-36-18_CD_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B3,completed,,0,0,0,0,missed,,,,16.031
+C_3_8_59_BU_SMC_10-13_16-36-18_CE_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B0,completed,,0,0,0,0,missed,,,,15.205
+C_3_8_59_BU_SMC_10-13_16-36-18_CE_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B1,completed,,0,0,0,0,missed,,,,15.997
+C_3_8_59_BU_SMC_10-13_16-36-18_CE_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B2,completed,damage,1,1,1,1,success,,"사람이 테이블 위의 물건을 조작하며, 물건이 떨어져 바닥에 떨어지는 사건이 관찰됨",,18.01
+C_3_8_59_BU_SMC_10-13_16-36-18_CE_RGB_DF2_M4,C_3_8_59_BU_SMC_10-13_16-36-18,damage,B3,completed,,0,0,0,0,missed,,,,16.048

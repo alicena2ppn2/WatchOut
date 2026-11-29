@@ -1,9 +1,10 @@
 from pathlib import Path
 from collections import Counter
 import csv
+import os
 import unicodedata
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 
 CATEGORIES = ["theft", "damage", "smoking", "dumping"]
 
