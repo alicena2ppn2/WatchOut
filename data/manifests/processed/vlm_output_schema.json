@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "analysis_status": {
+      "type": "string",
+      "enum": [
+        "events_detected",
+        "no_event_detected",
+        "uncertain"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "theft_suspected",
+              "property_damage",
+              "smoking",
+              "abandonment",
+              "other"
+            ]
+          },
+          "start_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp_sec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "observation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "timestamp_sec",
+                "observation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "needs_review": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "event_type",
+          "start_sec",
+          "end_sec",
+          "description",
+          "evidence",
+          "needs_review"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "analysis_status",
+    "summary",
+    "events"
+  ],
+  "additionalProperties": false
+}

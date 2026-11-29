@@ -1,0 +1,28 @@
+{
+  "owner": "soobin",
+  "seed": 20261126,
+  "trials": 8,
+  "balance_score": 10.623271889400922,
+  "total": 750,
+  "dev": 500,
+  "test": 250,
+  "total_event_groups": 317,
+  "cross_owner_event_groups": 16,
+  "group_leakage": 0,
+  "class_distribution": {
+    "dev": {
+      "normal": 189,
+      "smoking": 71,
+      "abandonment": 87,
+      "theft": 76,
+      "damage": 77
+    },
+    "test": {
+      "normal": 111,
+      "smoking": 41,
+      "abandonment": 25,
+      "theft": 37,
+      "damage": 36
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "video_id": "C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "\n당신은 무인점포 CCTV 영상을 분석하는 AI입니다.\n\n제공된 프레임을 시간순으로 분석하고,\n관찰 가능한 이상행동을 식별하세요.\n\n[분석 대상]\n- theft_suspected: 절도 의심\n- property_damage: 기물파손\n- smoking: 흡연\n- abandonment: 물체 유기\n- other: 기타\n\n[분석 규칙]\n1. 실제 영상에서 관찰되는 내용만 설명하세요.\n2. 관찰되지 않은 행동을 추측하지 마세요.\n3. 상품을 집거나 가방에 넣는 행동만으로 절도를 확정하지 마세요.\n4. 행동 시작·종료 시간은 제공된 타임스탬프를 기준으로 추정하세요.\n5. 시간이 불확실하면 null을 반환하세요.\n6. 판단 근거를 구체적으로 작성하세요.\n7. 추가 확인이 필요하면 needs_review를 true로 설정하세요.\n8. 이상행동이 관찰되지 않으면 events를 빈 배열로 반환하세요.\n9. 판단이 어려운 경우 analysis_status를 uncertain으로 설정하세요.\n10. JSON 형식으로만 응답하세요.\n\n[출력 규칙]\n- analysis_status: events_detected / no_event_detected / uncertain\n- summary: 영상 전체 상황 설명\n- events: 이상행동 목록\n- event_type: 행동 유형\n- start_sec: 시작 시간\n- end_sec: 종료 시간\n- description: 행동 설명\n- evidence: 관찰 근거\n- needs_review: 추가 검토 필요 여부\n\nevents가 비어 있으면 analysis_status는\nno_event_detected 또는 uncertain으로 설정하세요.\n"
+        },
+        {
+          "type": "text",
+          "text": "프레임 1: 0.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0000.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 2: 4.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0012.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 3: 8.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0024.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 4: 12.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0036.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 5: 16.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0048.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 6: 20.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0060.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 7: 24.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0072.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 8: 28.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0084.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 9: 31.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0093.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 10: 35.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0105.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 11: 39.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0117.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 12: 43.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0129.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 13: 47.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0141.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 14: 51.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0153.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 15: 55.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0165.jpg"
+        },
+        {
+          "type": "text",
+          "text": "프레임 16: 59.000초"
+        },
+        {
+          "type": "image",
+          "image": "file://dataset/processed/frames/damage/C_3_8_57_BU_DYA_08-23_15-06-11_CF_RGB_DF2_M3/frame_0177.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿video_id,gt_class,event_group,reason,B0,B1,B2,B3,frame_contains_action,failure_cause,review_notes
+C_3_12_42_BU_DYA_07-29_15-23-55_CD_RGB_DF2_F2,theft,C_3_12_42_BU_DYA_07-29_15-23-55,theft_common_failure,,,,,,,
+C_3_12_42_BU_DYA_07-29_15-23-55_CE_RGB_DF2_F2,theft,C_3_12_42_BU_DYA_07-29_15-23-55,theft_common_failure,,,,,,,
+C_3_12_43_BU_SMC_10-14_12-17-14_CC_RGB_DF2_F2,theft,C_3_12_43_BU_SMC_10-14_12-17-14,theft_common_failure,,,,,,,
+C_3_12_44_BU_SMC_10-14_12-19-55_CA_RGB_DF2_F2,theft,C_3_12_44_BU_SMC_10-14_12-19-55,theft_common_failure,,,,,,,
+C_3_11_34_BU_DYA_08-10_16-33-10_CB_RGB_DF2_M2_F2,abandonment,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment_common_failure,,,,,,,
+C_3_11_34_BU_DYA_08-10_16-33-10_CC_RGB_DF2_M2_F2,abandonment,C_3_11_34_BU_DYA_08-10_16-33-10,abandonment_common_failure,,,,,,,
+C_3_11_34_BU_SMA_09-05_15-28-52_CA_RGB_DF2_M4_F4,abandonment,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment_common_failure,,,,,,,
+C_3_11_34_BU_SMA_09-05_15-28-52_CB_RGB_DF2_M4_F4,abandonment,C_3_11_34_BU_SMA_09-05_15-28-52,abandonment_common_failure,,,,,,,
+C_3_10_38_BU_SMA_09-27_14-35-50_CB_RGB_DF2_F3,smoking,C_3_10_38_BU_SMA_09-27_14-35-50,B2_success_reference,,,smoking,,,,
+C_3_10_38_BU_SYA_10-06_13-56-00_CB_RGB_DF2_F3,smoking,C_3_10_38_BU_SYA_10-06_13-56-00,B2_success_reference,smoking,,smoking,,,,
+C_2_2_57_BU_SYA_09-15_10-48-45_CC_RGB_DF1_F3_F3,normal,C_2_2_57_BU_SYA_09-15_10-48-45,normal_control,,,,,,,
+C_2_2_58_BU_DYB_10-20_14-00-58_CC_RGB_DF1_M4_M4,normal,C_2_2_58_BU_DYB_10-20_14-00-58,normal_control,,,,,,,

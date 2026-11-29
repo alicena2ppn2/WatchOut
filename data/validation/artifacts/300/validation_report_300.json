@@ -1,0 +1,13 @@
+{
+  "videos": 300,
+  "class_counts": {
+    "damage": 75,
+    "dumping": 75,
+    "smoking": 75,
+    "theft": 75
+  },
+  "vlm_frame_references": 4800,
+  "segments": 363,
+  "segments_needing_review": 126,
+  "errors": []
+}

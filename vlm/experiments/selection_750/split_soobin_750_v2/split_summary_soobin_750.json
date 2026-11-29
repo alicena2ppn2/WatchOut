@@ -1,0 +1,28 @@
+{
+  "owner": "soobin",
+  "version": 2,
+  "seed": 20261126,
+  "total": 750,
+  "dev": 500,
+  "test": 250,
+  "event_groups": 317,
+  "cross_owner_groups": 16,
+  "event_group_leakage": 0,
+  "method": "Shared event assignments fixed; owner-wise class-balanced grouped subset-sum",
+  "class_distribution": {
+    "dev": {
+      "normal": 200,
+      "smoking": 75,
+      "abandonment": 74,
+      "theft": 76,
+      "damage": 75
+    },
+    "test": {
+      "normal": 100,
+      "smoking": 37,
+      "abandonment": 38,
+      "theft": 37,
+      "damage": 38
+    }
+  }
+}

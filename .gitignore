@@ -20,7 +20,20 @@ build/
 !.env.example
 
 # Data / media
-data/
+# Keep reproducible code, documentation, manifests, and validation reports;
+# keep raw videos, labels, and extracted frames out of Git.
+data/*
+!data/README.md
+!data/collection/
+!data/collection/**
+!data/preprocessing/
+!data/preprocessing/**
+!data/utils/
+!data/utils/**
+!data/validation/
+!data/validation/**
+!data/manifests/
+!data/manifests/**
 storage/
 *.mp4
 *.avi

@@ -1,0 +1,16 @@
+{
+  "dataset_name": "WatchOut_400",
+  "total_videos": 400,
+  "abnormal_videos": 300,
+  "normal_purchase_videos": 100,
+  "total_vlm_frame_references": 6400,
+  "abnormal_event_candidate_segments": 363,
+  "manual_review_entries": 126,
+  "manual_review_status_counts": {
+    "pending": 126
+  },
+  "normal_label_status": "purchase_behavior_not_manually_verified",
+  "segment_label_status": "xml_derived_candidates",
+  "validation_passed": true,
+  "actual_vlm_inference_completed": false
+}

@@ -1,0 +1,1307 @@
+[
+  {
+    "video_id": "C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4",
+    "class": "abandonment",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000066",
+        "timestamp_sec": 22.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000066.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000092",
+        "timestamp_sec": 30.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000092.jpg"
+      },
+      {
+        "frame_id": "f_000094",
+        "timestamp_sec": 31.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000094.jpg"
+      },
+      {
+        "frame_id": "f_000096",
+        "timestamp_sec": 32.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000096.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000134",
+        "timestamp_sec": 44.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000134.jpg"
+      },
+      {
+        "frame_id": "f_000136",
+        "timestamp_sec": 45.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000136.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_34_BU_SMB_09-05_13-36-37_CC_RGB_DF2_M4_F4/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2",
+    "class": "abandonment",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000034",
+        "timestamp_sec": 11.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000034.jpg"
+      },
+      {
+        "frame_id": "f_000036",
+        "timestamp_sec": 12.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000036.jpg"
+      },
+      {
+        "frame_id": "f_000040",
+        "timestamp_sec": 13.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000040.jpg"
+      },
+      {
+        "frame_id": "f_000046",
+        "timestamp_sec": 15.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000046.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000058",
+        "timestamp_sec": 19.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000058.jpg"
+      },
+      {
+        "frame_id": "f_000062",
+        "timestamp_sec": 20.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000062.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000086",
+        "timestamp_sec": 28.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000086.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000140",
+        "timestamp_sec": 46.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000140.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_DYA_08-10_16-35-44_CA_RGB_DF2_M2_F2/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4",
+    "class": "abandonment",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000008",
+        "timestamp_sec": 2.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000008.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000082",
+        "timestamp_sec": 27.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000082.jpg"
+      },
+      {
+        "frame_id": "f_000084",
+        "timestamp_sec": 28.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000084.jpg"
+      },
+      {
+        "frame_id": "f_000100",
+        "timestamp_sec": 33.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000100.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000104",
+        "timestamp_sec": 34.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000104.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000150",
+        "timestamp_sec": 50.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000150.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000156",
+        "timestamp_sec": 52.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000156.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMA_09-05_15-30-24_CC_RGB_DF2_M4_F4/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4",
+    "class": "abandonment",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000008",
+        "timestamp_sec": 2.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000008.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000094",
+        "timestamp_sec": 31.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000094.jpg"
+      },
+      {
+        "frame_id": "f_000096",
+        "timestamp_sec": 32.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000096.jpg"
+      },
+      {
+        "frame_id": "f_000103",
+        "timestamp_sec": 34.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000103.jpg"
+      },
+      {
+        "frame_id": "f_000129",
+        "timestamp_sec": 43.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000129.jpg"
+      },
+      {
+        "frame_id": "f_000144",
+        "timestamp_sec": 48.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000144.jpg"
+      },
+      {
+        "frame_id": "f_000146",
+        "timestamp_sec": 48.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000146.jpg"
+      },
+      {
+        "frame_id": "f_000148",
+        "timestamp_sec": 49.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000148.jpg"
+      },
+      {
+        "frame_id": "f_000154",
+        "timestamp_sec": 51.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000154.jpg"
+      },
+      {
+        "frame_id": "f_000180",
+        "timestamp_sec": 60.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_35_BU_SMB_09-05_13-38-11_CD_RGB_DF2_M4_F4/frame_000180.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1",
+    "class": "abandonment",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000044",
+        "timestamp_sec": 14.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000044.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000068",
+        "timestamp_sec": 22.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000068.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000116",
+        "timestamp_sec": 38.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000116.jpg"
+      },
+      {
+        "frame_id": "f_000118",
+        "timestamp_sec": 39.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000118.jpg"
+      },
+      {
+        "frame_id": "f_000120",
+        "timestamp_sec": 40.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000120.jpg"
+      },
+      {
+        "frame_id": "f_000124",
+        "timestamp_sec": 41.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000124.jpg"
+      },
+      {
+        "frame_id": "f_000126",
+        "timestamp_sec": 42.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000126.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000132",
+        "timestamp_sec": 44.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000132.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_11_37_BU_DYB_10-16_14-39-23_CB_RGB_DF2_F1_M1/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1",
+    "class": "theft",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000034",
+        "timestamp_sec": 11.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000034.jpg"
+      },
+      {
+        "frame_id": "f_000036",
+        "timestamp_sec": 12.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000036.jpg"
+      },
+      {
+        "frame_id": "f_000038",
+        "timestamp_sec": 12.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000038.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000094",
+        "timestamp_sec": 31.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000094.jpg"
+      },
+      {
+        "frame_id": "f_000096",
+        "timestamp_sec": 32.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000096.jpg"
+      },
+      {
+        "frame_id": "f_000103",
+        "timestamp_sec": 34.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000103.jpg"
+      },
+      {
+        "frame_id": "f_000112",
+        "timestamp_sec": 37.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000112.jpg"
+      },
+      {
+        "frame_id": "f_000116",
+        "timestamp_sec": 38.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000116.jpg"
+      },
+      {
+        "frame_id": "f_000118",
+        "timestamp_sec": 39.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000118.jpg"
+      },
+      {
+        "frame_id": "f_000129",
+        "timestamp_sec": 43.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000129.jpg"
+      },
+      {
+        "frame_id": "f_000154",
+        "timestamp_sec": 51.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000154.jpg"
+      },
+      {
+        "frame_id": "f_000180",
+        "timestamp_sec": 60.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CA_RGB_DF2_M1/frame_000180.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1",
+    "class": "theft",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000034",
+        "timestamp_sec": 11.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000034.jpg"
+      },
+      {
+        "frame_id": "f_000036",
+        "timestamp_sec": 12.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000036.jpg"
+      },
+      {
+        "frame_id": "f_000038",
+        "timestamp_sec": 12.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000038.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000094",
+        "timestamp_sec": 31.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000094.jpg"
+      },
+      {
+        "frame_id": "f_000096",
+        "timestamp_sec": 32.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000096.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000116",
+        "timestamp_sec": 38.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000116.jpg"
+      },
+      {
+        "frame_id": "f_000118",
+        "timestamp_sec": 39.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000118.jpg"
+      },
+      {
+        "frame_id": "f_000120",
+        "timestamp_sec": 40.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000120.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CB_RGB_DF2_M1/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1",
+    "class": "theft",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000030",
+        "timestamp_sec": 10.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000030.jpg"
+      },
+      {
+        "frame_id": "f_000032",
+        "timestamp_sec": 10.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000032.jpg"
+      },
+      {
+        "frame_id": "f_000034",
+        "timestamp_sec": 11.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000034.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000062",
+        "timestamp_sec": 20.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000062.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000090",
+        "timestamp_sec": 30.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000090.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000116",
+        "timestamp_sec": 38.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000116.jpg"
+      },
+      {
+        "frame_id": "f_000118",
+        "timestamp_sec": 39.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000118.jpg"
+      },
+      {
+        "frame_id": "f_000120",
+        "timestamp_sec": 40.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000120.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_41_BU_DYB_10-16_14-50-58_CD_RGB_DF2_M1/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2",
+    "class": "theft",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000058",
+        "timestamp_sec": 19.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000058.jpg"
+      },
+      {
+        "frame_id": "f_000068",
+        "timestamp_sec": 22.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000068.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000086",
+        "timestamp_sec": 28.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000086.jpg"
+      },
+      {
+        "frame_id": "f_000088",
+        "timestamp_sec": 29.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000088.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000164",
+        "timestamp_sec": 54.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000164.jpg"
+      },
+      {
+        "frame_id": "f_000166",
+        "timestamp_sec": 55.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000166.jpg"
+      },
+      {
+        "frame_id": "f_000168",
+        "timestamp_sec": 56.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000168.jpg"
+      },
+      {
+        "frame_id": "f_000170",
+        "timestamp_sec": 56.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000170.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CE_RGB_DF2_F2/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2",
+    "class": "theft",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000048",
+        "timestamp_sec": 16.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000048.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000054",
+        "timestamp_sec": 18.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000054.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000124",
+        "timestamp_sec": 41.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000124.jpg"
+      },
+      {
+        "frame_id": "f_000126",
+        "timestamp_sec": 42.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000126.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000130",
+        "timestamp_sec": 43.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000130.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000164",
+        "timestamp_sec": 54.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000164.jpg"
+      },
+      {
+        "frame_id": "f_000166",
+        "timestamp_sec": 55.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000166.jpg"
+      },
+      {
+        "frame_id": "f_000168",
+        "timestamp_sec": 56.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000168.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_12_48_BU_DYA_07-29_14-11-06_CF_RGB_DF2_F2/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3",
+    "class": "smoking",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000028",
+        "timestamp_sec": 9.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000028.jpg"
+      },
+      {
+        "frame_id": "f_000030",
+        "timestamp_sec": 10.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000030.jpg"
+      },
+      {
+        "frame_id": "f_000032",
+        "timestamp_sec": 10.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000032.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000103",
+        "timestamp_sec": 34.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000103.jpg"
+      },
+      {
+        "frame_id": "f_000129",
+        "timestamp_sec": 43.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000129.jpg"
+      },
+      {
+        "frame_id": "f_000144",
+        "timestamp_sec": 48.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000144.jpg"
+      },
+      {
+        "frame_id": "f_000146",
+        "timestamp_sec": 48.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000146.jpg"
+      },
+      {
+        "frame_id": "f_000148",
+        "timestamp_sec": 49.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000148.jpg"
+      },
+      {
+        "frame_id": "f_000150",
+        "timestamp_sec": 50.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000150.jpg"
+      },
+      {
+        "frame_id": "f_000152",
+        "timestamp_sec": 50.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000152.jpg"
+      },
+      {
+        "frame_id": "f_000154",
+        "timestamp_sec": 51.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000154.jpg"
+      },
+      {
+        "frame_id": "f_000180",
+        "timestamp_sec": 60.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_33_BU_SYB_10-04_13-56-16_CD_RGB_DF2_F3/frame_000180.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3",
+    "class": "smoking",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000006",
+        "timestamp_sec": 2.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000006.jpg"
+      },
+      {
+        "frame_id": "f_000008",
+        "timestamp_sec": 2.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000008.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000014",
+        "timestamp_sec": 4.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000014.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000132",
+        "timestamp_sec": 44.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000132.jpg"
+      },
+      {
+        "frame_id": "f_000144",
+        "timestamp_sec": 48.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000144.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000174",
+        "timestamp_sec": 58.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000174.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_34_BU_SYA_10-06_13-40-39_CA_RGB_DF2_F3/frame_000179.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3",
+    "class": "smoking",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000008",
+        "timestamp_sec": 2.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000008.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000103",
+        "timestamp_sec": 34.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000103.jpg"
+      },
+      {
+        "frame_id": "f_000129",
+        "timestamp_sec": 43.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000129.jpg"
+      },
+      {
+        "frame_id": "f_000154",
+        "timestamp_sec": 51.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000154.jpg"
+      },
+      {
+        "frame_id": "f_000162",
+        "timestamp_sec": 54.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000162.jpg"
+      },
+      {
+        "frame_id": "f_000164",
+        "timestamp_sec": 54.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000164.jpg"
+      },
+      {
+        "frame_id": "f_000166",
+        "timestamp_sec": 55.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000166.jpg"
+      },
+      {
+        "frame_id": "f_000168",
+        "timestamp_sec": 56.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000168.jpg"
+      },
+      {
+        "frame_id": "f_000170",
+        "timestamp_sec": 56.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000170.jpg"
+      },
+      {
+        "frame_id": "f_000180",
+        "timestamp_sec": 60.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_35_BU_SMB_09-02_17-00-45_CC_RGB_DF2_F3/frame_000180.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3",
+    "class": "smoking",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000014",
+        "timestamp_sec": 4.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000014.jpg"
+      },
+      {
+        "frame_id": "f_000016",
+        "timestamp_sec": 5.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000016.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000098",
+        "timestamp_sec": 32.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000098.jpg"
+      },
+      {
+        "frame_id": "f_000103",
+        "timestamp_sec": 34.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000103.jpg"
+      },
+      {
+        "frame_id": "f_000129",
+        "timestamp_sec": 43.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000129.jpg"
+      },
+      {
+        "frame_id": "f_000154",
+        "timestamp_sec": 51.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000154.jpg"
+      },
+      {
+        "frame_id": "f_000160",
+        "timestamp_sec": 53.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000160.jpg"
+      },
+      {
+        "frame_id": "f_000162",
+        "timestamp_sec": 54.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000162.jpg"
+      },
+      {
+        "frame_id": "f_000164",
+        "timestamp_sec": 54.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000164.jpg"
+      },
+      {
+        "frame_id": "f_000180",
+        "timestamp_sec": 60.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CA_RGB_DF2_F3/frame_000180.jpg"
+      }
+    ]
+  },
+  {
+    "video_id": "C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3",
+    "class": "smoking",
+    "num_frames": 16,
+    "frames": [
+      {
+        "frame_id": "f_000000",
+        "timestamp_sec": 0.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000000.jpg"
+      },
+      {
+        "frame_id": "f_000008",
+        "timestamp_sec": 2.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000008.jpg"
+      },
+      {
+        "frame_id": "f_000010",
+        "timestamp_sec": 3.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000010.jpg"
+      },
+      {
+        "frame_id": "f_000012",
+        "timestamp_sec": 4.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000012.jpg"
+      },
+      {
+        "frame_id": "f_000016",
+        "timestamp_sec": 5.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000016.jpg"
+      },
+      {
+        "frame_id": "f_000026",
+        "timestamp_sec": 8.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000026.jpg"
+      },
+      {
+        "frame_id": "f_000051",
+        "timestamp_sec": 17.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000051.jpg"
+      },
+      {
+        "frame_id": "f_000077",
+        "timestamp_sec": 25.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000077.jpg"
+      },
+      {
+        "frame_id": "f_000102",
+        "timestamp_sec": 34.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000102.jpg"
+      },
+      {
+        "frame_id": "f_000128",
+        "timestamp_sec": 42.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000128.jpg"
+      },
+      {
+        "frame_id": "f_000153",
+        "timestamp_sec": 51.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000153.jpg"
+      },
+      {
+        "frame_id": "f_000160",
+        "timestamp_sec": 53.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000160.jpg"
+      },
+      {
+        "frame_id": "f_000162",
+        "timestamp_sec": 54.0,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000162.jpg"
+      },
+      {
+        "frame_id": "f_000164",
+        "timestamp_sec": 54.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000164.jpg"
+      },
+      {
+        "frame_id": "f_000166",
+        "timestamp_sec": 55.333333,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000166.jpg"
+      },
+      {
+        "frame_id": "f_000179",
+        "timestamp_sec": 59.666667,
+        "frame_path": "dataset/selection_750/split_soobin_750_v2/b2_soobin_B4B5_new15_retry/frames/C_3_10_38_BU_SMB_09-02_17-07-45_CB_RGB_DF2_F3/frame_000179.jpg"
+      }
+    ]
+  }
+]

@@ -108,7 +108,8 @@ VLM 입력 생성을 위해 모든 영상에서 1초 간격으로 프레임을 �
 |---|---|
 | `collection/` | 데이터 선별 및 구성 |
 | `preprocessing/` | 프레임 추출, XML 이벤트 분석 |
-| `validation/` | 데이터 검증 및 수동 검토 |
+| `validation/` | 데이터 검증 및 최종 무결성 검사 |
+| `../vlm/evaluation/` | 이벤트 후보 검토 및 VLM 성능 평가 |
 | `utils/` | ZIP 병합, 압축 해제, 파일 구조 확인 |
 
 ## 8. 데이터 공개 범위
@@ -116,3 +117,17 @@ VLM 입력 생성을 위해 모든 영상에서 1초 간격으로 프레임을 �
 AI-Hub 원본 MP4, XML, 추출 프레임 및 원본 데이터가 포함된 결과물은 GitHub에 업로드하지 않습니다.
 
 본 저장소에는 데이터 처리와 검증을 위한 Python 코드 및 문서를 공개합니다. 데이터 재사용 시 AI-Hub의 이용 조건을 확인해야 합니다.
+
+## 9. 작업 산출물 보존 위치
+
+외장 저장장치에서 생성한 공개용 메타데이터와 검증 리포트는 다음 위치에 보존합니다.
+
+| 위치 | 내용 |
+|---|---|
+| [`manifests/processed/`](manifests/processed/) | 프레임·이벤트·segment·VLM 입력 산출물 |
+| [`manifests/400/`](manifests/400/) | 이상행동 300개와 정상행동 100개의 통합 입력·초기 평가 산출물 |
+| [`manifests/normal/`](manifests/normal/) | 정상행동 선별 및 프레임 메타데이터 |
+| [`manifests/selection_750/`](manifests/selection_750/) | 750개 선별·분할 및 실험 준비 산출물 |
+| [`validation/artifacts/`](validation/artifacts/) | 데이터셋 무결성 검증 리포트 |
+
+이 산출물에는 원본 MP4, XML, JPG 또는 추출 프레임을 포함하지 않습니다. 공개용 매니페스트의 데이터 경로는 각자의 로컬 데이터 루트에 맞춰 연결해야 합니다.

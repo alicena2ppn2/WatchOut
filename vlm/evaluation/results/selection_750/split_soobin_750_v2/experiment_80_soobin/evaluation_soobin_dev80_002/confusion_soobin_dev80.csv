@@ -1,0 +1,9 @@
+﻿experiment,gt_class,predicted_class,count
+B0,normal,normal,20
+B0,smoking,normal,14
+B0,smoking,smoking,1
+B0,abandonment,normal,15
+B0,theft,normal,15
+B0,damage,theft,2
+B0,damage,damage,11
+B0,damage,normal,2
