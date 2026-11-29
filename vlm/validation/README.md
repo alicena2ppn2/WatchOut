@@ -4,6 +4,8 @@ VLM이 생성한 JSON 결과의 필드, 시간 구간, 이벤트 유형, 근거 
 
 현재 검증 대상의 최종 데이터 기준은 `selection_750` v2의 750개 영상(Dev 500개, Test 250개)입니다. 아래 검증기는 실행 계열별 입력 스키마를 검사하며, 초기 400개 입력 패키지는 과거 baseline으로 별도 보존합니다.
 
+출력 검증은 추론 코드에 연결되어 실제 JSONL 결과에 `completed` 또는 `validation_failed` 상태로 기록됩니다. `vlm/evaluation/results/selection_750/`의 B0~B3 평가 리포트에는 `validation_success_rate`가 함께 보존되어 있어, 추론 결과 생성과 구조 검증을 별도로 확인할 수 있습니다.
+
 ## 코드
 
 | 위치 | 역할 |

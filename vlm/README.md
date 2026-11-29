@@ -283,7 +283,12 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 4. 근거가 불충분한 주장은 수정하거나 불확실성 표시
 5. 검증 결과를 후속 Agent에 전달
 
-현재는 프레임 ID 생성과 입력 메타데이터 구성을 완료했으며, 실제 주장 검증 기능은 구현 예정입니다.
+현재 저장소에는 출력 구조·시간·Frame ID 검증기와 주장 단위 근거 검증 모듈이 구현되어 있습니다.
+
+- `validate_vlm_output.py` 계열은 필수 필드, 시간 형식, 허용된 이벤트 유형, Claim 구조, 입력 프레임 ID 참조를 검사합니다.
+- 실제 추론 JSONL에는 `completed` 및 `validation_failed` 상태가 기록되며, 평가 리포트의 `validation_success_rate`로 입력·출력 검증 결과를 확인할 수 있습니다.
+- `verification/`에는 `verify_core.py`, `run_verify.py`, `summarize.py`, `test_verify.py`와 검증 프롬프트가 있어 Claim별 `SUPPORTED` / `CONTRADICTED` / `INSUFFICIENT` 판정을 실행할 수 있습니다.
+- 현재 저장소에 보존된 것은 검증 실행 코드와 오프라인·백엔드 호환 테스트입니다. 전체 750개에 대한 모델 기반 `verify_*.jsonl` 결과는 별도 산출물로 추가 보존해야 하므로, 이를 완료된 전체 성능 수치로 해석하지 않습니다.
 
 ---
 
@@ -317,7 +322,7 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 
 ## 9. 구현 코드
 
-현재 `vlm/preparation/`에 포함되는 Python 스크립트입니다.
+입력 생성뿐 아니라 VLM 추론, 출력 구조 검증, 평가 및 Claim 근거 검증 코드도 함께 보존합니다.
 
 | 파일 | 역할 | 상태 |
 |---|---|---|
@@ -326,6 +331,14 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 | `merge_vlm_inputs_400.py` | 초기 400개 영상 입력 통합 | 완료 |
 | `finalize_anomaly_300.py` | 이상행동 입력 메타데이터 정리 | 완료 |
 | `finalize_dataset_400.py` | 초기 400개 추론용 입력 패키징 | 완료 |
+
+| 위치 | 역할 | 상태 |
+|---|---|---|
+| [`run_vlm.py`](run_vlm.py), [`run_vlm_b2.py`](run_vlm_b2.py) | Qwen3-VL 단일·사건 구간 추론 | 실제 추론 결과 보존 |
+| [`scripts/macstudio/run_vlm_batch.py`](scripts/macstudio/run_vlm_batch.py) 및 변형 | Mac Studio 배치 추론 | 실제 JSONL 결과 보존 |
+| [`validate_vlm_output.py`](validate_vlm_output.py), [`validation/`](validation/) | 출력 JSON·시간·Claim·Frame ID 검증 | 구현 및 실행 계열 보존 |
+| [`evaluation/`](evaluation/) | GT 비교, 지표 계산, 오류 분석 | Dev 실험 결과 보존 |
+| [`verification/`](verification/) | Claim별 근거 프레임 판정 | 코드·프롬프트·테스트 보존 |
 
 현재 실험 분할은 [`../data/manifests/selection_750/split_soobin_750_v2/`](../data/manifests/selection_750/split_soobin_750_v2/)와 [`experiments/selection_750/`](experiments/selection_750/)에 보존합니다.
 
@@ -345,50 +358,35 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 
 원본 MP4와 추출 JPG는 해당 폴더에 복사하지 않으며, 기존 프레임 경로를 참조하는 메타데이터를 저장합니다.
 
+### 실제 추론·검증·평가 산출물
+
+- `evaluation/results/macstudio/`에 B0/B2 개발 추론 JSONL과 426·450개 단위의 이전 실행 결과가 보존되어 있습니다.
+- `evaluation/results/selection_750/split_soobin_750_v2/`에 `B0`~`B6` 계열의 Dev subset 추론 JSONL, 검증 상태, 오류 사례 및 평가 CSV가 보존되어 있습니다.
+- `experiment_80_soobin` 평가 리포트는 B0~B3을 각각 80개 Dev subset에서 비교하며, 검증 성공률·Precision·Recall·F1·클래스 정확도를 기록합니다.
+- `B4_B5_results_soobin`에는 B2/B4/B5/B6 및 ensemble 비교 결과가 보존되어 있습니다. 이 결과는 750개 전체를 한 번에 평가한 수치가 아니라, `selection_750`에서 구성한 명시적 Dev subset 실험 결과입니다.
+- Claim 근거 검증은 `verification/`의 실행기와 테스트로 구현되어 있습니다. 모델 기반 검증 결과 JSONL을 별도로 생성하지 않은 실행 계열은 “검증 코드 구현·호환 테스트 완료”와 “실제 모델 검증 결과 보존”을 구분합니다.
+
 ---
 
-## 10. 향후 개발 계획
+## 10. 후속 실행 및 확장 계획
 
-### Phase 1. VLM 추론 환경 구축
+### 완료된 단계
 
-- GPU 서버 환경 구성
-- Qwen3-VL 모델 설치 및 로딩
-- 프레임 입력 및 기본 추론 테스트
-- 영상 단위와 사건 구간 단위 추론 방식 비교
+- Qwen3-VL 추론 실행 코드와 Mac Studio 배치 실행 코드 구성
+- B0~B6 Dev subset 실제 추론 및 JSONL 결과 보존
+- 사건별 JSON 파싱과 필수 필드·시간·Frame ID 검증
+- B0~B3, B4/B5/B6 및 ensemble 평가 리포트 생성
+- Claim 근거 검증 모듈, 프롬프트, 오프라인 테스트 및 백엔드 import 호환 테스트 구현
 
-### Phase 2. 사건별 JSON 출력 구현
+### 후속 실행 및 확장
 
-- 사건별 JSON 출력 구조 적용
-- 6개 `event_type` 분류값 검증
-- `summary`, `claims`, `people_count` 생성
-- `confidence`, `uncertain_points` 생성
-- 유효하지 않은 JSON 및 필드 누락 처리
-
-### Phase 3. Evidence Verification
-
-- 근거 프레임 ID 유효성 검증
-- 주장과 시각적 근거의 일치 여부 확인
-- 불확실하거나 근거가 부족한 주장 처리
-- Evidence Accuracy 및 Hallucination Rate 평가
-
-### Phase 4. 모델 성능 평가
-
-- Precision, Recall, F1
-- 이상행동 유형별 분류 성능
-- 정상행동 오탐률
-- 이벤트 시간 구간 오차
-- 근거 프레임 정확도
-- 판단 보류 및 불확실성 처리 성능
+- `selection_750` 전체 750개에 대한 추론·출력 검증 커버리지 확장
+- 각 추론 실험에 대한 모델 기반 `verify_*.jsonl` 생성 및 Claim 검증률 집계
+- 최종 Test GT와 Dev 실험 결과의 분리 유지
+- 장시간 체류 추적 및 시간 계산 모듈 연계
+- Backend import, RAG 검색, 사건 리포트 워크플로 연결
 
 성능 평가는 수동 검토된 정답 데이터와 모델 예측 결과를 구분하여 수행합니다.
-
-### Phase 5. Backend 및 Agent 연계
-
-- VLM 출력 JSON을 Backend에 전달
-- Evidence Verification 결과 반영
-- RAG 기반 대응 절차 검색
-- 사건 리포트 생성
-- 관리자 검토 및 대응 워크플로 연계
 
 ---
 
@@ -403,6 +401,10 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 - VLM 입력 JSON 통합
 - XML 기반 이벤트 후보 구간 363개 추출
 - 입력 데이터 검증 및 패키징
+- Qwen3-VL/Mac Studio 실제 추론 JSONL 결과 보존
+- 출력 필드·시간·Claim·Frame ID 검증기 구현 및 추론 파이프라인 연계
+- B0~B3 Dev subset 및 B4/B5/B6 ensemble 평가 결과 보존
+- Claim 근거 검증 코드·프롬프트·오프라인 및 백엔드 호환 테스트 완료
 
 ### 출력 구조 설계
 
@@ -415,21 +417,20 @@ VLM 출력의 `event_type`은 다음 **6개 값** 중 하나를 사용하도록 
 - 전처리 프레임 ID 사용
 - 상대 시간과 절대 시각 구분
 
-### 추가 구현 및 검토 필요
+### 후속 실행 및 검토 필요
 
-- Qwen3-VL 실제 추론
-- 사건별 출력 JSON 생성 및 검증
-- 근거 프레임 검증
+- 750개 전체 커버리지에 대한 추가 추론 및 출력 검증
+- 모델 기반 Claim 검증 결과 JSONL 생성과 검증률 집계
 - 장시간 체류 시간 계산
 - 이벤트 후보 구간 수동 검토
 - 정상 구매행동 데이터 검증
-- 모델 성능 평가
+- 최종 Test 기준 모델 성능 평가
 
 ---
 
 ## 12. 데이터 이용 및 공개 범위
 
-본 GitHub 저장소에는 VLM 입력 생성 및 추론 준비를 위한 Python 코드와 문서를 관리합니다.
+본 GitHub 저장소에는 VLM 입력 생성, 실제 추론 실행 코드, 출력 검증기, 평가 산출물 및 Claim 근거 검증 모듈을 관리합니다.
 
 AI-Hub 원본 MP4, XML, 추출 JPG 및 데이터셋 압축파일은 저장소에 공개하지 않습니다.
 
@@ -439,7 +440,7 @@ AI-Hub 원본 MP4, XML, 추출 JPG 및 데이터셋 압축파일은 저장소에
 
 ---
 
-**현재 VLM 모듈 상태: 입력 데이터 파이프라인 구축 완료 / 6개 이벤트 유형을 포함한 사건별 출력 구조 설계 / 실제 추론 코드와 실험 산출물 보존 / 평가·근거 검증은 실험별 문서 참조**
+**현재 VLM 모듈 상태: 750개 분할·입력 파이프라인 구축 / 실제 Dev subset 추론 및 평가 산출물 보존 / 출력 구조·시간·Frame ID 검증 구현 / Claim 근거 검증 모듈과 테스트 구현 / 전체 750개 및 모델 기반 Claim 검증 결과는 후속 실행 범위**
 
 ## 13. 실제 추론 코드와 실험 기록
 
@@ -456,4 +457,4 @@ AI-Hub 원본 MP4, XML, 추출 JPG 및 데이터셋 압축파일은 저장소에
 | [`validation/`](validation/) | 출력 JSON·시간·근거 Frame ID의 구조 검증 |
 | [`verification/`](verification/) | 주장과 근거 프레임의 시각적 검증 |
 
-`validation/`은 출력 형식과 참조 무결성을 확인하고, `evaluation/`은 수동 검토된 GT와 예측을 비교합니다. `verification/`은 각 주장(claim)이 근거 프레임에 실제로 나타나는지를 확인하는 팀의 후속 검증 모듈입니다.
+`validation/`은 출력 형식과 참조 무결성을 확인하고, `evaluation/`은 수동 검토된 GT와 예측을 비교합니다. `verification/`은 각 주장(claim)이 근거 프레임에 실제로 나타나는지를 판정하는 실행 모듈이며, 모델 기반 실행 결과 JSONL은 실험별로 별도 보존합니다.

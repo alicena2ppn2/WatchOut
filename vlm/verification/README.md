@@ -5,6 +5,8 @@ VLM이 낸 이상행동 사건의 **주장(claim)마다** 근거 프레임에서
 
 현재 VLM 실험의 기준 분할은 `selection_750` v2(전체 750개, Dev 500개, Test 250개)입니다. 이 모듈은 해당 추론 결과의 주장·근거 검증을 담당하며, 초기 400개 입력 패키징과는 별도 실행 계열로 관리합니다.
 
+검증 모듈 자체는 구현 완료 상태입니다. `verify_core.py`의 규칙 사전 검사·출력 파싱·사건 종합, `run_verify.py`의 모델 실행, `summarize.py`의 strict/majority 요약, `test_verify.py`의 오프라인 및 백엔드 호환 테스트가 포함됩니다. 다만 이 저장소에 보존된 `selection_750` 결과 목록에는 모델 기반 `verify_*.jsonl` 실행 산출물이 없으므로, 전체 750개 Claim 검증이 완료되었다고 표기하지 않습니다.
+
 | 파일 | 내용 |
 |---|---|
 | [criteria.md](criteria.md) | 판정 기준 초안 |
