@@ -20,7 +20,7 @@ XML 이벤트 시간 후보 생성
 
 ## 코드 위치
 
-기존 브랜치의 300/400 데이터 처리 코드는 이 디렉터리 바로 아래에 있습니다.
+현재 VLM 실험은 750개 분할을 기준으로 하며, 기존 300/400 데이터 처리 코드는 초기 baseline 계열로 이 디렉터리에 보존합니다.
 
 | 위치 | 역할 |
 |---|---|
@@ -28,7 +28,7 @@ XML 이벤트 시간 후보 생성
 | `video_preprocessing_300.py`, `preprocess_normal_100.py` | 프레임 전처리 |
 | `extract_event_times_300.py`, `create_segments_300.py` | XML 이벤트 후보 생성 |
 | `make_baseline_inputs.py`, `make_segment_inputs.py` | B0/B1 및 B2/B3 입력 구성 |
-| `merge_vlm_inputs_400.py`, `finalize_dataset_400.py` | 400개 입력 통합 |
+| `merge_vlm_inputs_400.py`, `finalize_dataset_400.py` | 초기 400개 입력 통합 |
 
 외장 SSD의 통합 worker pipeline은 [`worker_pipeline/`](worker_pipeline/)에 원본 파일명 그대로 추가했습니다.
 
@@ -41,6 +41,20 @@ XML 이벤트 시간 후보 생성
 | `validate_vlm_output.py` | VLM 결과 구조 검증 |
 
 두 계열의 코드는 작성 시점과 데이터 구성(300/400, 신규 500/정상 100)이 다르므로 이름이 비슷하다고 자동으로 합치지 않았습니다.
+
+## 현재 실험 분할
+
+현재 VLM 실험용 데이터 분할은 `selection_750`의 v2 manifest를 기준으로 합니다.
+
+| 항목 | 결과 |
+|---|---:|
+| 전체 영상 | 750 |
+| Dev | 500 |
+| Test | 250 |
+| 이벤트 그룹 | 317 |
+| 그룹 누수 | 0 |
+
+상세 manifest는 [`../manifests/selection_750/split_soobin_750_v2/`](../manifests/selection_750/split_soobin_750_v2/)에 있습니다.
 
 ## 생성 산출물
 
@@ -57,7 +71,7 @@ XML 이벤트 시간 후보 생성
 
 ## 확인된 데이터 구성
 
-- 기존 입력 산출물: 이상행동 300개 + 정상행동 100개
+- 초기 baseline 입력 산출물: 이상행동 300개 + 정상행동 100개
 - 영상별 VLM 참조: 16프레임
 - XML에서 자동 추출한 이벤트 구간은 후보이며, 수동 검토 전에는 확정 정답이 아님
 - 750개 선별·분할 기록은 [`../manifests/selection_750/`](../manifests/selection_750/)에 보존
