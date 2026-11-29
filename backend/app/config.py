@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     ai_provider: str = "mock"
     vlm_model: str = ""
     vlm_max_tokens: int = 2048
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3-vl:2b-instruct"
+    ollama_num_ctx: int = 8192
+    ollama_timeout_sec: int = 900
     # VLM 출력 start_time/end_time의 기준. VLM 담당 README는 영상 기준 초를 쓰므로 기본값 source_seconds.
     # (VLM이 start_sec/end_sec로 보내면 이 설정과 상관없이 원본 기준 초로 저장)
     #   segment_seconds: 입력 구간 시작 기준 초 → 구간 시작 초를 더해 원본 기준으로 변환

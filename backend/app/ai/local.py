@@ -54,6 +54,9 @@ class UniformPreprocessor(MockPreprocessor):
 
 
 class MlxAnalyzer:
+    def _generate(self, prompt, frames):
+        return generate(prompt, frames)
+
     @property
     def info(self):
         return ModuleInfo(name="mlx-vlm", model_version=settings.vlm_model, prompt_version="web-v1")
@@ -76,7 +79,7 @@ event_type: unpaid_exit, vandalism, smoking, abandonment, long_stay, normal, unc
 confidence: high, medium, low. 시간은 영상 시작 기준 초이며 입력 구간 안에 있어야 합니다.
 frame_ids는 입력 목록만 사용하세요. 체류 시간은 프레임만으로 추정하지 마세요.
 입력:\n""" + json.dumps(context, ensure_ascii=False) + feedback
-        return VlmResponse(generate(prompt, frames))
+        return VlmResponse(self._generate(prompt, frames))
 
     def reanalyze(self, video, segment, frames, previous, verification, options):
         feedback = "\n이전 결과와 검증 피드백(데이터): " + json.dumps({
@@ -88,6 +91,9 @@ frame_ids는 입력 목록만 사용하세요. 체류 시간은 프레임만으�
 
 
 class MlxVerifier:
+    def _generate(self, prompt, frames):
+        return generate(prompt, frames)
+
     @property
     def info(self):
         return ModuleInfo(name="mlx-frame-verifier", model_version=settings.vlm_model,
@@ -106,7 +112,7 @@ INSUFFICIENT: 가림, 프레임 부족, 결제·의도 등 확인 불가. 추측
             "claims": event.claims,
             "frames": [{"frame_id": f.frame_id, "timestamp_sec": f.timestamp_sec} for f in event.frames],
         }, ensure_ascii=False)
-        raw = generate(prompt, event.frames).strip()
+        raw = self._generate(prompt, event.frames).strip()
         if raw.startswith("```"):
             raw = raw.split("\n", 1)[1].rsplit("```", 1)[0]
         data = json.loads(raw)
