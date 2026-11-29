@@ -8,7 +8,7 @@
 |---|---|---|
 | `data/validation/` | `check_source_data.py` | 원본 MP4/XML 구성·매칭 확인 |
 | `data/validation/` | `validate_dataset_300.py` | 이상행동 300개 입력 검증 |
-| `data/validation/` | `validate_combined_400.py` | 이상행동·정상행동 400개 통합 검증 |
+| `data/validation/` | `validate_combined_400.py` | 초기 이상행동·정상행동 400개 baseline 통합 검증 |
 
 이 디렉터리에는 팀 저장소에 기존부터 있던 데이터 검토 보조 코드도 보존합니다.
 
@@ -24,11 +24,15 @@
 ## 보존된 리포트
 
 - [`artifacts/300/`](artifacts/300/): 300개 전처리 리포트
-- [`artifacts/400/`](artifacts/400/): 400개 통합 데이터셋 리포트
+- [`artifacts/400/`](artifacts/400/): 초기 400개 통합 데이터셋 리포트
 - [`artifacts/inference_ready/`](artifacts/inference_ready/): inference-ready 300개 리포트
 - [`artifacts/inference_ready_400/`](artifacts/inference_ready_400/): 400개 입력 요약·검증 리포트
 
 검증 리포트는 외장 SSD에 생성되어 있던 결과를 그대로 보존하되, 파일 안의 외장 SSD 절대경로는 공개용 복사본에서 상대화했습니다.
+
+## 현재 750개 실험 분할 검증
+
+현재 VLM 실험용 분할은 `selection_750` v2 기준 전체 750개(Dev 500개, Test 250개)입니다. 이벤트 그룹은 317개이며 Dev/Test 간 그룹 누수는 0건입니다. 분할 요약은 [`../../vlm/experiments/selection_750/split_soobin_750_v2/split_summary_soobin_750.json`](../../vlm/experiments/selection_750/split_soobin_750_v2/split_summary_soobin_750.json)에 보존합니다.
 
 ## 검증 범위
 

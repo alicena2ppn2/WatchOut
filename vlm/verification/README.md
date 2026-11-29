@@ -3,6 +3,8 @@
 VLM이 낸 이상행동 사건의 **주장(claim)마다** 근거 프레임에서 실제로 보이는지 VLM으로 판정한다
 (`SUPPORTED` / `CONTRADICTED` / `INSUFFICIENT`). 결과는 백엔드 `import_verifications` 형식으로 저장한다.
 
+현재 VLM 실험의 기준 분할은 `selection_750` v2(전체 750개, Dev 500개, Test 250개)입니다. 이 모듈은 해당 추론 결과의 주장·근거 검증을 담당하며, 초기 400개 입력 패키징과는 별도 실행 계열로 관리합니다.
+
 | 파일 | 내용 |
 |---|---|
 | [criteria.md](criteria.md) | 판정 기준 초안 |

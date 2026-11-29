@@ -3,8 +3,10 @@
 맥(학교 서버)에서 VLM을 일괄로 돌리고, 결과를 백엔드가 그대로 가져갈 수 있는 JSONL로 저장합니다.
 실행 순서 전체는 [backend/docs/mac_runbook.md](../../backend/docs/mac_runbook.md)에 있습니다.
 
+현재 VLM 실험의 기준 분할은 `selection_750` v2(전체 750개, Dev 500개, Test 250개)입니다. 아래 예시는 초기 400개 baseline 입력을 재현하는 명령이며, 현재 750개 입력과 분할 기록은 [`../experiments/selection_750/`](../experiments/selection_750/)에 보존합니다.
+
 ```bash
-python vlm/batch/run_batch.py --inputs vlm_inputs_400.json --prompt vlm/batch/prompts/basic.txt \
+python vlm/batch/run_batch.py --inputs data/manifests/400/vlm_inputs_400.json --prompt vlm/batch/prompts/basic.txt \
   --prompt-version basic --experiment B0 --out results/vlm_B0.jsonl --backend mlx --model <모델> --limit 15
 ```
 
