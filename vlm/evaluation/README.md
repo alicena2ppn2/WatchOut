@@ -4,6 +4,10 @@ VLM JSONL 결과를 영상별·실험별 CSV로 정리하고, 수동 검토가 �
 
 최종 평가 기준 데이터는 `selection_750` v2의 750개 영상(Dev 500개, Test 250개)입니다. `macstudio/`의 450개 결과와 파일명에 300이 포함된 이벤트 검토 코드는 이전 실행 계열로 보존한 것이며, 최종 750개 전체 수를 의미하지 않습니다.
 
+실제 평가 산출물은 `selection_750/split_soobin_750_v2/`에 보존되어 있습니다. B0~B3은 `experiment_80_soobin` Dev subset에서 추론·출력 검증·지표 계산을 완료했고, B4/B5/B6 및 ensemble 비교 결과도 같은 selection_750 계열에 보존합니다. 따라서 이 문서의 “완료”는 750개 전체 일괄 평가가 아니라, 파일명과 manifest에 명시된 Dev subset 실험을 의미합니다.
+
+`evaluation_B0_B3_soobin/metrics_soobin_B0_B3.csv`에는 B0~B3의 검증 성공률과 분류 지표가 기록되어 있으며, `B4_B5_results_soobin/ensemble_dev80_metrics_soobin.csv`에는 B2/B4/B5 및 ensemble 지표가 기록되어 있습니다.
+
 ## 코드
 
 기존 평가 코드는 이 디렉터리에 있습니다.
