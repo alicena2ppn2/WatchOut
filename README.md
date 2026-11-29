@@ -32,7 +32,6 @@
 | Data | [data/README.md](data/README.md) |
 | VLM | [vlm/README.md](vlm/README.md) |
 | RAG | [rag/README.md](rag/README.md) |
-| 근거 검증 | [vlm/verification/README.md](vlm/verification/README.md) |
 
 실행 가이드
 
