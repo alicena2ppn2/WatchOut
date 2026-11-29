@@ -31,6 +31,8 @@
 | VLM 평가 | [`vlm/evaluation/`](vlm/evaluation/) |
 | VLM 출력 검증 | [`vlm/validation/`](vlm/validation/) |
 
+현재 실험 기준 데이터는 750개(Dev 500개 / Test 250개)이며, 이벤트 그룹 317개와 그룹 누수 0건을 확인했습니다. 초기 400개 입력 패키지는 `data/manifests/400/`에 baseline으로 보존합니다.
+
 ## Getting Started
 
 각 폴더의 README
