@@ -1,0 +1,13 @@
+{
+  "evaluation_name": "initial_B0_group_disjoint_subset",
+  "original_test_count": 250,
+  "initial_B0_count": 450,
+  "subset_count": 89,
+  "subset_group_count": 38,
+  "excluded_count": 161,
+  "video_overlap": 0,
+  "event_group_overlap": 0,
+  "observe_count": 43,
+  "new_inference": false,
+  "limitation": "Disjoint from the recorded initial B0-A 450 videos only. Not a fully blind test."
+}

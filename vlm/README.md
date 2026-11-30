@@ -458,3 +458,39 @@ AI-Hub 원본 MP4, XML, 추출 JPG 및 데이터셋 압축파일은 저장소에
 | [`verification/`](verification/) | 주장과 근거 프레임의 시각적 검증 |
 
 `validation/`은 출력 형식과 참조 무결성을 확인하고, `evaluation/`은 수동 검토된 GT와 예측을 비교합니다. `verification/`은 각 주장(claim)이 근거 프레임에 실제로 나타나는지를 판정하는 실행 모듈이며, 모델 기반 실행 결과 JSONL은 실험별로 별도 보존합니다.
+
+
+## Final VLM Evaluation (2026-11-30)
+
+최종 GT 검수 상태 정정을 반영한 Test250 평가 결과입니다.
+
+| 평가 지표 | Single Camera | Final Ensemble |
+|---|---:|---:|
+| Alert Recall | 26.45% | 43.23% |
+| Alert F1 | 41.84% | 60.36% |
+| Event Type Micro-F1 | 35.71% | 50.67% |
+| Event Type Macro-F1 | 33.48% | 48.82% |
+| Strict Accuracy | 52.00% | 59.60% |
+| 정상 영상 오탐률 | 0/95 | 0/95 |
+
+- 최종 평가 영상: 250개
+- 이상행동: 155개
+- 정상: 95개
+- 평가 제외: 0개
+- 사건 그룹 Recall: 41.79%
+- 경보 카드 감소율: 58.21% (67 → 28)
+
+다중 카메라 및 Observe 결합은 사후 추가 분석이며,
+전체 Agent가 아닌 오프라인 VLM 분석 성능입니다.
+
+### 최종 평가 자료
+
+- [평가 방법 및 결과](evaluation/final_soobin/README.md)
+- [평가 및 검증 코드](evaluation/final_soobin/scripts/)
+- [Test150 결과](evaluation/final_soobin/soobin/results_revised/)
+- [Test250 결과](evaluation/final_soobin/team250/results_revised/)
+- [Test89 보조 평가](evaluation/final_soobin/team250/initial_B0_disjoint/)
+- [최종 성능표](evaluation/final_soobin/team250/report_submission/)
+- [최종 시각화](evaluation/final_soobin/team250/report_submission/figures_final/)
+
+최종 집계 수치는 위 평가 자료를 기준으로 합니다.
