@@ -50,6 +50,13 @@
 - Mac Studio web AI pipeline: [backend/docs/mac_web_pipeline.md](backend/docs/mac_web_pipeline.md)
 - Windows 노트북 실행: [backend/docs/windows_web_pipeline.md](backend/docs/windows_web_pipeline.md)
 
+## 시연 영상
+
+시연 파일을 `docs/demo/`에 두면 아래 링크에서 영상을 열 수 있습니다.
+
+- [이상 상황 영상 분석 시연](docs/demo/WatchOut_abnormal_web_demo_edited.mp4)
+- [정상 상황 영상 분석 시연](docs/demo/WatchOut_normal_demo_edited.mp4)
+
 ## Branch
 
 - `main`은 데모 가능한 상태만 유지하며, PR로만 병합합니다.
