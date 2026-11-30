@@ -1,0 +1,296 @@
+{
+  "protocol_sha256": "3b7bfe7501df4efc7da8ebf983234673469d46390cdb9575a581ec38553bbb4f",
+  "protocol_sha256_list": [
+    "3b7bfe7501df4efc7da8ebf983234673469d46390cdb9575a581ec38553bbb4f"
+  ],
+  "camera_window_seconds": 3,
+  "coverage": {
+    "final": 150,
+    "B0": 0,
+    "B1": 0,
+    "observe": 0,
+    "primary_abstained": 0
+  },
+  "supplied": {
+    "b0": false,
+    "b1": false,
+    "observe": false
+  },
+  "owner_queue": {
+    "groups": 73,
+    "alerted_videos": 32,
+    "alert_groups": 13,
+    "hold_only_groups": 0,
+    "evaluation": {
+      "abnormal_groups": 34,
+      "detected_groups": 13,
+      "normal_groups": 39,
+      "false_alert_groups": 0,
+      "mixed_class_groups": 0,
+      "incomplete_gt_groups": 0
+    }
+  },
+  "gt_excluded": 0,
+  "metrics": {
+    "single_camera": {
+      "scored": 150,
+      "exact": 89,
+      "binary": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 61,
+        "precision": 1.0,
+        "recall": 0.26506024096385544,
+        "f1": 0.41904761904761906,
+        "tn": 67,
+        "normal_false_alert_rate": 0.0
+      },
+      "type_micro": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 61,
+        "precision": 1.0,
+        "recall": 0.26506024096385544,
+        "f1": 0.41904761904761906
+      },
+      "type_macro_f1": 0.36250000000000004,
+      "per_type": {
+        "theft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_videos": 21,
+          "any_alert": 0
+        },
+        "damage": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "gt_videos": 21,
+          "any_alert": 14
+        },
+        "smoking": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "gt_videos": 20,
+          "any_alert": 5
+        },
+        "abandonment": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 18,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25,
+          "gt_videos": 21,
+          "any_alert": 3
+        }
+      }
+    },
+    "camera_plus_legacy": {
+      "scored": 150,
+      "exact": 99,
+      "binary": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348,
+        "tn": 67,
+        "normal_false_alert_rate": 0.0
+      },
+      "type_micro": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348
+      },
+      "type_macro_f1": 0.48408488063660476,
+      "per_type": {
+        "theft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_videos": 21,
+          "any_alert": 0
+        },
+        "damage": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "gt_videos": 21,
+          "any_alert": 18
+        },
+        "smoking": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 14,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156,
+          "gt_videos": 20,
+          "any_alert": 6
+        },
+        "abandonment": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 13,
+          "precision": 1.0,
+          "recall": 0.38095238095238093,
+          "f1": 0.5517241379310345,
+          "gt_videos": 21,
+          "any_alert": 8
+        }
+      }
+    },
+    "plus_own_observe": {
+      "scored": 150,
+      "exact": 99,
+      "binary": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348,
+        "tn": 67,
+        "normal_false_alert_rate": 0.0
+      },
+      "type_micro": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348
+      },
+      "type_macro_f1": 0.48408488063660476,
+      "per_type": {
+        "theft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_videos": 21,
+          "any_alert": 0
+        },
+        "damage": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "gt_videos": 21,
+          "any_alert": 18
+        },
+        "smoking": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 14,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156,
+          "gt_videos": 20,
+          "any_alert": 6
+        },
+        "abandonment": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 13,
+          "precision": 1.0,
+          "recall": 0.38095238095238093,
+          "f1": 0.5517241379310345,
+          "gt_videos": 21,
+          "any_alert": 8
+        }
+      }
+    },
+    "ensemble": {
+      "scored": 150,
+      "exact": 99,
+      "binary": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348,
+        "tn": 67,
+        "normal_false_alert_rate": 0.0
+      },
+      "type_micro": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 51,
+        "precision": 1.0,
+        "recall": 0.3855421686746988,
+        "f1": 0.5565217391304348
+      },
+      "type_macro_f1": 0.48408488063660476,
+      "per_type": {
+        "theft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_videos": 21,
+          "any_alert": 0
+        },
+        "damage": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "gt_videos": 21,
+          "any_alert": 18
+        },
+        "smoking": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 14,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156,
+          "gt_videos": 20,
+          "any_alert": 6
+        },
+        "abandonment": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 13,
+          "precision": 1.0,
+          "recall": 0.38095238095238093,
+          "f1": 0.5517241379310345,
+          "gt_videos": 21,
+          "any_alert": 8
+        }
+      }
+    }
+  }
+}
