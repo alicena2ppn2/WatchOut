@@ -52,8 +52,6 @@
 
 ## 시연 영상
 
-시연 파일을 `docs/demo/`에 두면 아래 링크에서 영상을 열 수 있습니다.
-
 - [이상 상황 영상 분석 시연](docs/demo/WatchOut_abnormal_web_demo_edited.mp4)
 - [정상 상황 영상 분석 시연](docs/demo/WatchOut_normal_demo_edited.mp4)
 
@@ -75,4 +73,4 @@ refactor / test / chore
 
 ## Data
 
-영상, 모델 가중치, `.env`는 저장소에 올리지 않습니다. 공유가 필요하면 팀 드라이브에 두고 경로만 문서에 남깁니다.
+편집된 시연 영상 두 편은 `docs/demo/`에 보관합니다. 그 외 영상, 모델 가중치, `.env`는 저장소에 올리지 않습니다. 공유가 필요하면 팀 드라이브에 두고 경로만 문서에 남깁니다.
