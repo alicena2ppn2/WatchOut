@@ -16,9 +16,11 @@ from app.ai.interfaces import Providers
 from app.ai.mock import MOCK_SCENARIOS, build_mock_providers, build_mock_rag_providers
 from app.ai.local import build_local_providers
 from app.ai.ollama import build_ollama_providers
+from app.ai.team_final import PROVIDER as TEAM_FINAL_PROVIDER, build_team_final_providers
 
 PROVIDERS: dict[str, Callable[[], Providers]] = {
-    "mlx+rag": build_local_providers,
+    TEAM_FINAL_PROVIDER: build_team_final_providers,
+    "mlx-web-v1+rag": build_local_providers,
     "ollama+rag": build_ollama_providers,
     "mock": build_mock_providers,
     # 분석은 mock, 법령 검색은 rag/ 모듈 (RAG_DIR, rag 의존성·인덱스 필요)

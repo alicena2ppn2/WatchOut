@@ -9,7 +9,7 @@ from typing import Any
 
 from app import db as dbmod
 from app.ai.interfaces import EventForVerification, RetrievalError, RetrievalQuery, Usage, VideoContext
-from app.ai.registry import get_providers
+from app.ai.registry import TEAM_FINAL_PROVIDER, get_providers
 from app.config import settings
 from app.models import AnalysisJob, Event, Report, ReportSource
 from app.schemas import Preprocessing
@@ -60,6 +60,7 @@ def _video_ctx(job: AnalysisJob) -> VideoContext:
         duration_sec=v.duration_sec,
         recorded_at=v.recorded_at,
         job_id=job.id,
+        original_name=v.original_name,
     )
 
 
@@ -140,14 +141,16 @@ def run_analysis(job_id: str) -> None:
             info = providers.vlm.info
             log = start_log(db, stage=stage, analysis_job_id=job.id,
                             model_version=info.model_version,
-                            prompt_version=options.get("prompt_version") or info.prompt_version)
+                            prompt_version=(info.prompt_version if providers.name == TEAM_FINAL_PROVIDER
+                                            else options.get("prompt_version") or info.prompt_version))
             collected, per_segment, usages = [], [], []
             for seg in pre.segments:
                 frames = [f for f in pre.frames if f.segment_id == seg.segment_id]
                 resp = providers.vlm.analyze(ctx, seg, frames, options)
                 usages.append(resp.usage)
                 status, results = _parse_and_normalize(resp.raw_text, ctx, seg)
-                per_segment.append({"segment_id": seg.segment_id, "status": status, "results": len(results)})
+                per_segment.append({"segment_id": seg.segment_id, "status": status, "results": len(results),
+                                    **resp.metadata})
                 collected.extend(results)
             try:
                 save_vlm_results(db, job, collected)
@@ -157,8 +160,10 @@ def run_analysis(job_id: str) -> None:
                        result={"module": info.name, "is_mock": info.is_mock,
                                "time_basis": settings.vlm_time_basis, "segments": per_segment,
                                "experiment_id": options.get("experiment_id"),
-                               "frame_strategy": options.get("frame_strategy", "uniform"),
-                               "num_frames": options.get("num_frames")})
+                               "frame_strategy": ("uniform8-motion8" if providers.name == TEAM_FINAL_PROVIDER
+                                                  else options.get("frame_strategy", "uniform")),
+                               "num_frames": len(pre.frames) if providers.name == TEAM_FINAL_PROVIDER
+                               else options.get("num_frames")})
             db.commit()
 
             # 3) 근거 검증·재분석 (BE-05)
@@ -194,7 +199,7 @@ def _verify_event(db, job, event: Event, pre: Preprocessing, ctx, providers, opt
         return
 
     vinfo = providers.verifier.info
-    max_re = max(0, settings.max_reanalysis_attempts)
+    max_re = 0 if providers.name == TEAM_FINAL_PROVIDER else max(0, settings.max_reanalysis_attempts)
     attempt = 1
     while True:
         payload = _event_for_verification(event, pre)
@@ -275,7 +280,8 @@ def run_report(report_id: str) -> None:
         stage = "REPORT"
         try:
             ensure_report_allowed(db, report.decision)  # 미승인·지난 결정이면 진행하지 않음
-            providers = get_providers(options.get("provider", settings.ai_provider))
+            provider = options.get("report_provider", options.get("provider", settings.ai_provider))
+            providers = get_providers(provider)
             payload = _event_for_verification(event, load_preprocessing(job))
 
             # 1) 대응 문서 검색 (BE-08)

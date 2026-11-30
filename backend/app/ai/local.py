@@ -128,6 +128,6 @@ INSUFFICIENT: 가림, 프레임 부족, 결제·의도 등 확인 불가. 추측
 
 def build_local_providers():
     retriever = RagRetriever()
-    return Providers(name="mlx+rag", preprocessor=UniformPreprocessor(), vlm=MlxAnalyzer(),
+    return Providers(name="mlx-web-v1+rag", preprocessor=UniformPreprocessor(), vlm=MlxAnalyzer(),
                      verifier=MlxVerifier(), retriever=retriever,
                      report_generator=RagReportGenerator(retriever))

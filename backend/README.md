@@ -256,3 +256,14 @@ backend/
 ├── migrations/      # Alembic
 └── tests/
 ```
+### Mac Studio 시연
+
+`backend/.env`에서 `AI_PROVIDER=mlx+rag`와
+`VLM_MODEL=mlx-community/Qwen3-VL-8B-Instruct-4bit`를 설정합니다.
+오프라인 시연에서는 `VLM_MODEL`에 Mac에 이미 내려받은 모델 스냅샷의 절대 경로를 지정합니다.
+이 모드는 업로드한 영상 전체에서 균등 8장과 변화량 기반 8장을 뽑아 B5를 실행합니다.
+B5가 유효한 결과를 반환했지만 구체적인 이상행동이 없으면 같은 프레임으로 B4를 실행합니다.
+
+RAG 리포트에 필요한 `rag/chroma_db`가 없다면 `rag/`에서 `python build_kb.py`를 먼저 실행합니다.
+촬영 전에 정상 MP4 한 건에서 위험 알림이 없는지, 파손 MP4 한 건에서 사건 시각과 근거 이미지가 표시되는지 확인합니다.
+파손 사건에서 점주 승인을 누른 뒤 리포트가 완료되고 출처가 표시되는지도 확인합니다.

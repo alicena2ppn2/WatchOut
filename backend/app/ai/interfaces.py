@@ -38,6 +38,7 @@ class VideoContext:
     duration_sec: float
     recorded_at: str | None
     job_id: str
+    original_name: str | None = None
 
 
 @dataclass
@@ -46,6 +47,7 @@ class VlmResponse:
 
     raw_text: str
     usage: Usage = field(default_factory=Usage)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

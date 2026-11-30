@@ -28,6 +28,8 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--frame-strategy", default="uniform", choices=["uniform", "candidate"])
     parser.add_argument("--prompt-version")
     parser.add_argument("--model-version")
+    parser.add_argument("--report-provider", choices=sorted(PROVIDERS),
+                        help="Provider used to generate reports for imported events")
     parser.add_argument("--frames-root", help="프레임 경로의 기준 폴더 (저장소 dataset/ 아래로 매핑)")
     parser.add_argument("--source", help="영상 출처 (예: AI-Hub 238)")
     parser.add_argument("--empty-if-missing", action="store_true",
@@ -43,7 +45,8 @@ def main(argv: list[str] | None = None) -> dict:
     verifier = None if args.verify == "none" else get_providers(args.verify).verifier
     opts = ImportOptions(
         experiment_id=args.experiment, frame_strategy=args.frame_strategy, prompt_version=args.prompt_version,
-        model_version=args.model_version, frames_root=args.frames_root, source=args.source,
+        model_version=args.model_version, report_provider=args.report_provider,
+        frames_root=args.frames_root, source=args.source,
         empty_if_missing=args.empty_if_missing, verifier=verifier,
         durations=load_durations(args.durations) if args.durations else None, videos_root=args.videos_root,
         copy_frames=args.copy_frames, copy_videos=args.copy_videos,

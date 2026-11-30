@@ -266,6 +266,7 @@ class PreprocessingFrame(BaseModel):
     segment_id: str
     timestamp_sec: float = Field(ge=0)  # 원본 영상 기준 초
     storage_key: str
+    source_frame_index: int | None = Field(default=None, ge=0)
 
 
 class Preprocessing(BaseModel):

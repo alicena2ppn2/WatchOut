@@ -1,15 +1,74 @@
 """Exercise real provider wiring with deterministic inference/retrieval substitutes."""
 import json
+from pathlib import Path
 
 import pytest
 
-from app.ai import local, ollama, rag_adapter
+from app.ai import local, ollama, rag_adapter, team_final
 from app.ai.interfaces import EventForVerification
 from app.services import storage
 from tests.conftest import upload
 
 
-@pytest.mark.parametrize("provider", ["mlx+rag", "ollama+rag"])
+@pytest.mark.parametrize("damage", [False, True])
+def test_team_demo_flow(client, sample_video, monkeypatch, damage):
+    branches, samples = [], []
+
+    def infer(item, prompt, *backend):
+        branch = "B5" if prompt == team_final._prompt("B5") else "B4"
+        branches.append(branch)
+        samples.append(item["frames"])
+        assert len(item["frames"]) == 16
+        assert all(Path(frame["frame_path"]).is_file() for frame in item["frames"])
+        if branch == "B5" or not damage:
+            return '{"events":[]}'
+        return json.dumps({"events": [{
+            "event_type": "damage", "start_time": 0.5, "end_time": 2.0,
+            "summary": "진열대 물체를 가격하는 모습", "confidence": "high", "people_count": 1,
+            "claims": [{"claim_id": "c1", "text": "물체를 가격함", "frame_ids": ["f_0004"]}],
+            "uncertain_points": [],
+        }]})
+
+    monkeypatch.setattr(team_final.settings, "vlm_model", "test-model")
+    monkeypatch.setattr(local, "_load_model", lambda _: (None, None, None))
+    monkeypatch.setattr(team_final.runner, "infer", infer)
+    monkeypatch.setattr(local, "generate", lambda *_: json.dumps([
+        {"claim_id": "c1", "verdict": "SUPPORTED", "reason": "근거 프레임에 보임"}
+    ]))
+    monkeypatch.setattr(rag_adapter, "load_retrieve_fn", lambda: lambda _: {
+        "status": "ok", "legal_references": [], "warnings": [],
+        "procedure_references": [
+            {"section": "초동 대응", "text": "현장 상황을 확인합니다."},
+            {"section": "기록 보존", "text": "관련 기록을 보존합니다."},
+        ],
+    })
+    video = upload(client, sample_video)
+    assert video.status_code == 201, video.text
+    created = client.post("/analysis-jobs", json={"video_id": video.json()["id"], "config": {"provider": "mlx+rag"}})
+    assert created.status_code == 202, created.text
+    job_id = created.json()["id"]
+    job = client.get(f"/analysis-jobs/{job_id}").json()
+    assert job["status"] == "SUCCEEDED", job
+    assert branches == ["B5", "B4"]
+    assert samples[0] == samples[1]
+    assert len(job["preprocessing"]["frames"]) == 16
+    assert job["preprocessing"]["frames"][4]["source_frame_index"] is not None
+    events = client.get(f"/analysis-jobs/{job_id}/events").json()
+    if not damage:
+        assert events == []
+        return
+    assert [event["event_type"] for event in events] == ["vandalism"]
+    detail = client.get(f"/events/{events[0]['id']}").json()
+    assert detail["claims"][0]["verdict"] == "SUPPORTED"
+    assert client.get(detail["evidence_frames"][0]["image_url"]).status_code == 200
+    approved = client.post(f"/events/{detail['id']}/decisions", json={"decision": "APPROVED"})
+    assert approved.status_code == 201, approved.text
+    report = client.get(f"/events/{detail['id']}/report").json()
+    assert report["status"] == "SUCCEEDED", report
+    assert len(report["sources"]) == 2
+
+
+@pytest.mark.parametrize("provider", ["mlx-web-v1+rag", "ollama+rag"])
 def test_local_web_flow(client, sample_video, monkeypatch, provider):
     calls = []
 
@@ -77,7 +136,7 @@ def test_inference_error_is_visible(client, sample_video, monkeypatch):
     monkeypatch.setattr(local, "generate", fail)
     video = upload(client, sample_video).json()
     created = client.post("/analysis-jobs", json={"video_id": video["id"],
-                                                "config": {"provider": "mlx+rag"}})
+                                                "config": {"provider": "mlx-web-v1+rag"}})
     job = client.get(f"/analysis-jobs/{created.json()['id']}").json()
     assert job["status"] == "FAILED"
     assert "model unavailable" in job["error_message"]
