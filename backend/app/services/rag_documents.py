@@ -32,8 +32,9 @@ def _chunk(db: Session, chunk_id: str, doc: Document, content: str, locator: str
         if overwrite:
             chunk.content, chunk.locator = content, locator
         return chunk, False
-    index = (db.scalar(select(func.max(DocumentChunk.chunk_index))
-                       .where(DocumentChunk.document_id == doc.id)) or -1) + 1
+    last_index = db.scalar(select(func.max(DocumentChunk.chunk_index))
+                           .where(DocumentChunk.document_id == doc.id))
+    index = 0 if last_index is None else last_index + 1
     chunk = DocumentChunk(id=chunk_id, document_id=doc.id, chunk_index=index, content=content, locator=locator)
     db.add(chunk)
     db.flush()

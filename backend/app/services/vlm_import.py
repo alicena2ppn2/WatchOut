@@ -38,10 +38,28 @@ from app.utils import dumps, loads, utc_now
 
 IMPORT_PROVIDER = "import"
 WRAPPER_KEYS = {"raw_text", "output"}
+TEAM_FINAL_EXPERIMENT = "team_B5_then_B4_if_no_concrete_v1"
 
 
 class VlmInputError(ValueError):
     pass
+
+
+def team_final_output(record: dict) -> dict:
+    """Convert a saved, completed team result to the existing import format."""
+    video_id = record["video_id"]
+    parsed = record.get("parsed_output")
+    events = parsed.get("events") if isinstance(parsed, dict) else None
+    if (record.get("status") != "completed" or record.get("abstained")
+            or record.get("decision_source") not in {"B4", "B5"}
+            or not isinstance(events, list) or any(not isinstance(event, dict) for event in events)):
+        raise VlmInputError(f"{video_id}: invalid or incomplete B5→B4 final result")
+    labels = {"theft": "unpaid_exit", "damage": "vandalism", "dumping": "abandonment"}
+    return {"events": [
+        {**event, "video_id": video_id, "segment_id": f"{video_id}_full",
+         "event_type": labels.get(event.get("event_type"), event.get("event_type"))}
+        for event in events
+    ]}
 
 
 # ── 입력 변환 ─────────────────────────────────────────────
@@ -142,7 +160,12 @@ def group_outputs(records: Iterable[dict]) -> dict[str, _VideoOutputs]:
         if not vid:
             raise VlmInputError(f"출력 기록 [{i}]에 video_id가 없습니다")
         g = out[vid]
-        if WRAPPER_KEYS & set(r):
+        if r.get("experiment_id") == TEAM_FINAL_EXPERIMENT and r.get("prompt_id") == "final":
+            if g.raws:
+                raise VlmInputError(f"{vid}: duplicate B5→B4 final result")
+            g.raws.append((None, json.dumps(team_final_output(r), ensure_ascii=False)))
+            g.model_version = r.get("model_name")
+        elif WRAPPER_KEYS & set(r):
             raw = r["raw_text"] if "raw_text" in r else json.dumps(r["output"], ensure_ascii=False)
             g.raws.append((r.get("segment_id"), raw))
             u = r.get("usage") or {}
@@ -192,6 +215,7 @@ class ImportOptions:
     frame_strategy: str = "uniform"
     prompt_version: str | None = None
     model_version: str | None = None
+    report_provider: str | None = None
     frames_root: str | None = None
     source: str | None = None  # 영상 출처 (예: "AI-Hub 238-2")
     empty_if_missing: bool = False
@@ -332,6 +356,7 @@ def import_video(db: Session, item: dict, outputs: _VideoOutputs | None, opts: I
     config = {
         "provider": IMPORT_PROVIDER, "experiment_id": opts.experiment_id, "frame_strategy": opts.frame_strategy,
         "prompt_version": opts.prompt_version, "num_frames": len(pre.frames),
+        "report_provider": opts.report_provider,
         "model_version": opts.model_version or (outputs.model_version if outputs else None),
         "source_class": item.get("source_class"), "dataset_group": item.get("dataset_group"),
     }
