@@ -52,8 +52,7 @@
 
 ## 시연 영상
 
-- [이상 상황 영상 분석 시연](docs/demo/WatchOut_abnormal_web_demo_edited.mp4)
-- [정상 상황 영상 분석 시연](docs/demo/WatchOut_normal_demo_edited.mp4)
+- [이상·정상 상황 영상 분석 시연](docs/demo/WatchOut_fullscreen_combined_demo.mp4)
 
 ## Branch
 
@@ -73,4 +72,4 @@ refactor / test / chore
 
 ## Data
 
-편집된 시연 영상 두 편은 `docs/demo/`에 보관합니다. 그 외 영상, 모델 가중치, `.env`는 저장소에 올리지 않습니다. 공유가 필요하면 팀 드라이브에 두고 경로만 문서에 남깁니다.
+개별 시연 영상 두 편과 통합본은 `docs/demo/`에 보관합니다. 그 외 영상, 모델 가중치, `.env`는 저장소에 올리지 않습니다. 공유가 필요하면 팀 드라이브에 두고 경로만 문서에 남깁니다.
