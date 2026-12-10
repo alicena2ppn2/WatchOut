@@ -52,7 +52,7 @@
 
 ## 시연 영상
 
-- [이상·정상 상황 영상 분석 시연](docs/demo/WatchOut_fullscreen_combined_demo.mp4)
+[이상·정상 상황 영상 분석 시연](docs/demo/WatchOut_fullscreen_combined_demo.mp4)
 
 ## Branch
 
